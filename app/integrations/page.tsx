@@ -56,7 +56,7 @@ export default function IntegrationsPage() {
               { n: "Tally", d: "Two-way sync with Tally where you still need it." },
               { n: "Biometric devices", d: "Attendance from biometric machines into MyTime." },
             ].map((p) => (
-              <li key={p.n} className="rounded-3xl border border-line bg-white p-6">
+              <li key={p.n} className="fold rounded-3xl border border-line bg-white p-6">
                 <p className="text-lg font-semibold text-ink-900">{p.n}</p>
                 <p className="mt-1 text-sm text-ink-600">{p.d}</p>
               </li>

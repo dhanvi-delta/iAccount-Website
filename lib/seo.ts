@@ -12,7 +12,7 @@ export function pageMeta({ title, description, path }: { title: string; descript
       description,
       url: path,
       type: "website",
-      siteName: "iAccount by Delta Infosoft",
+      siteName: "Delta iAccount",
       locale: "en_IN",
     },
     twitter: { card: "summary_large_image", title, description },
@@ -24,6 +24,7 @@ export const organizationLd = {
   "@type": "Organization",
   name: site.company,
   url: site.deltaUrl,
+  logo: new URL("/brand/delta-infosoft.png", site.url).toString(),
   foundingDate: String(site.founded),
   telephone: site.phone,
   email: site.email,
@@ -47,6 +48,7 @@ export const softwareLd = {
   operatingSystem: "Web browser",
   description: site.description,
   url: site.url,
+  image: new URL("/brand/iaccount-app-icon.png", site.url).toString(),
   publisher: { "@type": "Organization", name: site.company },
 };
 

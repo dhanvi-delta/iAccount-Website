@@ -56,26 +56,26 @@ export function SelfCheckingBooks() {
             role="img"
             aria-label={clean ? "The books balance" : `${open} issues tilt the balance`}
           >
-            <path d="M120 40v120M90 170h60" stroke="#a1ebf2" strokeWidth="5" strokeLinecap="round" />
-            <circle cx="120" cy="36" r="7" fill="#5ee0ab" />
+            <path d="M120 40v120M90 170h60" stroke="#a9e4e3" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="120" cy="36" r="7" fill="#8fcb6e" />
             <m.g
               style={{ originX: 0.5, originY: 0 }}
               animate={{ rotate: reduce ? 0 : -tilt }}
               transition={{ type: "spring", stiffness: 60, damping: 9 }}
             >
-              <path d="M30 40h180" stroke="#a1ebf2" strokeWidth="5" strokeLinecap="round" />
+              <path d="M30 40h180" stroke="#a9e4e3" strokeWidth="5" strokeLinecap="round" />
               <path
                 d="M30 40 12 92M30 40l18 52M210 40l-18 52M210 40l18 52"
-                stroke="#a1ebf2"
+                stroke="#a9e4e3"
                 strokeWidth="1.5"
                 opacity=".6"
               />
-              <path d="M6 92h48a24 12 0 0 1-48 0Z" fill={clean ? "#34d399" : "#21a6b9"} />
-              <path d="M186 92h48a24 12 0 0 1-48 0Z" fill={clean ? "#34d399" : "#f87185"} />
-              <text x="30" y="122" textAnchor="middle" fontSize="13" fontWeight="700" fill="#d5f5f8">
+              <path d="M6 92h48a24 12 0 0 1-48 0Z" fill={clean ? "#67ad4c" : "#1aabab"} />
+              <path d="M186 92h48a24 12 0 0 1-48 0Z" fill={clean ? "#67ad4c" : "#f87185"} />
+              <text x="30" y="122" textAnchor="middle" fontSize="13" fontWeight="700" fill="#d4f2f1">
                 Dr
               </text>
-              <text x="210" y="122" textAnchor="middle" fontSize="13" fontWeight="700" fill="#d5f5f8">
+              <text x="210" y="122" textAnchor="middle" fontSize="13" fontWeight="700" fill="#d4f2f1">
                 Cr
               </text>
             </m.g>

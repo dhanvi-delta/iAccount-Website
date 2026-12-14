@@ -3,12 +3,12 @@
  * Edit here; every page reads from this file.
  */
 export const site = {
-  name: "iAccount",
-  fullName: "Delta iAccount",
+  name: "Delta iAccount",
+  fullName: "Delta iAccount + AI",
   company: "Delta Infosoft Pvt. Ltd.",
-  tagline: "Your accounts. Now with answers.",
+  tagline: "Books by iAccount. Answers by AI.",
   description:
-    "iAccount is Delta Infosoft's GST-ready accounting software for Indian businesses, with DeltaIQ, a built-in AI assistant that reads your live books and answers in plain words, with a link to the report behind every number.",
+    "Delta iAccount is GST-ready accounting software for Indian businesses, with DeltaIQ AI built in. Ask your books in plain words and get the figure, a chart and the report behind it.",
   // TODO (owner): confirm the production domain.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://iaccount.deltainfosoft.com",
   // TODO (owner): customer sign-in URL. The header hides "Sign in" while this is null.

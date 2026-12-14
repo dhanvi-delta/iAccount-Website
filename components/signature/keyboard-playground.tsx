@@ -168,7 +168,7 @@ export function KeyboardPlayground() {
         <div className="flex items-center gap-1.5 border-b border-line bg-white px-4 py-2.5">
           <span className="size-2.5 rounded-full bg-rose-300" />
           <span className="size-2.5 rounded-full bg-amber-300" />
-          <span className="size-2.5 rounded-full bg-emerald-300" />
+          <span className="size-2.5 rounded-full bg-leaf-300" />
           <span className="ml-3 text-xs text-ink-500">iAccount · Accounting Vouchers</span>
           <SampleBadge className="ml-auto" />
         </div>

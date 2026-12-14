@@ -36,7 +36,7 @@ const rows: { portal?: [string, string, string]; books?: [string, string, string
 ];
 
 const meta: Record<Status, { label: string; cls: string }> = {
-  matched: { label: "Matched", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  matched: { label: "Matched", cls: "bg-leaf-50 text-leaf-700 border-leaf-200" },
   differs: { label: "Amount differs", cls: "bg-amber-50 text-amber-800 border-amber-200" },
   missingBooks: { label: "Missing in books", cls: "bg-rose-50 text-rose-700 border-rose-200" },
   missing2b: { label: "Missing in 2B", cls: "bg-violet-50 text-violet-700 border-violet-200" },
@@ -69,7 +69,7 @@ export function Gstr2bMatch() {
   return (
     <div
       ref={ref}
-      className="rounded-[2rem] border border-line bg-white p-4 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-6"
+      className="fold rounded-[2rem] border border-line bg-white p-4 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-6"
     >
       <div className="flex flex-wrap items-center gap-3 border-b border-line pb-4">
         <div>

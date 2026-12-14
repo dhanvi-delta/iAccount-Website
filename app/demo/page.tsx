@@ -1,5 +1,6 @@
 import { CalendarCheck, MonitorPlay, PhoneCall } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
+import { MotionBackground } from "@/components/sections/motion-background";
 import { DemoForm } from "@/components/sections/demo-form";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { site } from "@/content/site";
@@ -15,10 +16,7 @@ export const metadata = pageMeta({
 export default function DemoPage() {
   return (
     <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="ledger-paper absolute inset-0 opacity-60 [--margin:5%] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
-      />
+      <MotionBackground />
       <Container className="relative grid grid-cols-1 gap-12 py-16 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
         <div>
           <Eyebrow>Free demo</Eyebrow>
@@ -73,7 +71,7 @@ export default function DemoPage() {
             .
           </p>
         </div>
-        <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgb(17_24_39/0.35)] sm:p-8">
+        <div className="fold rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgb(17_24_39/0.35)] sm:p-8">
           <p className="text-xl font-semibold text-ink-900">Tell us about your business</p>
           <p className="mt-1 mb-6 text-sm text-ink-500">Fields marked * are required.</p>
           <DemoForm variant="full" source="demo-page" />

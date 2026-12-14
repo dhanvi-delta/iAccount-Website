@@ -99,7 +99,7 @@ export default function FeaturesPage() {
           </p>
           <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-4">
             {day.map((d) => (
-              <li key={d.time} className="rounded-3xl border border-line bg-white p-5">
+              <li key={d.time} className="fold rounded-3xl border border-line bg-white p-5">
                 <span className="tabular font-mono text-sm font-semibold text-brand-600">{d.time}</span>
                 <p className="mt-2 font-semibold text-ink-900">{d.t}</p>
                 <p className="mt-1 text-sm text-ink-600">{d.d}</p>
@@ -124,7 +124,7 @@ export default function FeaturesPage() {
                   <ul className="mt-6 space-y-3">
                     {f.bullets.map((b) => (
                       <li key={b} className="flex gap-3 text-[15px] text-ink-700">
-                        <Check className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden /> {b}
+                        <Check className="mt-0.5 size-5 shrink-0 text-leaf-600" aria-hidden /> {b}
                       </li>
                     ))}
                   </ul>

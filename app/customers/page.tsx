@@ -51,7 +51,7 @@ export default function CustomersPage() {
                   >
                     <td className="px-6 py-4 font-semibold text-ink-900">{r.client}</td>
                     <td className="px-6 py-4 text-ink-600">{r.before}</td>
-                    <td className="px-6 py-4 font-medium text-emerald-700">{r.after}</td>
+                    <td className="px-6 py-4 font-medium text-leaf-700">{r.after}</td>
                   </tr>
                 ))}
               </tbody>

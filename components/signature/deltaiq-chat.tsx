@@ -2,8 +2,8 @@
 
 import { m, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Mic, Sparkles } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { conversations, matchConversation, sampleCompany, type IQAnswer } from "@/content/deltaiq";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { allConversations as conversations, matchConversation, sampleCompany, type IQAnswer } from "@/content/deltaiq";
 import { cn } from "@/lib/cn";
 
 type Phase = "idle" | "typing" | "reading" | "answer" | "fallback";
@@ -13,6 +13,11 @@ const READ_MS = 1200;
 const HOLD_MS = 6500;
 const WELCOME_MS = 1200;
 
+export type DeltaIQHandle = {
+  /** Play a scripted conversation by id, typing the question first. */
+  ask: (id: string) => void;
+};
+
 /**
  * A faithful, scripted copy of the DeltaIQ panel in iAccount.
  * variant "hero" autoplays; "panel" (drawer) and "page" wait for the visitor.
@@ -21,10 +26,12 @@ export function DeltaIQChat({
   variant = "hero",
   className,
   initialId,
+  ref,
 }: {
   variant?: "hero" | "panel" | "page";
   className?: string;
   initialId?: string;
+  ref?: React.Ref<DeltaIQHandle>;
 }) {
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -105,10 +112,17 @@ export function DeltaIQChat({
 
   const stopAutoplay = () => setAutoplay(false);
 
-  const choose = (c: IQAnswer) => {
+  const choose = (c: IQAnswer, typing = variant === "hero") => {
     stopAutoplay();
-    play(c, c.question, variant === "hero", phase === "answer" ? { c: active, asked } : null);
+    play(c, c.question, typing, phase === "answer" ? { c: active, asked } : null);
   };
+
+  useImperativeHandle(ref, () => ({
+    ask: (id: string) => {
+      const c = conversations.find((x) => x.id === id);
+      if (c) choose(c, true);
+    },
+  }));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -134,14 +148,14 @@ export function DeltaIQChat({
     <div
       ref={rootRef}
       className={cn(
-        "relative flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border bg-white text-left shadow-[0_30px_80px_-30px_rgb(6_40_48/0.45)]",
+        "relative flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border bg-white text-left shadow-[0_30px_80px_-30px_rgb(3_31_30/0.45)]",
         variant === "page" ? "border-white/10" : "border-line",
         className,
       )}
     >
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-line bg-linear-to-r from-white to-brand-50/60 px-4 py-3">
-        <span className="grid size-9 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
+        <span className="grid size-9 place-items-center rounded-xl bg-leaf-600 text-white shadow-sm">
           <Sparkles className="size-4.5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
@@ -251,7 +265,7 @@ export function DeltaIQChat({
           </button>
           <button
             type="submit"
-            className="grid size-8 place-items-center rounded-full bg-emerald-600 text-white transition hover:bg-emerald-700"
+            className="grid size-8 place-items-center rounded-full bg-leaf-600 text-white transition hover:bg-leaf-700"
             aria-label="Ask"
           >
             <ArrowUp className="size-4" aria-hidden />
@@ -286,7 +300,7 @@ function UserBubble({ text, answer }: { text: string; answer: IQAnswer }) {
 function Welcome() {
   return (
     <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-      <span className="grid size-12 place-items-center rounded-2xl bg-emerald-600 text-white">
+      <span className="grid size-12 place-items-center rounded-2xl bg-leaf-600 text-white">
         <Sparkles className="size-5" aria-hidden />
       </span>
       <p className="mt-4 text-base font-semibold text-ink-900">Hi, I am DeltaIQ. Ask me about your business.</p>
@@ -304,7 +318,7 @@ function Reading({ label }: { label: string }) {
         {[0, 1, 2].map((i) => (
           <m.span
             key={i}
-            className="size-1.5 rounded-full bg-emerald-600"
+            className="size-1.5 rounded-full bg-leaf-600"
             animate={{ opacity: [0.25, 1, 0.25] }}
             transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
           />
@@ -347,7 +361,7 @@ function AnswerCard({ answer, reduce }: { answer: IQAnswer; reduce: boolean }) {
             <p
               className={cn(
                 "tabular mt-0.5 truncate text-[13px] font-semibold",
-                s.tone === "warn" ? "text-rose-600" : s.tone === "up" ? "text-emerald-700" : "text-ink-900",
+                s.tone === "warn" ? "text-rose-600" : s.tone === "up" ? "text-leaf-700" : "text-ink-900",
               )}
             >
               {s.value}
@@ -404,7 +418,7 @@ function AnswerCard({ answer, reduce }: { answer: IQAnswer; reduce: boolean }) {
             className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[11px] font-medium text-ink-600 hover:bg-surface"
           >
             {copied ? (
-              <Check className="size-3.5 text-emerald-600" aria-hidden />
+              <Check className="size-3.5 text-leaf-600" aria-hidden />
             ) : (
               <Copy className="size-3.5" aria-hidden />
             )}
@@ -428,7 +442,7 @@ function MiniBars({ chart, reduce }: { chart: NonNullable<IQAnswer["chart"]>; re
               animate={{ scaleY: 1 }}
               transition={{ delay: 0.1 + i * 0.05, duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
               style={{ height: `${(v / max) * 100}%`, transformOrigin: "bottom" }}
-              className={cn("rounded-t-md", i === chart.values.indexOf(max) ? "bg-emerald-500" : "bg-brand-400/80")}
+              className={cn("rounded-t-md", i === chart.values.indexOf(max) ? "bg-leaf-500" : "bg-brand-400/80")}
             />
           </div>
         ))}

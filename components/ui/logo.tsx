@@ -1,51 +1,54 @@
+import Image from "next/image";
+import deltaInfosoft from "@/public/brand/delta-infosoft.webp";
+import mark from "@/public/brand/iaccount-mark.webp";
+import wordmark from "@/public/brand/iaccount-wordmark.webp";
 import { cn } from "@/lib/cn";
 
-/** The Δ mark, after the Delta Infosoft triangle. */
-export function Delta({ className, title }: { className?: string; title?: string }) {
+/** The iAccount mark: notes fanning out, ₹ and $ coins, and you at the centre. */
+export function Mark({ className, eager, sizes = "64px" }: { className?: string; eager?: boolean; sizes?: string }) {
+  return <Image src={mark} alt="" className={className} loading={eager ? "eager" : "lazy"} sizes={sizes} />;
+}
+
+/** Horizontal lockup: mark + "Delta iAccount" wordmark + an "+AI" tab. */
+export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      className={className}
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-    >
-      {title && <title>{title}</title>}
-      <defs>
-        <linearGradient id="delta-g" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#136571" />
-          <stop offset="0.55" stopColor="#21a6b9" />
-          <stop offset="1" stopColor="#34d399" />
-        </linearGradient>
-      </defs>
-      <path d="M16 3 30 28H2Z" fill="url(#delta-g)" />
-      <path d="M16 11.5 23.2 24.5H8.8Z" fill="#fff" />
-      <path d="M16 11.5 19.6 18 16 24.5Z" fill="#a1ebf2" opacity="0.9" />
+    <span className={cn("inline-flex items-center gap-2", className)}>
+      <Image src={mark} alt="" className="h-10 w-auto shrink-0 sm:h-11" loading="eager" sizes="40px" />
+      <Image
+        src={wordmark}
+        alt="Delta iAccount"
+        className={cn("w-auto shrink-0", compact ? "h-8" : "h-8 sm:h-9")}
+        loading="eager"
+        sizes="100px"
+      />
+      <span className="ml-0.5 self-end rounded-md bg-leaf-600 px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-wide text-white">
+        +AI
+      </span>
+    </span>
+  );
+}
+
+export function DeltaInfosoftLogo({ className }: { className?: string }) {
+  return <Image src={deltaInfosoft} alt="Delta Infosoft" className={className} sizes="180px" />;
+}
+
+/** Small glyph: an aqua note with the green folded tip, as in the logo. */
+export function NoteTip({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 16" className={className} aria-hidden>
+      <path d="M2 4.5 20 1.5 18.5 6 3.5 8Z" fill="#67ad4c" />
+      <path d="M2 4.5 20 1.5 19 3.2Z" fill="#4e9634" />
+      <path d="M3.5 8 18.5 6 15 15.5 13.2 15.5 15.4 8.4 4.6 10Z" fill="#52c0c2" />
     </svg>
   );
 }
 
-export function Logo({ className, night }: { className?: string; night?: boolean }) {
+/** Kept for the "Δ change" chip and diagrams. */
+export function Delta({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Delta className="size-8 shrink-0" />
-      <span className="flex flex-col leading-none">
-        <span className={cn("text-[21px] font-bold tracking-tight", night ? "text-white" : "text-ink-900")}>
-          <span className={night ? "text-mint-400" : "text-brand-600"}>i</span>Account
-          <span
-            className={cn("ml-1 align-super text-[10px] font-semibold", night ? "text-mint-300" : "text-emerald-700")}
-          >
-            +AI
-          </span>
-        </span>
-        <span
-          className={cn(
-            "mt-1 text-[10px] font-medium tracking-[0.14em] uppercase",
-            night ? "text-brand-200/70" : "text-ink-500",
-          )}
-        >
-          by Delta Infosoft
-        </span>
-      </span>
-    </span>
+    <svg viewBox="0 0 32 32" className={className} aria-hidden>
+      <path d="M16 3 30 28H2Z" fill="#1aabab" />
+      <path d="M16 11.5 23.2 24.5H8.8Z" fill="#fff" />
+    </svg>
   );
 }

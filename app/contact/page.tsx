@@ -57,7 +57,7 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
-          <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgb(17_24_39/0.35)] sm:p-8">
+          <div className="fold rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgb(17_24_39/0.35)] sm:p-8">
             <p className="text-xl font-semibold text-ink-900">Send us a message</p>
             <p className="mt-1 mb-6 text-sm text-ink-500">We&apos;ll get back to you by phone or email.</p>
             <DemoForm variant="full" source="contact-page" />

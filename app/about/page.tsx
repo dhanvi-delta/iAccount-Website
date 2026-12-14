@@ -61,7 +61,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Partners" title="Working with the platforms you trust" />
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {site.partners.map((p) => (
-              <li key={p.name} className="rounded-3xl border border-line bg-white p-6 text-center">
+              <li key={p.name} className="fold rounded-3xl border border-line bg-white p-6 text-center">
                 <p className="text-xl font-bold text-ink-900">{p.name}</p>
                 <p className="mt-1 text-sm text-ink-600">{p.role}</p>
               </li>
@@ -84,7 +84,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Offices" title="Come and see us" />
           <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
             {site.offices.map((o) => (
-              <li key={o.city} className="rounded-3xl border border-line bg-white p-6">
+              <li key={o.city} className="fold rounded-3xl border border-line bg-white p-6">
                 <p className="text-xs font-semibold tracking-[0.16em] text-brand-600 uppercase">{o.label}</p>
                 <p className="mt-1 text-xl font-bold text-ink-900">{o.city}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-600">{o.address}</p>

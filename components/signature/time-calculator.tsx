@@ -20,7 +20,7 @@ export function TimeCalculator() {
   const valueYear = hoursMonth * 12 * rate;
 
   return (
-    <div className="grid grid-cols-1 gap-8 rounded-[2rem] border border-line bg-white p-6 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8 lg:grid-cols-2">
+    <div className="fold grid grid-cols-1 gap-8 rounded-[2rem] border border-line bg-white p-6 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8 lg:grid-cols-2">
       <div className="space-y-7">
         <Slider
           label="People in your accounts team"
@@ -99,7 +99,7 @@ function Slider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full accent-brand-600"
-        style={{ background: `linear-gradient(to right, #177887 ${pct}%, #e5e7eb ${pct}%)` }}
+        style={{ background: `linear-gradient(to right, #0e7f7e ${pct}%, #e5e7eb ${pct}%)` }}
       />
     </div>
   );

@@ -2,6 +2,14 @@ export type Faq = { q: string; a: string };
 
 export const homeFaqs: Faq[] = [
   {
+    q: "What is “iAccount + AI”?",
+    a: "Delta iAccount is the accounting software: vouchers, GST, reports and approvals. DeltaIQ is the AI assistant built into it. iAccount keeps the books; DeltaIQ reads them and answers your questions in plain words, with the source report linked.",
+  },
+  {
+    q: "Do we need a separate app or login for DeltaIQ?",
+    a: "No. DeltaIQ lives inside iAccount. Press Alt+K on any screen, or click the DeltaIQ button, and ask.",
+  },
+  {
     q: "Can I use iAccount without the rest of Delta iERP?",
     a: "Yes. Every Delta product works on its own or as part of iERP. Start with iAccount and add Inventory, Gate, Vendor Portal or PPC later without migrating your data.",
   },

@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/ui/logo";
+import { DeltaInfosoftLogo, Logo, Mark } from "@/components/ui/logo";
 import { footerColumns } from "@/content/nav";
 import { site } from "@/content/site";
 
@@ -12,9 +12,18 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-600">
-              GST-ready accounting with an AI that answers back. Made, implemented and supported by Delta Infosoft in
-              Ahmedabad since {site.founded}. Part of the Delta iERP family.
+              GST-ready books by Delta iAccount. Answers by DeltaIQ AI. Made, implemented and supported in Ahmedabad
+              since {site.founded}. Part of the Delta iERP family.
             </p>
+            <a
+              href={site.deltaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-2.5 hover:border-brand-300"
+            >
+              <span className="text-[11px] font-semibold tracking-[0.14em] text-ink-500 uppercase">A product of</span>
+              <DeltaInfosoftLogo className="h-7 w-auto" />
+            </a>
             <ul className="mt-6 space-y-2.5 text-sm text-ink-700">
               <li>
                 <a href={site.phoneHref} className="inline-flex items-center gap-2 hover:text-brand-700">
@@ -90,23 +99,10 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <svg
-        aria-hidden
-        viewBox="0 0 1000 200"
-        className="pointer-events-none absolute -bottom-6 left-1/2 w-[110%] max-w-none -translate-x-1/2 select-none"
-      >
-        <text
-          x="500"
-          y="170"
-          textAnchor="middle"
-          fontSize="200"
-          fontWeight="900"
-          letterSpacing="-8"
-          fill="rgb(23 120 135 / 0.045)"
-        >
-          Δ iAccount
-        </text>
-      </svg>
+      <Mark
+        className="pointer-events-none absolute -right-16 -bottom-24 h-96 w-auto opacity-[0.07] select-none"
+        sizes="320px"
+      />
     </footer>
   );
 }

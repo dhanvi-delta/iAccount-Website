@@ -19,6 +19,8 @@ const demos = {
   approvals: dynamic(() => import("@/components/signature/approval-relay").then((m) => m.ApprovalRelay)),
   bridge: dynamic(() => import("@/components/signature/profit-bridge").then((m) => m.ProfitBridge)),
   orbit: dynamic(() => import("@/components/signature/ecosystem-orbit").then((m) => m.EcosystemOrbit)),
+  askLibrary: dynamic(() => import("@/components/signature/ask-library").then((m) => m.AskLibrary)),
+  clicks: dynamic(() => import("@/components/signature/clicks-vs-question").then((m) => m.ClicksVsQuestion)),
   calculator: dynamic(() => import("@/components/signature/time-calculator").then((m) => m.TimeCalculator)),
 };
 

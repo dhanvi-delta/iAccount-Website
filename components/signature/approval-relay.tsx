@@ -21,7 +21,7 @@ export function ApprovalRelay() {
   return (
     <div
       ref={ref}
-      className="rounded-[2rem] border border-line bg-white p-5 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8"
+      className="fold rounded-[2rem] border border-line bg-white p-5 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8"
     >
       <div className="flex flex-wrap items-center gap-3">
         <div>
@@ -42,7 +42,7 @@ export function ApprovalRelay() {
       <ol className="relative mt-8 grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-3">
         <div aria-hidden className="absolute top-7 right-[12%] left-[12%] hidden h-1 rounded-full bg-line md:block">
           <m.div
-            className="h-full rounded-full bg-linear-to-r from-brand-500 to-emerald-500"
+            className="h-full rounded-full bg-linear-to-r from-brand-500 to-leaf-500"
             animate={{ width: `${(Math.min(at, stations.length - 1) / (stations.length - 1)) * 100}%` }}
             transition={{ duration: 0.6 }}
           />
@@ -61,7 +61,7 @@ export function ApprovalRelay() {
                 className={cn(
                   "relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl border-2 text-sm font-bold transition-colors",
                   approved
-                    ? "border-emerald-500 bg-emerald-500 text-white"
+                    ? "border-leaf-500 bg-leaf-500 text-white"
                     : current
                       ? "border-brand-500 bg-brand-50 text-brand-700"
                       : "border-line bg-white text-ink-500",
@@ -82,7 +82,7 @@ export function ApprovalRelay() {
                   {["st", "nd", "rd", "th"][i]} approval
                 </p>
                 <p className="font-semibold text-ink-900">{s.role}</p>
-                <p className={cn("mt-1 text-xs transition-colors", approved ? "text-emerald-700" : "text-ink-500")}>
+                <p className={cn("mt-1 text-xs transition-colors", approved ? "text-leaf-700" : "text-ink-500")}>
                   {approved ? `✓ ${s.check}` : current ? "Reviewing…" : "Waiting"}
                 </p>
               </div>
@@ -95,7 +95,7 @@ export function ApprovalRelay() {
         animate={{ opacity: 1 }}
         className={cn(
           "mt-8 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm",
-          at >= stations.length ? "bg-emerald-50 text-emerald-800" : "bg-surface text-ink-600",
+          at >= stations.length ? "bg-leaf-50 text-leaf-800" : "bg-surface text-ink-600",
         )}
         aria-live="polite"
       >

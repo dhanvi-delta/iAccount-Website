@@ -77,7 +77,7 @@ export function Header() {
           <DropTrigger id="product" label="Product" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
           <li>
             <NavLink href="/ai">
-              <Sparkles className="size-3.5 text-emerald-600" aria-hidden />
+              <Sparkles className="size-3.5 text-leaf-600" aria-hidden />
               DeltaIQ AI
             </NavLink>
           </li>
@@ -152,7 +152,7 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-5">
-              <Logo />
+              <Logo compact />
               <button
                 type="button"
                 className="grid size-10 place-items-center rounded-full hover:bg-surface"
@@ -277,7 +277,7 @@ function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
         className="dot-grid relative m-3 flex flex-col justify-end overflow-hidden rounded-2xl bg-night-900 p-6 text-white"
       >
         <span
-          className="absolute -top-10 -right-10 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(94_224_171/0.35),transparent)]"
+          className="absolute -top-10 -right-10 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.35),transparent)]"
           aria-hidden
         />
         <Sparkles className="size-6 text-mint-400" aria-hidden />

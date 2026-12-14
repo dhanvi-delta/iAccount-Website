@@ -60,11 +60,12 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={open}
-            className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-700 py-2.5 pr-3 pl-4 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgb(5_150_105/0.8)] transition hover:bg-emerald-800"
+            className="fixed bottom-5 left-5 z-40 inline-flex size-13 items-center justify-center gap-2 rounded-full bg-leaf-700 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgb(63_125_41/0.8)] transition hover:bg-leaf-800 sm:size-auto sm:py-2.5 sm:pr-3 sm:pl-4"
             aria-haspopup="dialog"
+            aria-label="Ask DeltaIQ"
           >
-            <Sparkles className="size-4" aria-hidden />
-            Ask DeltaIQ
+            <Sparkles className="size-5 sm:size-4" aria-hidden />
+            <span className="hidden sm:inline">Ask DeltaIQ</span>
             <span className="hidden rounded-md bg-white/20 px-1.5 py-0.5 font-mono text-[10px] sm:inline">Alt+K</span>
           </button>
 

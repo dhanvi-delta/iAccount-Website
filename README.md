@@ -1,6 +1,6 @@
-# iAccount + AI: marketing website
+# Delta iAccount + AI: marketing website
 
-Marketing site for **Delta iAccount**, Delta Infosoft's GST-ready accounting software, and **DeltaIQ**, its built-in AI assistant.
+Marketing site for **Delta iAccount**, Delta Infosoft's GST-ready accounting software, and **DeltaIQ**, the AI assistant built into it.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4 and `motion`.
 
@@ -34,8 +34,14 @@ npm run lint
 
 ## Design notes
 
-- **Brand:** colours and Inter font taken from deltainfosoft.com.
-- **Creative direction, "The Living Ledger":** Δ (delta = change) as the motif; a bahi-khata ledger page in the hero; light "Ledger mode" for the product and a night-teal "Intelligence mode" wherever DeltaIQ appears.
+- **Brand:** colours taken from the iAccount logo: aqua `#52C0C2` (notes), teal `#1AABAB` (coins and "iAccount"), leaf green `#67AD4C` / `#4E9634` (folded note tips) and grey `#808080` ("Delta"). Headings use Urbanist (close to the geometric wordmark), body text Inter. Logo files are in `public/brand/`.
+- **Creative concept, "Money in Motion"** (from the iAccount mark: notes fanning out, ₹ and $ coins, and a person at the centre):
+  - the mark flies out behind the DeltaIQ chat in the hero;
+  - "insight coins" (`components/ui/coin.tsx`) carry small findings and number the steps;
+  - the green folded tip of the notes is a tab on top of every key card (the `fold` utility in `globals.css`);
+  - the sweeping curve of the person runs through the page backgrounds (`components/sections/motion-background.tsx`);
+  - light sections for the product, a deep-teal "Intelligence mode" wherever DeltaIQ appears.
+- **iAccount + AI content:** "Books by iAccount. Answers by AI." equation, a role-based question library that plays answers in the DeltaIQ chat (`components/signature/ask-library.tsx`), "Seven clicks, or one question" (`components/signature/clicks-vs-question.tsx`) and the "What you can ask" topic grid on `/ai`.
 - **Alt+K** opens the DeltaIQ demo on any page, just like in the product.
 - All figures in demos belong to a fictional "Your Company Pvt. Ltd." and are labelled *Sample data*.
 - Every animation has a reduced-motion fallback. Demos below the fold mount when they scroll near (`components/lazy-demo.tsx`) to keep the first load light.

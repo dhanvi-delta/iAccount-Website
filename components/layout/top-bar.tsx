@@ -7,11 +7,11 @@ export function TopBar() {
     <div className="overflow-hidden border-b border-line bg-surface text-[13px] text-ink-600">
       <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/ai" className="flex min-w-0 items-center gap-2 hover:text-brand-700">
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-700 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leaf-700 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
             <Sparkles className="size-3" aria-hidden /> New
           </span>
           <span className="min-w-0 truncate">
-            DeltaIQ is in iAccount: ask your books anything.{" "}
+            DeltaIQ AI is built into Delta iAccount. Ask your books anything.{" "}
             <span className="font-semibold text-brand-700">Try it →</span>
           </span>
         </Link>

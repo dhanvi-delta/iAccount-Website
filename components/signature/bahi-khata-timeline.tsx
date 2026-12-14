@@ -42,7 +42,7 @@ export function BahiKhataTimeline() {
     <div ref={ref} className="relative">
       <div aria-hidden className="absolute top-[4.25rem] right-[12%] left-[12%] hidden h-0.5 bg-line lg:block">
         <m.div
-          className="h-full origin-left bg-linear-to-r from-ledger-red via-brand-500 to-emerald-500"
+          className="h-full origin-left bg-linear-to-r from-ledger-red via-brand-500 to-leaf-500"
           initial={reduce ? false : { scaleX: 0 }}
           animate={inView ? { scaleX: 1 } : undefined}
           transition={{ duration: 1.6, ease: "easeInOut" }}
@@ -60,7 +60,7 @@ export function BahiKhataTimeline() {
             <div
               className={cn(
                 "relative z-10 grid size-34 place-items-center rounded-[2rem] border bg-white shadow-sm",
-                s.highlight ? "border-emerald-200 shadow-[0_0_0_6px_rgb(52_211_153/0.12)]" : "border-line",
+                s.highlight ? "border-leaf-200 shadow-[0_0_0_6px_rgb(103_173_76/0.12)]" : "border-line",
               )}
             >
               {s.art}
@@ -68,7 +68,7 @@ export function BahiKhataTimeline() {
             <p
               className={cn(
                 "mt-5 text-[11px] font-semibold tracking-[0.18em] uppercase",
-                s.highlight ? "text-emerald-700" : "text-ink-500",
+                s.highlight ? "text-leaf-700" : "text-ink-500",
               )}
             >
               {s.era}
@@ -116,9 +116,9 @@ function GridArt() {
 function LiveArt() {
   return (
     <svg viewBox="0 0 96 96" className="size-24" aria-hidden>
-      <rect x="12" y="16" width="72" height="62" rx="8" fill="#f0fafa" stroke="#a1ebf2" strokeWidth="2" />
-      <rect x="18" y="22" width="28" height="16" rx="3" fill="#fff" stroke="#21a6b9" strokeWidth="1.5" />
-      <rect x="50" y="22" width="28" height="16" rx="3" fill="#fff" stroke="#34d399" strokeWidth="1.5" />
+      <rect x="12" y="16" width="72" height="62" rx="8" fill="#eefaf9" stroke="#a9e4e3" strokeWidth="2" />
+      <rect x="18" y="22" width="28" height="16" rx="3" fill="#fff" stroke="#1aabab" strokeWidth="1.5" />
+      <rect x="50" y="22" width="28" height="16" rx="3" fill="#fff" stroke="#67ad4c" strokeWidth="1.5" />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <rect
           key={i}
@@ -127,7 +127,7 @@ function LiveArt() {
           width="6"
           height={[12, 18, 15, 22, 26, 30][i]}
           rx="1.5"
-          fill={i === 5 ? "#059669" : "#21a6b9"}
+          fill={i === 5 ? "#4e9634" : "#1aabab"}
         />
       ))}
     </svg>
@@ -138,10 +138,10 @@ function AiArt() {
   return (
     <div className="relative grid size-24 place-items-center">
       <span className="absolute inset-3 rounded-full bg-mint-300/40 blur-xl" />
-      <span className="relative grid size-16 place-items-center rounded-2xl bg-emerald-600 text-white shadow-lg">
+      <span className="relative grid size-16 place-items-center rounded-2xl bg-leaf-600 text-white shadow-lg">
         <Sparkles className="size-7" aria-hidden />
       </span>
-      <span className="absolute top-2 right-0 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700 shadow">
+      <span className="absolute top-2 right-0 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-semibold text-leaf-700 shadow">
         Ask
       </span>
     </div>

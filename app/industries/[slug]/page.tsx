@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
+import { MotionBackground } from "@/components/sections/motion-background";
 import { CtaBand, Proof } from "@/components/sections/blocks";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
@@ -38,10 +39,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   return (
     <>
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="ledger-paper absolute inset-0 opacity-70 [--margin:5%] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-        />
+        <MotionBackground />
         <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_0.95fr] lg:py-24">
           <div>
             <Link href="/industries" className="text-sm font-medium text-brand-700 hover:underline">
@@ -81,8 +79,8 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             <SectionHeading align="left" eyebrow="With iAccount" title="What changes" />
             <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {ind.solves.map((s) => (
-                <li key={s.title} className="rounded-3xl border border-line bg-white p-5">
-                  <Check className="size-5 text-emerald-600" aria-hidden />
+                <li key={s.title} className="fold rounded-3xl border border-line bg-white p-5">
+                  <Check className="size-5 text-leaf-600" aria-hidden />
                   <p className="mt-3 font-semibold text-ink-900">{s.title}</p>
                   <p className="mt-1 text-sm text-ink-600">{s.text}</p>
                 </li>

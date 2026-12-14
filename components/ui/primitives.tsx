@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { Delta } from "./logo";
+import { NoteTip } from "./logo";
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
   return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
@@ -22,7 +22,7 @@ export function Eyebrow({
         className,
       )}
     >
-      <Delta className="size-3" />
+      <NoteTip className="h-3 w-4.5" />
       {children}
     </span>
   );
@@ -67,7 +67,7 @@ export function DeltaChip({ value, down, className }: { value: string; down?: bo
     <span
       className={cn(
         "tabular inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
-        down ? "bg-rose-50 text-rose-600" : "bg-emerald-50 text-emerald-700",
+        down ? "bg-rose-50 text-rose-600" : "bg-leaf-50 text-leaf-700",
         className,
       )}
     >

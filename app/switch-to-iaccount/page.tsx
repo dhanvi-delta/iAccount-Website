@@ -48,7 +48,7 @@ export default function SwitchPage() {
 
       <section className="pb-20 sm:pb-28">
         <Container className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-line bg-white p-7">
+          <div className="fold rounded-3xl border border-line bg-white p-7">
             <p className="text-sm font-semibold tracking-wide text-ink-500 uppercase">What stays the same</p>
             <ul className="mt-5 space-y-3">
               {[

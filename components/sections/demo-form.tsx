@@ -25,12 +25,12 @@ export function DemoForm({
         role="status"
         className={cn(
           "flex flex-col items-center rounded-3xl p-8 text-center",
-          night ? "bg-white/5 text-white" : "border border-emerald-200 bg-emerald-50 text-emerald-900",
+          night ? "bg-white/5 text-white" : "border border-leaf-200 bg-leaf-50 text-leaf-900",
         )}
       >
-        <CheckCircle2 className={cn("size-10", night ? "text-mint-400" : "text-emerald-600")} aria-hidden />
+        <CheckCircle2 className={cn("size-10", night ? "text-mint-400" : "text-leaf-600")} aria-hidden />
         <p className="mt-3 text-lg font-semibold">Request received</p>
-        <p className={cn("mt-1 text-sm", night ? "text-brand-100/80" : "text-emerald-800")}>{state.message}</p>
+        <p className={cn("mt-1 text-sm", night ? "text-brand-100/80" : "text-leaf-800")}>{state.message}</p>
       </div>
     );
   }
@@ -107,7 +107,7 @@ export function DemoForm({
             "inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 font-semibold transition disabled:opacity-70",
             night
               ? "bg-mint-400 text-night-950 hover:bg-mint-300"
-              : "bg-linear-to-r from-brand-600 to-brand-500 text-white shadow-[0_8px_24px_-8px_rgb(23_120_135/0.6)]",
+              : "bg-linear-to-r from-brand-600 via-brand-600 to-leaf-600 text-white shadow-[0_8px_24px_-8px_rgb(14_127_126/0.6)]",
           )}
         >
           {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}

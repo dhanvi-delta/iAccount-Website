@@ -82,7 +82,7 @@ export default function GstPage() {
                 d: "See what is due to MSME suppliers, and the payment cycle for every vendor.",
               },
             ].map(({ icon: Icon, t, d }) => (
-              <li key={t} className="rounded-3xl border border-line bg-white p-6">
+              <li key={t} className="fold rounded-3xl border border-line bg-white p-6">
                 <Icon className="size-6 text-brand-600" aria-hidden />
                 <p className="mt-4 text-lg font-semibold text-ink-900">{t}</p>
                 <p className="mt-1.5 text-sm text-ink-600">{d}</p>
@@ -144,7 +144,7 @@ export default function GstPage() {
           <div>
             <SectionHeading align="left" eyebrow="FAQ" title="GST & TDS questions" />
             <p className="mt-6 flex gap-2 text-sm text-ink-600">
-              <Check className="size-4 shrink-0 text-emerald-600" aria-hidden />
+              <Check className="size-4 shrink-0 text-leaf-600" aria-hidden />
               Delta Infosoft works with ClearTax as its GST and e-invoice filing partner.
             </p>
           </div>

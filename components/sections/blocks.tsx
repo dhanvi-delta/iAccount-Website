@@ -13,6 +13,8 @@ import {
 import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
 import { DemoForm } from "@/components/sections/demo-form";
 import { IntelligencePanel } from "@/components/sections/intelligence";
+import { MotionBackground } from "@/components/sections/motion-background";
+import { Coin } from "@/components/ui/coin";
 import { Container, Eyebrow, Keycap, SectionHeading } from "@/components/ui/primitives";
 import type { Faq } from "@/content/faqs";
 import { industries } from "@/content/industries";
@@ -36,16 +38,11 @@ export function PageHero({
 }) {
   return (
     <section className={cn("relative overflow-hidden", night ? "dot-grid bg-night-900 text-white" : "bg-white")}>
-      {!night && (
-        <div
-          aria-hidden
-          className="ledger-paper absolute inset-0 opacity-70 [--margin:5%] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-        />
-      )}
+      {!night && <MotionBackground />}
       {night && (
         <div
           aria-hidden
-          className="absolute -top-40 left-1/3 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(33_166_185/0.28),transparent)]"
+          className="absolute -top-40 left-1/3 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.28),transparent)]"
         />
       )}
       <Container className="relative py-16 sm:py-20 lg:py-24">
@@ -106,7 +103,7 @@ export function ProductBento() {
           key={t.id}
           href={`/features#${t.id}`}
           className={cn(
-            "group flex flex-col rounded-3xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(23_120_135/0.5)]",
+            "fold group flex flex-col rounded-3xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(14_127_126/0.5)]",
             t.span,
           )}
         >
@@ -131,7 +128,7 @@ export function ProductBento() {
               "Audit log and ledger audit",
             ].map((x) => (
               <li key={x} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden /> {x}
+                <Check className="mt-0.5 size-4 shrink-0 text-leaf-600" aria-hidden /> {x}
               </li>
             ))}
           </ul>
@@ -154,7 +151,7 @@ export function IndustriesGrid() {
           <li key={i.slug}>
             <Link
               href={`/industries/${i.slug}`}
-              className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:shadow-[0_20px_40px_-28px_rgb(23_120_135/0.5)]"
+              className="fold group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:shadow-[0_20px_40px_-28px_rgb(14_127_126/0.5)]"
             >
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
                 <Icon className="size-6" aria-hidden />
@@ -193,7 +190,7 @@ export function Proof() {
         </div>
       </div>
       {testimonials.map((t) => (
-        <figure key={t.name} className="flex flex-col rounded-3xl border border-line bg-white p-6">
+        <figure key={t.name} className="fold flex flex-col rounded-3xl border border-line bg-white p-6">
           <Quote className="size-7 text-brand-300" aria-hidden />
           <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-800">“{t.quote}”</blockquote>
           <figcaption className="mt-5 flex items-center gap-3">
@@ -240,8 +237,8 @@ export function GoLiveSteps() {
   return (
     <ol className="grid grid-cols-1 gap-4 md:grid-cols-5">
       {steps.map((s, i) => (
-        <li key={s.t} className="relative rounded-3xl border border-line bg-white p-5">
-          <span className="font-mono text-xs font-semibold text-brand-600">0{i + 1}</span>
+        <li key={s.t} className="fold relative rounded-3xl border border-line bg-white p-5">
+          <Coin size="md">{i + 1}</Coin>
           <p className="mt-3 font-semibold text-ink-900">{s.t}</p>
           <p className="mt-1.5 text-sm text-ink-600">{s.d}</p>
         </li>

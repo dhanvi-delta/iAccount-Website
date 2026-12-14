@@ -70,7 +70,7 @@ export function ProfitBridge() {
             const yTop = y(b.top);
             const yBot = y(b.bottom);
             const h = Math.max(2, yBot - yTop);
-            const fill = b.kind === "total" ? (b.label === "Net profit" ? "#059669" : "#177887") : "#f87185";
+            const fill = b.kind === "total" ? (b.label === "Net profit" ? "#4e9634" : "#0e7f7e") : "#f87185";
             const next = bars[idx + 1];
             return (
               <g key={b.label}>

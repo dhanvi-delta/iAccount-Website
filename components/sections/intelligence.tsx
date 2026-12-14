@@ -30,8 +30,8 @@ export function IntelligencePanel({
         className={cn("dot-grid relative overflow-hidden bg-night-900 text-white", className)}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-32 left-1/4 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(33_166_185/0.28),transparent)]" />
-          <div className="absolute right-0 bottom-0 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(94_224_171/0.2),transparent)]" />
+          <div className="absolute -top-32 left-1/4 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.28),transparent)]" />
+          <div className="absolute right-0 bottom-0 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.2),transparent)]" />
         </div>
         <div className="relative">{children}</div>
       </m.div>

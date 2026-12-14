@@ -154,10 +154,96 @@ export const conversations: IQAnswer[] = [
   },
 ];
 
+export const moreConversations: IQAnswer[] = [
+  {
+    id: "payables",
+    category: "Payables",
+    question: "Which suppliers do we owe the most?",
+    reading: "Reading Ledger Ageing · payables",
+    summary: "You owe ₹27.6 lakh to suppliers and nothing is overdue. ₹3.85 lakh falls due this week, to Om Packaging.",
+    stats: [
+      { label: "Total payable", value: "₹27,63,400" },
+      { label: "Overdue", value: "Nothing", tone: "up" },
+      { label: "Due this week", value: "₹3,85,000", tone: "warn" },
+    ],
+    table: {
+      columns: ["Supplier", "Payable", "Due in"],
+      rows: [
+        ["Shree Steel Traders", "₹8,40,000", "12 days"],
+        ["Sagar Cables", "₹5,20,000", "20 days"],
+        ["Om Packaging", "₹3,85,000", "6 days"],
+        ["Rajdeep Hardware", "₹2,10,000", "25 days"],
+      ],
+    },
+    source: { label: "Ledger Ageing", code: "OA" },
+    keywords: ["suppliers do we owe", "we owe", "payable", "creditor", "dues", "chukvana"],
+  },
+  {
+    id: "gst",
+    category: "GST",
+    question: "What is our GST position this month?",
+    reading: "Reading GSTR-3B",
+    summary: "Net GST payable for November is ₹3,12,640: ₹8,94,600 output GST less ₹5,81,960 input tax credit.",
+    stats: [
+      { label: "Output GST", value: "₹8,94,600" },
+      { label: "Input credit", value: "₹5,81,960", tone: "up" },
+      { label: "Net payable", value: "₹3,12,640", tone: "warn" },
+    ],
+    table: {
+      columns: ["Tax", "Output", "Credit", "Net"],
+      rows: [
+        ["CGST", "₹3,41,300", "₹2,10,480", "₹1,30,820"],
+        ["SGST", "₹3,41,300", "₹2,10,480", "₹1,30,820"],
+        ["IGST", "₹2,12,000", "₹1,61,000", "₹51,000"],
+      ],
+    },
+    source: { label: "GSTR-3B", code: "GB" },
+    keywords: ["gst position", "gst", "3b", "itc", "input credit", "input tax", "output tax", "tax position"],
+  },
+  {
+    id: "cashflow",
+    category: "Cash flow",
+    question: "How is cash flowing this year?",
+    reading: "Reading Cash Flow",
+    summary:
+      "Cash and bank grew from ₹6.4 lakh in April to ₹18.4 lakh in November. More money went out than came in during May, August and October.",
+    stats: [
+      { label: "Closing today", value: "₹18,42,350" },
+      { label: "Since April", value: "+₹12.0 L", tone: "up" },
+      { label: "Lowest month", value: "May · ₹4.6 L", tone: "warn" },
+    ],
+    chart: {
+      labels: ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+      values: [6.4, 4.6, 8.2, 11.1, 10.5, 15.6, 14.6, 18.4],
+      caption: "Cash & bank at month-end, ₹ lakh",
+    },
+    source: { label: "Cash Flow", code: "WF" },
+    keywords: ["cash flow", "cashflow", "flowing", "inflow", "outflow", "liquidity"],
+  },
+];
+
+export const allConversations: IQAnswer[] = [...conversations, ...moreConversations];
+
+/** Ready-made questions by role, for the question library. Every id has a scripted answer. */
+export const roleQuestions: { role: string; blurb: string; ids: string[] }[] = [
+  { role: "Owner", blurb: "The big picture, any time of day.", ids: ["profit", "sales", "owed", "cashflow"] },
+  {
+    role: "Finance head",
+    blurb: "Control across branches and taxes.",
+    ids: ["gst", "branches", "payables", "cashflow"],
+  },
+  {
+    role: "Accountant",
+    blurb: "Quick checks without opening five reports.",
+    ids: ["bank", "payables", "vendors", "gst"],
+  },
+  { role: "Sales head", blurb: "Who to call, and how sales are moving.", ids: ["owed", "sales", "branches", "profit"] },
+];
+
 export function matchConversation(text: string): IQAnswer | undefined {
   const t = text.toLowerCase();
   let best: { c: IQAnswer; score: number } | undefined;
-  for (const c of conversations) {
+  for (const c of allConversations) {
     const score = c.keywords.reduce((s, k) => (t.includes(k) ? s + 1 : s), 0);
     if (score > 0 && (!best || score > best.score)) best = { c, score };
   }

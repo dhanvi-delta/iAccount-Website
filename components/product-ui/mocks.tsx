@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 /** Coded copies of iAccount screens, filled with sample data. */
 
 const kpis = [
-  { label: "Cash & bank", value: "₹18,42,350", sub: "cash ₹73,000 · bank ₹17,69,350", border: "border-l-emerald-500" },
+  { label: "Cash & bank", value: "₹18,42,350", sub: "cash ₹73,000 · bank ₹17,69,350", border: "border-l-leaf-500" },
   {
     label: "Customers owe you",
     value: "₹42,15,800",
@@ -24,16 +24,16 @@ const kpis = [
     label: "Sales",
     value: "₹2,84,60,000",
     sub: "year to date · before GST",
-    border: "border-l-emerald-500",
+    border: "border-l-leaf-500",
     delta: "18%",
   },
   { label: "Expenses", value: "₹2,21,35,000", sub: "direct and indirect", border: "border-l-amber-500" },
-  { label: "Gross profit", value: "₹96,40,000", sub: "33.9% of sales", border: "border-l-emerald-500" },
+  { label: "Gross profit", value: "₹96,40,000", sub: "33.9% of sales", border: "border-l-leaf-500" },
   {
     label: "Net profit",
     value: "₹63,25,000",
     sub: "22.2% · the bottom line",
-    border: "border-l-emerald-500",
+    border: "border-l-leaf-500",
     badge: "in profit",
   },
 ];
@@ -53,8 +53,8 @@ export function KpiGrid({ count = 8, className }: { count?: number; className?: 
           <p className="mt-1 truncate text-[10.5px] text-ink-500">{k.sub}</p>
           {k.delta && <DeltaChip value={k.delta} className="mt-1.5" />}
           {k.badge && (
-            <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-              <span className="size-1.5 rounded-full bg-emerald-500" /> {k.badge}
+            <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-leaf-50 px-2 py-0.5 text-[10px] font-semibold text-leaf-700">
+              <span className="size-1.5 rounded-full bg-leaf-500" /> {k.badge}
             </span>
           )}
         </div>
@@ -84,7 +84,7 @@ export function AppWindow({
       <div className="flex items-center gap-1.5 border-b border-line bg-white px-3 py-2">
         <span className="size-2 rounded-full bg-rose-300" />
         <span className="size-2 rounded-full bg-amber-300" />
-        <span className="size-2 rounded-full bg-emerald-300" />
+        <span className="size-2 rounded-full bg-leaf-300" />
         <span className="ml-2 truncate text-[11px] text-ink-500">{title}</span>
         <SampleBadge className="ml-auto" />
       </div>
@@ -103,7 +103,7 @@ export function MonthBarsMini() {
         {v.map((x, i) => (
           <span
             key={m[i]}
-            className={cn("flex-1 rounded-t", i === 7 ? "bg-emerald-500" : "bg-brand-300")}
+            className={cn("flex-1 rounded-t", i === 7 ? "bg-leaf-500" : "bg-brand-300")}
             style={{ height: `${(x / 43.4) * 100}%` }}
           />
         ))}
@@ -148,7 +148,7 @@ export function InvoiceListMini() {
           <span
             className={cn(
               "rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold",
-              r.status === "Draft" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700",
+              r.status === "Draft" ? "bg-amber-50 text-amber-700" : "bg-leaf-50 text-leaf-700",
             )}
           >
             {r.status}
@@ -220,9 +220,7 @@ export function GstMini() {
       {items.map((i) => (
         <li key={i.n} className="flex items-center justify-between rounded-lg bg-white px-2.5 py-2 text-[11px]">
           <span className="font-semibold text-ink-900">{i.n}</span>
-          <span
-            className={cn("inline-flex items-center gap-1 font-medium", i.ok ? "text-emerald-700" : "text-amber-700")}
-          >
+          <span className={cn("inline-flex items-center gap-1 font-medium", i.ok ? "text-leaf-700" : "text-amber-700")}>
             {i.ok && <Check className="size-3" aria-hidden />} {i.s}
           </span>
         </li>
@@ -242,13 +240,13 @@ export function ApprovalsMini() {
             <span
               className={cn(
                 "grid size-5 shrink-0 place-items-center rounded-full text-[9px] font-bold",
-                i < 3 ? "bg-emerald-500 text-white" : "bg-brand-100 text-brand-700",
+                i < 3 ? "bg-leaf-500 text-white" : "bg-brand-100 text-brand-700",
               )}
             >
               {i < 3 ? <Check className="size-3" aria-hidden /> : i + 1}
             </span>
             {i < levels.length - 1 && (
-              <span className={cn("h-0.5 flex-1 rounded", i < 2 ? "bg-emerald-400" : "bg-line")} />
+              <span className={cn("h-0.5 flex-1 rounded", i < 2 ? "bg-leaf-400" : "bg-line")} />
             )}
           </li>
         ))}

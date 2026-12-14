@@ -1,17 +1,17 @@
 import { ArrowRight, Eye, Lock, MessageCircle } from "lucide-react";
-import Link from "next/link";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
 import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, FaqList, GoLiveSteps, IndustriesGrid, ProductBento, Proof } from "@/components/sections/blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
-import { LedgerBackground } from "@/components/sections/hero-background";
+import { AiEquation } from "@/components/sections/ai-blocks";
+import { HeroArt } from "@/components/sections/hero-art";
+import { MotionBackground } from "@/components/sections/motion-background";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { StatsBand } from "@/components/sections/stats-band";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
-import { conversations } from "@/content/deltaiq";
 import { homeFaqs } from "@/content/faqs";
 import { faqLd } from "@/lib/seo";
 
@@ -20,19 +20,19 @@ export default function Home() {
     <>
       {/* 1 · Hero */}
       <section className="relative overflow-hidden">
-        <LedgerBackground />
+        <MotionBackground />
         <Container className="relative grid grid-cols-1 items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-20 lg:pb-24">
           <div>
-            <Eyebrow>iAccount + AI</Eyebrow>
+            <Eyebrow>Delta iAccount + AI</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.02] font-bold tracking-tight text-balance text-ink-900 sm:text-6xl lg:text-7xl">
               Your accounts.
               <br />
               <span className="text-gradient">Now with answers.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-ink-600 sm:text-xl">
-              iAccount is Delta Infosoft&apos;s GST-ready accounting software for Indian businesses. Its built-in AI,{" "}
-              <strong className="font-semibold text-ink-900">DeltaIQ</strong>, reads your live books and answers in
-              plain words, with a link to the report behind every number.
+              Delta iAccount is GST-ready accounting for Indian businesses, with{" "}
+              <strong className="font-semibold text-ink-900">DeltaIQ AI</strong> built in. Ask your books anything in
+              plain words, and get the figure, a chart and the report behind it.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href="/demo" size="lg">
@@ -49,18 +49,14 @@ export default function Home() {
                 "Made & supported in Ahmedabad",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-emerald-500" /> {t}
+                  <span className="size-1.5 rounded-full bg-leaf-500" /> {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative">
-            <div
-              aria-hidden
-              className="absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(213_245_248/0.9),rgb(134_239_196/0.18)_70%,transparent)]"
-            />
+          <HeroArt>
             <DeltaIQChat variant="hero" />
-          </div>
+          </HeroArt>
         </Container>
         <Container className="relative pb-14">
           <Island>
@@ -71,6 +67,24 @@ export default function Home() {
 
       {/* 2 · Clients */}
       <ClientMarquee />
+
+      {/* 2b · Books + AI = Answers */}
+      <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="iAccount + AI"
+            title={
+              <>
+                Books by iAccount. <span className="text-gradient">Answers by AI.</span>
+              </>
+            }
+            lead="Delta iAccount keeps your books right. DeltaIQ, the AI inside it, reads them for you and answers in seconds, with the proof attached."
+          />
+          <div className="mt-16">
+            <AiEquation />
+          </div>
+        </Container>
+      </section>
 
       {/* 3 · Bahi-khata to DeltaIQ */}
       <section className="py-20 sm:py-28">
@@ -123,7 +137,7 @@ export default function Home() {
                 d: "Every answer links to the report it came from, so you can open the screen and see the same figures.",
               },
             ].map(({ icon: Icon, t, d }) => (
-              <div key={t} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+              <div key={t} className="fold rounded-3xl border border-white/10 bg-white/[0.04] p-6">
                 <span className="grid size-11 place-items-center rounded-2xl bg-mint-400/15 text-mint-300">
                   <Icon className="size-5" aria-hidden />
                 </span>
@@ -132,31 +146,11 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="text-sm font-semibold tracking-[0.14em] text-mint-300 uppercase">Questions owners ask</p>
-              <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-                {conversations.map((c) => (
-                  <li key={c.id} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                    <span className="block text-[10px] font-semibold tracking-[0.16em] text-brand-200/70 uppercase">
-                      {c.category}
-                    </span>
-                    <span className="mt-0.5 block text-sm font-medium text-white">{c.question}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/ai"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-mint-300 hover:text-mint-400"
-              >
-                How DeltaIQ works <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </div>
-            <LazyDemo
-              name="chat"
-              placeholder="min-h-[680px] md:min-h-[640px]"
-              props={{ variant: "page", initialId: "sales" }}
-            />
+          <div className="mt-14">
+            <p className="mb-5 text-sm font-semibold tracking-[0.14em] text-mint-300 uppercase">
+              Pick your role. Pick a question. Watch DeltaIQ answer.
+            </p>
+            <LazyDemo name="askLibrary" placeholder="min-h-[1270px] md:min-h-[1100px] lg:min-h-[650px]" />
           </div>
         </Container>
 
@@ -179,6 +173,24 @@ export default function Home() {
           </Container>
         </div>
       </IntelligencePanel>
+
+      {/* 5b · Seven clicks or one question */}
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Why AI in accounts"
+            title={
+              <>
+                Seven clicks, <span className="text-gradient">or one question.</span>
+              </>
+            }
+            lead="Every day an owner asks something simple: who owes us, how are sales, are we in profit? Here is the difference DeltaIQ makes."
+          />
+          <div className="mt-14">
+            <LazyDemo name="clicks" placeholder="min-h-[820px] lg:min-h-[530px]" />
+          </div>
+        </Container>
+      </section>
 
       {/* 6 · Product tour */}
       <section className="bg-surface py-20 sm:py-28">

@@ -3,7 +3,11 @@ import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
 import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
 import { CtaBand, FaqList } from "@/components/sections/blocks";
+import { AiTopics } from "@/components/sections/ai-blocks";
+import { HeroArt } from "@/components/sections/hero-art";
 import { IntelligencePanel } from "@/components/sections/intelligence";
+import { LazyDemo } from "@/components/lazy-demo";
+import { Coin } from "@/components/ui/coin";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 import { SelfCheckingBooks } from "@/components/signature/self-checking-books";
 import { ButtonLink } from "@/components/ui/button";
@@ -14,36 +18,9 @@ import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "DeltaIQ: AI assistant for your accounts",
   description:
-    "DeltaIQ is the AI assistant inside iAccount. Ask your books in plain words, by text or voice, and get figures, charts and a link to the source report. Read-only and within each user's rights.",
+    "DeltaIQ is the AI built into Delta iAccount. Ask your books in plain words, by text or voice, and get figures, charts and a link to the source report. Read-only and within each user's rights.",
   path: "/ai",
 });
-
-const roles = [
-  {
-    role: "Owner / Director",
-    qs: [
-      "What is our profit so far this year?",
-      "Which customers owe us the most?",
-      "How are sales trending month by month?",
-    ],
-  },
-  {
-    role: "CFO / Finance head",
-    qs: [
-      "Which branch has the most overdue receivables?",
-      "Top 10 vendors by purchase this month",
-      "What is our cash and bank balance today?",
-    ],
-  },
-  {
-    role: "Accountant",
-    qs: ["What is current outstanding?", "Outstanding list", "Bank balance"],
-  },
-  {
-    role: "Sales head",
-    qs: ["How much will we get from our biggest customer?", "Total sales report", "Tell me the total stock available"],
-  },
-];
 
 export default function AiPage() {
   return (
@@ -51,15 +28,15 @@ export default function AiPage() {
       <section className="dot-grid relative overflow-hidden bg-night-900 text-white">
         <div
           aria-hidden
-          className="absolute -top-40 left-1/4 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(33_166_185/0.32),transparent)]"
+          className="absolute -top-40 left-1/4 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.32),transparent)]"
         />
         <div
           aria-hidden
-          className="absolute right-0 bottom-0 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(94_224_171/0.2),transparent)]"
+          className="absolute right-0 bottom-0 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.2),transparent)]"
         />
         <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1fr] lg:py-24">
           <div>
-            <Eyebrow night>DeltaIQ · AI inside iAccount</Eyebrow>
+            <Eyebrow night>DeltaIQ · the AI inside Delta iAccount</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.04] font-bold tracking-tight text-balance sm:text-6xl">
               Accounting that <span className="text-gradient-night">answers back.</span>
             </h1>
@@ -79,7 +56,9 @@ export default function AiPage() {
               </OpenDeltaIQButton>
             </div>
           </div>
-          <DeltaIQChat variant="hero" />
+          <HeroArt>
+            <DeltaIQChat variant="hero" />
+          </HeroArt>
         </Container>
       </section>
 
@@ -114,8 +93,8 @@ export default function AiPage() {
                 d: "Recent chats are saved, so you can pick up a thread, search past questions and see what was asked.",
               },
             ].map(({ icon: Icon, t, d }) => (
-              <div key={t} className="rounded-3xl border border-line bg-white p-6">
-                <span className="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
+              <div key={t} className="fold rounded-3xl border border-line bg-white p-6">
+                <span className="grid size-11 place-items-center rounded-2xl bg-leaf-50 text-leaf-700">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <p className="mt-4 text-lg font-semibold text-ink-900">{t}</p>
@@ -153,9 +132,11 @@ export default function AiPage() {
                 d: "Summary, figures, chart, table, Copy and Excel, and a link to open the report.",
               },
             ].map(({ icon: Icon, t, d }, i) => (
-              <li key={t} className="relative rounded-3xl border border-line bg-white p-6">
-                <span className="font-mono text-xs font-semibold text-brand-600">0{i + 1}</span>
-                <Icon className="mt-3 size-6 text-brand-600" aria-hidden />
+              <li key={t} className="fold relative rounded-3xl border border-line bg-white p-6">
+                <span className="flex items-center gap-3">
+                  <Coin size="md">{i + 1}</Coin>
+                  <Icon className="size-6 text-brand-600" aria-hidden />
+                </span>
                 <p className="mt-3 font-semibold text-ink-900">{t}</p>
                 <p className="mt-1.5 text-sm text-ink-600">{d}</p>
               </li>
@@ -164,27 +145,57 @@ export default function AiPage() {
         </Container>
       </section>
 
-      {/* Questions by role */}
+      {/* What you can ask about */}
       <section className="py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Question gallery"
-            title="Questions people ask, by role."
-            lead="Examples of what teams ask DeltaIQ. Try the sample ones in the demo with Alt+K."
+            eyebrow="What you can ask"
+            title={
+              <>
+                If your books know it, <span className="text-gradient">DeltaIQ can tell you.</span>
+              </>
+            }
+            lead="Ask about money owed, payables, sales, purchases, cash, profit, GST, branches and stock. Every answer comes from iAccount's own reports."
           />
-          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {roles.map((r) => (
-              <div key={r.role} className="rounded-3xl border border-line bg-white p-6">
-                <p className="text-sm font-semibold tracking-wide text-brand-700">{r.role}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {r.qs.map((q) => (
-                    <li key={q} className="rounded-2xl rounded-br-md bg-brand-50 px-3.5 py-2.5 text-sm text-ink-800">
-                      {q}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-14">
+            <AiTopics />
+          </div>
+        </Container>
+      </section>
+
+      {/* Question library */}
+      <IntelligencePanel>
+        <Container className="py-20 sm:py-28">
+          <SectionHeading
+            night
+            eyebrow="Question library"
+            title={
+              <>
+                Pick your role. <span className="text-gradient-night">Ask like you talk.</span>
+              </>
+            }
+            lead="Owners, finance heads, accountants and sales heads ask different things. Try their questions on sample books."
+          />
+          <div className="mt-14">
+            <LazyDemo name="askLibrary" placeholder="min-h-[1270px] md:min-h-[1100px] lg:min-h-[650px]" />
+          </div>
+        </Container>
+      </IntelligencePanel>
+
+      {/* Seven clicks */}
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Why it matters"
+            title={
+              <>
+                Seven clicks, <span className="text-gradient">or one question.</span>
+              </>
+            }
+            lead="The report is still there when you want it. DeltaIQ just gets you to the answer first."
+          />
+          <div className="mt-14">
+            <LazyDemo name="clicks" placeholder="min-h-[820px] lg:min-h-[530px]" />
           </div>
         </Container>
       </section>

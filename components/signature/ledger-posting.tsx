@@ -41,7 +41,7 @@ export function LedgerPosting() {
                     className={cn(
                       "grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold",
                       i < step
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-leaf-600 text-white"
                         : i === step
                           ? "bg-brand-600 text-white"
                           : "bg-line text-ink-600",
@@ -128,7 +128,7 @@ function Invoice() {
         </div>
         <div className="rounded-xl bg-surface p-3">
           <p className="text-[11px] font-semibold tracking-wide text-ink-500 uppercase">E-way bill</p>
-          <p className="mt-1 inline-flex items-center gap-1 font-semibold text-emerald-700">
+          <p className="mt-1 inline-flex items-center gap-1 font-semibold text-leaf-700">
             <Check className="size-4" aria-hidden /> Details added
           </p>
           <p className="text-xs text-ink-500">Linked: SO → Dispatch → Invoice</p>
@@ -191,7 +191,7 @@ function Journal() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700"
+        className="mt-4 inline-flex items-center gap-2 rounded-full bg-leaf-50 px-3 py-1.5 text-sm font-semibold text-leaf-700"
       >
         <Check className="size-4" aria-hidden /> Debit = Credit
       </m.p>
@@ -213,8 +213,8 @@ function TrialBalance() {
         {rows.map((r, i) => (
           <m.li
             key={r.a}
-            initial={{ backgroundColor: "rgba(213,245,248,0)" }}
-            animate={{ backgroundColor: ["rgba(213,245,248,0)", "rgba(213,245,248,1)", "rgba(213,245,248,0)"] }}
+            initial={{ backgroundColor: "rgba(212,242,241,0)" }}
+            animate={{ backgroundColor: ["rgba(212,242,241,0)", "rgba(212,242,241,1)", "rgba(212,242,241,0)"] }}
             transition={{ delay: 0.2 + i * 0.25, duration: 1.2 }}
             className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
           >
