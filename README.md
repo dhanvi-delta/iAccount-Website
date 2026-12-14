@@ -1,0 +1,47 @@
+# iAccount + AI: marketing website
+
+Marketing site for **Delta iAccount**, Delta Infosoft's GST-ready accounting software, and **DeltaIQ**, its built-in AI assistant.
+
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4 and `motion`.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production
+npm run lint
+```
+
+## Where things live
+
+| Path | What |
+|---|---|
+| `content/` | **All copy and facts.** `site.ts` (company facts, contact, offices, stats, testimonials), `features.ts`, `industries.ts`, `faqs.ts`, `deltaiq.ts` (scripted demo conversations), `nav.ts`. Edit text here, not in components. |
+| `app/` | Pages: `/`, `/ai`, `/features`, `/gst-tds`, `/industries` (+ 6 industry pages), `/integrations`, `/switch-to-iaccount`, `/pricing`, `/customers`, `/demo`, `/about`, `/contact`, `/privacy`, `/terms`, the 404 page, `sitemap.xml`, `robots.txt`, OG image and icon. |
+| `app/actions/lead.ts` | Demo request form handler (validation, honeypot, rate limit). |
+| `lib/leads.ts` | Where leads go. Set `LEAD_WEBHOOK_URL` to forward each request as JSON (Zoho CRM, Delta iCRM, any webhook). |
+| `components/signature/` | The interactive pieces: DeltaIQ chat, keyboard playground, auto-posting ledger, self-checking books, GSTR-2B match, approval relay, Profit Bridge, ecosystem orbit, time calculator, bahi-khata timeline. |
+| `components/product-ui/` | Coded copies of iAccount screens (sample data). |
+| `app/globals.css` | Brand tokens (Delta teal, night-teal "Intelligence mode", mint), utilities. |
+
+## Environment variables
+
+| Name | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Production URL for canonical links, sitemap and OG tags. Defaults to `https://iaccount.deltainfosoft.com` (to be confirmed). |
+| `LEAD_WEBHOOK_URL` | Optional. Demo requests are POSTed here as JSON. Without it, requests are only logged on the server. |
+
+## Design notes
+
+- **Brand:** colours and Inter font taken from deltainfosoft.com.
+- **Creative direction, "The Living Ledger":** Δ (delta = change) as the motif; a bahi-khata ledger page in the hero; light "Ledger mode" for the product and a night-teal "Intelligence mode" wherever DeltaIQ appears.
+- **Alt+K** opens the DeltaIQ demo on any page, just like in the product.
+- All figures in demos belong to a fictional "Your Company Pvt. Ltd." and are labelled *Sample data*.
+- Every animation has a reduced-motion fallback. Demos below the fold mount when they scroll near (`components/lazy-demo.tsx`) to keep the first load light.
+
+## Before launch
+
+See [`docs/TODO-owner.md`](docs/TODO-owner.md) for decisions only Delta Infosoft can make (domain, pricing, lead destination, logo files, client logo permissions, legal text).
+
+Research and the original brief: [`docs/01-analysis.md`](docs/01-analysis.md), [`docs/02-master-prompt.md`](docs/02-master-prompt.md).

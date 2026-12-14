@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Delta Infosoft teal (read from deltainfosoft.com) */
+  --color-brand-50: #f0fafa;
+  --color-brand-100: #d5f5f8;
+  --color-brand-200: #a1ebf2;
+  --color-brand-300: #6dd8e6;
+  --color-brand-400: #3cbfd1;
+  --color-brand-500: #21a6b9;
+  --color-brand-600: #177887;
+  --color-brand-700: #136571;
+  --color-brand-800: #10505b;
+  --color-brand-900: #0e3a46;
+  --color-brand-950: #062830;
+
+  /* "Intelligence mode" night teal */
+  --color-night-950: #031a20;
+  --color-night-900: #062830;
+  --color-night-800: #0a3540;
+  --color-night-700: #104552;
+
+  --color-mint-300: #86efc4;
+  --color-mint-400: #5ee0ab;
+  --color-mint-500: #34d399;
+
+  --color-ink-900: #111827;
+  --color-ink-800: #1f2937;
+  --color-ink-700: #374151;
+  --color-ink-600: #4b5563;
+  --color-ink-500: #6b7280;
+  --color-ink-400: #9ca3af;
+  --color-line: #e5e7eb;
+  --color-surface: #f9fafb;
+
+  /* bahi-khata ledger red */
+  --color-ledger-red: #d9485a;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-flow: flow 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+    overflow-x: clip;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* Skip layout and paint for sections far below the fold until they scroll near. */
+@layer base {
+  main > section:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gradient headline text. Ends stay above 3:1 on white for large text. */
+@utility text-gradient {
+  background-image: linear-gradient(95deg, #177887 0%, #128a8c 45%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-night {
+  background-image: linear-gradient(95deg, #a1ebf2 0%, #5ee0ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ruled ledger page (bahi-khata) used behind the hero */
+@utility ledger-paper {
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0 calc(var(--margin, 7%) - 1px),
+      rgb(217 72 90 / 0.35) calc(var(--margin, 7%) - 1px) var(--margin, 7%),
+      transparent var(--margin, 7%) calc(var(--margin, 7%) + 5px),
+      rgb(217 72 90 / 0.25) calc(var(--margin, 7%) + 5px) calc(var(--margin, 7%) + 6px),
+      transparent calc(var(--margin, 7%) + 6px)
+    ),
+    repeating-linear-gradient(to bottom, transparent 0 39px, rgb(23 120 135 / 0.11) 39px 40px);
+}
+
+/* Dotted grid for the AI "Intelligence mode" */
+@utility dot-grid {
+  background-image: radial-gradient(rgb(161 235 242 / 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

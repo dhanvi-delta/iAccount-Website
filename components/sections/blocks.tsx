@@ -1,0 +1,330 @@
+import { ArrowRight, Check, Plus, Quote } from "lucide-react";
+import Link from "next/link";
+import {
+  ApprovalsMini,
+  AppWindow,
+  GstMini,
+  InvoiceListMini,
+  KpiGrid,
+  MonthBarsMini,
+  NeedsAttentionMini,
+  ReportCenterMini,
+} from "@/components/product-ui/mocks";
+import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
+import { DemoForm } from "@/components/sections/demo-form";
+import { IntelligencePanel } from "@/components/sections/intelligence";
+import { Container, Eyebrow, Keycap, SectionHeading } from "@/components/ui/primitives";
+import type { Faq } from "@/content/faqs";
+import { industries } from "@/content/industries";
+import { results, site, testimonials } from "@/content/site";
+import { cn } from "@/lib/cn";
+import { icons } from "@/lib/icons";
+
+/* ---------- Inner page hero ---------- */
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  children,
+  night,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  lead: React.ReactNode;
+  children?: React.ReactNode;
+  night?: boolean;
+}) {
+  return (
+    <section className={cn("relative overflow-hidden", night ? "dot-grid bg-night-900 text-white" : "bg-white")}>
+      {!night && (
+        <div
+          aria-hidden
+          className="ledger-paper absolute inset-0 opacity-70 [--margin:5%] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
+      )}
+      {night && (
+        <div
+          aria-hidden
+          className="absolute -top-40 left-1/3 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(33_166_185/0.28),transparent)]"
+        />
+      )}
+      <Container className="relative py-16 sm:py-20 lg:py-24">
+        <SectionHeading as="h1" eyebrow={eyebrow} title={title} lead={lead} night={night} />
+        {children && <div className="mt-10">{children}</div>}
+      </Container>
+    </section>
+  );
+}
+
+/* ---------- Product tour bento ---------- */
+export function ProductBento() {
+  const tiles = [
+    {
+      id: "dashboard",
+      title: "A dashboard that talks money",
+      text: "Cash, receivables, payables, GST and profit, each card one click from its report.",
+      ui: (
+        <div className="space-y-2.5">
+          <KpiGrid count={6} className="lg:grid-cols-2" />
+          <NeedsAttentionMini />
+          <MonthBarsMini />
+        </div>
+      ),
+      span: "lg:col-span-2 lg:row-span-2",
+    },
+    {
+      id: "vouchers",
+      title: "GST invoices that post themselves",
+      text: "Bill-to, ship-to, e-way details, straight to the ledger.",
+      ui: <InvoiceListMini />,
+    },
+    {
+      id: "gst-tds",
+      title: "Returns ready when you are",
+      text: "GSTR-1, 3B, 2B matching and TDS from your books.",
+      ui: <GstMini />,
+    },
+    {
+      id: "reports",
+      title: "160+ reports, plus yours",
+      text: "Share as a link, schedule by mail, export to Excel or PDF.",
+      ui: <ReportCenterMini />,
+      span: "lg:col-span-2",
+    },
+    {
+      id: "approvals",
+      title: "Four approvals before payment",
+      text: "Team Leader → Taxation → Account HOD → Treasury.",
+      ui: <ApprovalsMini />,
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {tiles.map((t) => (
+        <Link
+          key={t.id}
+          href={`/features#${t.id}`}
+          className={cn(
+            "group flex flex-col rounded-3xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(23_120_135/0.5)]",
+            t.span,
+          )}
+        >
+          <p className="text-lg font-semibold text-ink-900">{t.title}</p>
+          <p className="mt-1 text-sm text-ink-600">{t.text}</p>
+          <AppWindow title="iAccount" className="mt-4 flex-1" bodyClass="h-full">
+            {t.ui}
+          </AppWindow>
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+            Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
+      ))}
+      <div className="flex flex-col gap-5 rounded-3xl border border-line bg-brand-50 p-6 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="lg:flex lg:items-center lg:gap-10">
+          <p className="text-lg font-semibold text-ink-900 lg:shrink-0">And the rest of the books</p>
+          <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-ink-700 sm:grid-cols-2 lg:mt-0 lg:flex lg:flex-wrap lg:gap-x-8">
+            {[
+              "Fixed assets: WIP to register",
+              "Multi-company, branches, cost centres",
+              "Ledger ageing, retention, deposits",
+              "Audit log and ledger audit",
+            ].map((x) => (
+              <li key={x} className="flex gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden /> {x}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Link href="/features" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700">
+          See all features <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Industries ---------- */
+export function IndustriesGrid() {
+  return (
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {industries.map((i) => {
+        const Icon = icons[i.icon];
+        return (
+          <li key={i.slug}>
+            <Link
+              href={`/industries/${i.slug}`}
+              className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:shadow-[0_20px_40px_-28px_rgb(23_120_135/0.5)]"
+            >
+              <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                <Icon className="size-6" aria-hidden />
+              </span>
+              <p className="mt-5 text-lg font-semibold text-ink-900">{i.name}</p>
+              <p className="mt-1.5 flex-1 text-sm text-ink-600">{i.line}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                See how it fits <ArrowRight className="size-4" aria-hidden />
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/* ---------- Testimonials + result ---------- */
+export function Proof() {
+  const main = results[0];
+  return (
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="flex flex-col justify-between rounded-3xl bg-linear-to-br from-brand-600 to-brand-800 p-7 text-white lg:row-span-2">
+        <div>
+          <Eyebrow night className="border-white/20 bg-white/10 text-brand-100">
+            iAccount result
+          </Eyebrow>
+          <p className="mt-6 text-6xl font-bold tracking-tight">50%</p>
+          <p className="mt-2 text-xl font-semibold">faster month-end closing, with live GST reports</p>
+        </div>
+        <div className="mt-8 rounded-2xl bg-white/10 p-4 text-sm">
+          <p className="text-brand-100/80">Before</p>
+          <p className="font-medium">{main.before}</p>
+          <p className="mt-3 text-brand-100/80">After</p>
+          <p className="font-medium">{main.after}</p>
+        </div>
+      </div>
+      {testimonials.map((t) => (
+        <figure key={t.name} className="flex flex-col rounded-3xl border border-line bg-white p-6">
+          <Quote className="size-7 text-brand-300" aria-hidden />
+          <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-800">“{t.quote}”</blockquote>
+          <figcaption className="mt-5 flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
+              {t.initials}
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-ink-900">{t.name}</span>
+              <span className="block text-xs text-ink-500">{t.role}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+      <div className="rounded-3xl border border-dashed border-brand-200 bg-brand-50/50 p-6">
+        <p className="text-sm font-semibold text-ink-900">Across Delta deployments</p>
+        <ul className="mt-3 space-y-3">
+          {results.slice(1).map((r) => (
+            <li key={r.client} className="text-sm">
+              <span className="font-medium text-ink-900">{r.client}</span>
+              <span className="block text-ink-600">{r.after}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Implementation ---------- */
+export function GoLiveSteps() {
+  const steps = [
+    {
+      t: "Needs assessment",
+      d: "We study how your accounts team works today, and what reports your management needs.",
+    },
+    {
+      t: "Data migration",
+      d: "Masters, ledgers, opening balances and open bills, moved from Tally, Excel or old software.",
+    },
+    { t: "Integration", d: "Connect Inventory, Gate, CRM or third-party tools like ClearTax, Tally and WhatsApp." },
+    { t: "Training", d: "Hands-on, by department, in English, Hindi or Gujarati." },
+    { t: "AMC support", d: "Direct support from the engineers who configured your system. No middlemen." },
+  ];
+  return (
+    <ol className="grid grid-cols-1 gap-4 md:grid-cols-5">
+      {steps.map((s, i) => (
+        <li key={s.t} className="relative rounded-3xl border border-line bg-white p-5">
+          <span className="font-mono text-xs font-semibold text-brand-600">0{i + 1}</span>
+          <p className="mt-3 font-semibold text-ink-900">{s.t}</p>
+          <p className="mt-1.5 text-sm text-ink-600">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ---------- FAQ ---------- */
+export function FaqList({ faqs, night }: { faqs: Faq[]; night?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "divide-y rounded-3xl border",
+        night ? "divide-white/10 border-white/10" : "divide-line border-line bg-white",
+      )}
+    >
+      {faqs.map((f) => (
+        <details key={f.q} className="group px-6 py-1 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left">
+            <span className={cn("font-semibold", night ? "text-white" : "text-ink-900")}>{f.q}</span>
+            <Plus
+              className={cn(
+                "size-5 shrink-0 transition-transform group-open:rotate-45",
+                night ? "text-mint-400" : "text-brand-600",
+              )}
+              aria-hidden
+            />
+          </summary>
+          <p className={cn("pb-5 text-[15px] leading-relaxed", night ? "text-brand-100/80" : "text-ink-600")}>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Final CTA (Intelligence mode) ---------- */
+export function CtaBand({
+  title = "See your own numbers answer back.",
+  lead = "Book a free demo. We'll show iAccount and DeltaIQ on a company like yours, in English, Hindi or Gujarati.",
+  source = "cta-band",
+}: {
+  title?: string;
+  lead?: string;
+  source?: string;
+}) {
+  return (
+    <IntelligencePanel>
+      <Container className="grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-28">
+        <div>
+          <Eyebrow night>Free demo</Eyebrow>
+          <h2 className="mt-5 text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl">
+            {title.split(" ").slice(0, -2).join(" ")}{" "}
+            <span className="text-gradient-night">{title.split(" ").slice(-2).join(" ")}</span>
+          </h2>
+          <p className="mt-5 max-w-lg text-lg text-brand-100/80">{lead}</p>
+          <div className="mt-8 flex flex-wrap gap-3 text-sm">
+            <a
+              href={site.phoneHref}
+              className="rounded-full border border-white/20 px-4 py-2 font-semibold text-white hover:bg-white/10"
+            >
+              Call {site.phone}
+            </a>
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-white/20 px-4 py-2 font-semibold text-white hover:bg-white/10"
+            >
+              WhatsApp {site.whatsapp}
+            </a>
+            <OpenDeltaIQButton className="inline-flex items-center gap-2 rounded-full border border-mint-400/40 px-4 py-2 font-semibold text-mint-300 hover:bg-mint-400/10">
+              Try DeltaIQ{" "}
+              <Keycap size="sm" className="border-white/20 border-b-white/30 bg-white/10 text-white">
+                Alt+K
+              </Keycap>
+            </OpenDeltaIQButton>
+          </div>
+        </div>
+        <div className="rounded-3xl border border-white/10 bg-night-950/60 p-6 backdrop-blur sm:p-8">
+          <DemoForm night source={source} />
+        </div>
+      </Container>
+    </IntelligencePanel>
+  );
+}

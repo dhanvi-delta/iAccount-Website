@@ -45,7 +45,24 @@ After login there are 11 apps: Configuration, Inventory, **iAccount (19 modules)
 
 ## 3. Competitor websites
 
-_Competitor findings are added below._
+Seven sites were checked. Five loaded: Tally, Zoho Books (India), Xero, Vyapar and Busy. QuickBooks India returned a 502 error; Intuit closed QuickBooks Online in India in 2023. Marg failed with a TLS error.
+
+| Site | Hero | AI story | Pricing | Standout idea | Weakness |
+|---|---|---|---|---|---|
+| **Tally (TallyPrime)** | Carousel: "A NEW IRA OF Thoughtful Intelligence"; "Everything your business needs. All in TallyPrime." | **TallyIra**: AI document processing ("80% of manual data entry saved"); principles such as "nothing posts without your approval" | ₹750/month to ₹22,500 lifetime, AI sold per page | Product screens rebuilt in HTML with clickable hotspots; sticky feature tabs | The carousel buries the message; dense footer |
+| **Zoho Books IN** | "AI-powered accounting software for Indian businesses" | Zia: "ask questions in plain English", agentic AI, but only one card and no demo | ₹749–₹7,999/org/month, free plan, monthly/yearly toggle | Bento grid where each card has a small animated UI scene; a "Demo organization" sandbox | AI is claimed but never shown working |
+| **Xero** | "Know your numbers. Control your cash flow." | JAX ("Just Ask Xero") shown as a static chat mockup: question → thinking → chart | Big discounts, "Usually $27 → $5.40" | Most polished: playful copy, floating UI chips on photos | Not built for India |
+| **Vyapar** | "Best GST Billing Software for Small Businesses in India" | None beyond OCR scan-to-bill | Lifetime free plan | A "day in the life" timeline, live counters, language chips in native scripts | Very long page, keyword-stuffed headings |
+| **Busy** | "#1 Accounting & GST Billing Software for SMBs" | None | ₹5,000+/year (listed in the FAQ) | Free GST and HSN tools used to bring in visitors | No product screenshots on the home page |
+
+**Patterns every good site shares:** a hero naming the job plus GST, one strong CTA, a big customer count, real product UI, industry pages, transparent INR pricing, a long FAQ, and a switching offer from Tally.
+
+**Gaps no competitor fills, which this site now takes:**
+- **AI visitors can try.** Every competitor's AI is a static picture. iAccount's site has a working DeltaIQ demo in the hero and on Alt+K.
+- **AI that shows its proof.** None shows where an answer comes from. DeltaIQ links every answer to its report.
+- **AI in Indian languages.** Nobody shows a regional-language AI question. The site shows a Gujarati one (to be confirmed by the owner).
+- **Books that check themselves.** No competitor shows proactive problem detection. The "Needs attention" demo does.
+- **GST-specific AI and checks.** GSTR-2B matching is shown working, not just listed.
 
 ## 4. Positioning: what iAccount can own
 
