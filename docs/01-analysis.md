@@ -1,0 +1,68 @@
+# iAccount + AI Website: Research and Analysis
+
+*Researched 14 Dec 2026 from deltainfosoft.com, the live iAccount demo (Delta iERP 2.0) and seven competitor websites.*
+
+## 1. deltainfosoft.com (brand to follow)
+
+**What it is:** a modern Next.js site with a white, clean SaaS look, Delta teal colours and the Inter font. The homepage headline is "AI-Integrated ERP Software Company in India to Automate & Scale Your Business".
+
+**Brand style to keep**
+- Colours (read from the live CSS): primary teal `#177887`, accent teal `#21A6B9`, deep teal `#0E3A46`, light teal tints `#F0FAFA` / `#D5F5F8` / `#A1EBF2`, a teal-to-mint gradient on key words, emerald `#059669` for success, ink `#111827`, grey text `#4B5563`.
+- Font: Inter everywhere (84px bold H1, 48px semi-bold H2).
+- Pieces: uppercase letter-spaced "eyebrow" pills above titles, large rounded white cards, teal gradient pill buttons ("GET IN TOUCH", "Explore Platform"), floating dashboard cards in the hero ("AI SYNCED 100%", "+40% Gain", "5,000+ Hrs"), a slim top bar with phone and email, a floating WhatsApp button, a mega-menu for expos and products.
+- Voice: confident, B2B, "Exponential growth partner".
+
+**Facts to reuse:** since 2010 in Ahmedabad; 400+ projects, 250+ clients, 15+ years, 98% retention; offices in Ahmedabad, Palanpur and Jaipur; Zoho, Odoo, ClearTax and DoubleTick partners; client logos (Waterman, Duke Plasto, Desire Energy, Rotodel, Grundfos, L&T); video testimonials; training in English, Hindi and Gujarati.
+
+**Current iAccount page (/solutions/iaccount): what's weak**
+1. Much of it is copied from iERP: "Who Can Use Delta iERP?", the iERP comparison table, the iERP FAQs and "See Delta iERP Live". There is little that is specific to accounting.
+2. A "System Architecture" block (Kafka, Redis, <25ms latency, TLS 1.3) speaks to developers, not to owners or accountants.
+3. **DeltaIQ isn't mentioned anywhere**, even though the AI assistant already exists in the product. This is the biggest missed opportunity.
+4. It doesn't show the real iAccount UI, which looks much better than the generic images on the page.
+5. Nothing on keyboard shortcuts, GSTR-2B reconciliation, the 4-level approvals, the Report Center or the "Needs attention" checks.
+6. No pricing signal, no migration story from Tally/Excel, no dedicated GST page for search.
+
+## 2. The real product: iAccount in Delta iERP 2.0 (demo.ierp.in)
+
+After login there are 11 apps: Configuration, Inventory, **iAccount (19 modules)**, Vendor Portal, Gate, PPC, Reports, CRM, Proniq, MyTime and TrackoniQ. The UI is modern and clean, green/teal, with Inter, colour-coded KPI cards and keyboard hints everywhere.
+
+**Standout things the website should sell:**
+
+| Feature | Why it sells |
+|---|---|
+| **DeltaIQ AI assistant** (Alt+K) | Ask in your own words, or by voice. Answers come with figures, a chart, a table and a link to the source report, with Copy and Excel buttons. It is **read-only** and **respects role rights**. Users already ask in Gujarati ("Mane bank balance janav"). |
+| **"Needs attention" panel** | The books check themselves, e.g. "The Balance Sheet does not tally — CRITICAL", with a plain-language fix. |
+| **Accounts Dashboard** | Cash & Bank, Customers owe you, You owe suppliers, GST position, Sales, Expenses, Gross and Net profit. Present mode for meetings. |
+| **Insights** | Profit Bridge ("ties to the P&L to the paisa"), Expense Map, Concentration, Heatmaps, Books Activity. |
+| **Keyboard-first** | F1 Cash Receipt, F2 Cash Payment, F3 Bank Receipt, F10 Bank Payment, F6 Contra, 2-letter codes for every screen, Find/Calculator/Help keys. Familiar for Tally users. |
+| **GST & TDS** | GSTR-1, GSTR-3B, GSTR-2B reconciliation (upload the portal JSON, auto-match to purchase bills), e-way bill on invoices, RCM register, TDS reports, MSME supplier payments. |
+| **4-level payment approvals** | Team Leader → Taxation → Account HOD → Treasury. |
+| **Report Center** | 161 reports: standard, ready-made and custom. Share as a link, schedule, mail, export to Excel or PDF. |
+| **Industry depth** | Retention ageing, customer security deposits, deductions against invoices (construction/EPC), fixed asset WIP, cost centres, multi-company and multi-branch. |
+| **Ecosystem** | Works with Inventory, Vendor Portal (vendor scoring out of 100), Gate, PPC, CRM, Proniq, MyTime and TrackoniQ. |
+
+**Note for marketing screenshots:** the demo company currently shows a Balance Sheet that does not tally, plus real-looking names and contact details. Use coded mock UIs with fictional sample data, or set up a clean demo company before taking screenshots.
+
+## 3. Competitor websites
+
+_Competitor findings are added below._
+
+## 4. Positioning: what iAccount can own
+
+1. **"Accounting that answers back."** Competitors describe AI as automation or a bolt-on. iAccount already has a working assistant that cites its source report, is read-only and respects permissions. That makes it the most trustworthy AI story in Indian accounting.
+2. **Ask in your language.** Real users ask DeltaIQ in Gujarati. No competitor site shows a regional-language AI conversation. (Confirm the officially supported languages first.)
+3. **Keyboard-first like Tally, smart like modern SaaS.** This links the familiar to the new.
+4. **Books that check themselves.** The "Needs attention" checks are a concrete, visual proof of intelligence.
+5. **Built for Indian manufacturing and EPC.** Retention, security deposits, 4-level approvals, gate-to-ledger. Most generic SME tools don't cover this.
+6. **Direct engineering team in Ahmedabad.** Training in English, Hindi and Gujarati, and no dealer middlemen.
+
+## 5. Creative concept
+
+**"The Living Ledger":** Delta brand colours and the Inter font, with three new ideas:
+- **Δ = change.** The Delta triangle becomes the site's motif, and "Δ chips" show how figures change.
+- **From bahi-khata to AI.** The hero background is a ruled ledger page that turns into a live digital grid, then into the AI panel.
+- **Two modes.** Light "Ledger" sections for the product, and a dark night-teal "Intelligence" mode whenever DeltaIQ appears.
+
+Signature interactions: a live-looking DeltaIQ chat in the hero; Alt+K opens it on any page (just like the product); a keyboard playground; a "watch a sale post itself" double-entry animation; a self-checking balance scale; a GSTR-2B matching animation; an approval relay; a Profit Bridge waterfall; an ecosystem orbit; a month-end time calculator; and a 404 page that "doesn't tally".
+
+The full build instructions are in [02-master-prompt.md](./02-master-prompt.md).
