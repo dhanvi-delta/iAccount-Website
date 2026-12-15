@@ -46,7 +46,7 @@ export default function SwitchPage() {
         lead="Moving from Tally, Excel or older software? Delta's team moves your data, trains your people and stays with you after go-live."
       />
 
-      <section className="pb-20 sm:pb-28">
+      <section className="pt-4 pb-12 sm:pb-16">
         <Container className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="fold rounded-3xl border border-line bg-white p-7">
             <p className="text-sm font-semibold tracking-wide text-ink-500 uppercase">What stays the same</p>
@@ -82,7 +82,7 @@ export default function SwitchPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading eyebrow="The move" title="How Delta gets you live" />
           <div className="mt-12">
@@ -91,7 +91,7 @@ export default function SwitchPage() {
         </Container>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading eyebrow="Feels familiar" title="Your accountants' fingers already know the way." />
           <div className="mt-12">

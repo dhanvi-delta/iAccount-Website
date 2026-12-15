@@ -52,8 +52,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${mono.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+    <html
+      // Browser extensions (Grammarly, translators, dark-mode tools) add attributes to <html>/<body>
+      // before React loads. This hides only those attribute differences on these two elements.
+      suppressHydrationWarning
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${mono.variable}`}
+    >
+      <body suppressHydrationWarning className="flex min-h-dvh flex-col">
         <a
           href="#main"
           className="sr-only z-[60] rounded-full bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

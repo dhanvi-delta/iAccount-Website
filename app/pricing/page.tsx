@@ -80,7 +80,7 @@ export default function PricingPage() {
         }
         lead="Pricing is tailored to your users, companies and modules. Tell us about your business and we'll send a clear quote."
       />
-      <section className="pb-20 sm:pb-28">
+      <section className="pt-4 pb-12 sm:pb-16">
         <Container>
           <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {plans.map((p) => (

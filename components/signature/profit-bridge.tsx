@@ -41,7 +41,7 @@ export function ProfitBridge() {
   const reduce = useReducedMotion();
 
   return (
-    <figure>
+    <figure className="mx-auto w-full max-w-[1200px]">
       <div className="no-scrollbar -mx-2 overflow-x-auto px-2">
         <svg
           ref={ref}

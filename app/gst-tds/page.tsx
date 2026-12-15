@@ -92,7 +92,7 @@ export default function GstPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
@@ -123,7 +123,7 @@ export default function GstPage() {
         </Container>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             align="left"

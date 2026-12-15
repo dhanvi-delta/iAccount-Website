@@ -7,7 +7,7 @@ export const metadata = pageMeta({ title: "Terms", description: "Terms of use fo
 // TODO (owner): replace with Delta Infosoft's reviewed terms.
 export default function TermsPage() {
   return (
-    <Container className="max-w-3xl py-16 sm:py-24">
+    <Container className="max-w-3xl py-12 sm:py-16">
       <h1 className="text-4xl font-bold tracking-tight text-ink-900">Terms of use</h1>
       <div className="mt-8 space-y-5 text-ink-700 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink-900">
         <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">

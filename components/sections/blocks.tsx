@@ -47,7 +47,7 @@ export function PageHero({
           className="absolute -top-40 left-1/3 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.28),transparent)]"
         />
       )}
-      <Container className="relative py-16 sm:py-20 lg:py-24">
+      <Container className="relative py-10 sm:py-14 lg:py-16">
         <SectionHeading as="h1" eyebrow={eyebrow} title={title} lead={lead} night={night} />
         {children && <div className="mt-10">{children}</div>}
       </Container>
@@ -146,7 +146,7 @@ export function ProductBento() {
 /* ---------- Industries ---------- */
 export function IndustriesGrid() {
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
       {industries.map((i) => {
         const Icon = icons[i.icon];
         return (
@@ -270,7 +270,7 @@ export function FaqSection({
   const slug = (label: string) => "faq-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const count = groups.reduce((n, g) => n + g.faqs.length, 0);
   return (
-    <section id="faq" className={cn("py-20 sm:py-28", className)}>
+    <section id="faq" className={cn("py-12 sm:py-16 lg:py-20", className)}>
       <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
@@ -382,7 +382,7 @@ export function CtaBand({
 }) {
   return (
     <IntelligencePanel>
-      <Container className="grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-28">
+      <Container className="grid grid-cols-1 gap-10 py-12 sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-16">
         <div>
           <Eyebrow night>Free demo</Eyebrow>
           <h2 className="mt-5 text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl">

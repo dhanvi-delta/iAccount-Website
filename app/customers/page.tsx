@@ -26,12 +26,12 @@ export default function CustomersPage() {
         lead="Manufacturers, pump makers, EPC contractors and distributors run on Delta Infosoft software. Here's what changed for them."
       />
       <ClientMarquee />
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <Proof />
         </Container>
       </section>
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading eyebrow="Before & after" title="Measured results" />
           <div className="mt-12 overflow-x-auto rounded-3xl border border-line bg-white">

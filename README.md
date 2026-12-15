@@ -45,7 +45,9 @@ npm run lint
   - light sections for the product, a deep-teal "Intelligence mode" wherever DeltaIQ appears.
 - **iAccount + AI content:** "Books by iAccount. Answers by AI." equation, a role-based question library that plays answers in the DeltaIQ chat (`components/signature/ask-library.tsx`), "Seven clicks, or one question" (`components/signature/clicks-vs-question.tsx`) and the "What you can ask" topic grid on `/ai`.
 - **Alt+K** opens the DeltaIQ demo on any page, just like in the product.
-- All figures in demos belong to a fictional "Your Company Pvt. Ltd." and are labelled *Sample data*.
+- **Page frame:** one frame for the whole site, nearly edge to edge. `Container` (`components/ui/primitives.tsx`), the header, top bar and mega menu all use `max-w-480` (1920px cap) with slim gutters `px-4 sm:px-6 lg:px-8 xl:px-10`. Sections use `py-12 sm:py-16 lg:py-20` at most; keep new sections in that range.
+- All figures in demos come from one dummy dataset for an invented company, "Kesar Demo Industries" (`content/demo-data.ts`), and are labelled as dummy data.
+- `<html>` and `<body>` carry `suppressHydrationWarning` because browser extensions (password managers, translators, Grammarly) add attributes to them before React loads, which shows up as an "Issue" in `next dev`.
 - Every animation has a reduced-motion fallback. Demos below the fold mount when they scroll near (`components/lazy-demo.tsx`) to keep the first load light.
 
 ## Before launch

@@ -32,7 +32,7 @@ export default function AiPage() {
           aria-hidden
           className="absolute right-0 bottom-0 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.2),transparent)]"
         />
-        <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1fr] lg:py-24">
+        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 sm:py-14 lg:grid-cols-[1fr_1fr] lg:py-24">
           <div>
             <Eyebrow night>DeltaIQ · the AI inside Delta iAccount</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.04] font-bold tracking-tight text-balance sm:text-6xl">
@@ -61,14 +61,14 @@ export default function AiPage() {
       </section>
 
       {/* Principles */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Trust first"
             title="An AI your auditor would approve of."
             lead="DeltaIQ was built for finance teams, where a wrong number is worse than no number. Four rules shape every answer."
           />
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Lock,
@@ -104,10 +104,10 @@ export default function AiPage() {
       </section>
 
       {/* How it works */}
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading eyebrow="How it works" title="From your question to a checked answer, in seconds." />
-          <ol className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-4">
+          <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-4">
             {[
               {
                 icon: Mic,
@@ -144,7 +144,7 @@ export default function AiPage() {
       </section>
 
       {/* What you can ask about */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="What you can ask"
@@ -155,7 +155,7 @@ export default function AiPage() {
             }
             lead="Ask about money owed, payables, sales, purchases, cash, profit, GST, branches and stock. Every answer comes from iAccount's own reports."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <AiTopics />
           </div>
         </Container>
@@ -163,7 +163,7 @@ export default function AiPage() {
 
       {/* Question library */}
       <IntelligencePanel>
-        <Container className="py-20 sm:py-28">
+        <Container className="py-12 sm:py-16 lg:py-20">
           <SectionHeading
             night
             eyebrow="Question library"
@@ -174,14 +174,14 @@ export default function AiPage() {
             }
             lead="Owners, finance heads, accountants and sales heads ask different things. Try their questions on sample books."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <LazyDemo name="askLibrary" placeholder="min-h-[1270px] md:min-h-[1100px] lg:min-h-[650px]" />
           </div>
         </Container>
       </IntelligencePanel>
 
       {/* Seven clicks */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Why it matters"
@@ -192,7 +192,7 @@ export default function AiPage() {
             }
             lead="The report is still there when you want it. DeltaIQ just gets you to the answer first."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <LazyDemo name="clicks" placeholder="min-h-[820px] lg:min-h-[530px]" />
           </div>
         </Container>

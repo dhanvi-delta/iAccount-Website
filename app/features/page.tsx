@@ -92,7 +92,7 @@ export default function FeaturesPage() {
       </PageHero>
 
       {/* A day with iAccount */}
-      <section className="bg-surface py-16 sm:py-20">
+      <section className="bg-surface py-10 sm:py-14">
         <Container>
           <p className="text-center text-xs font-semibold tracking-[0.18em] text-ink-500 uppercase">
             A day with iAccount
@@ -113,7 +113,7 @@ export default function FeaturesPage() {
         {featureGroups.map((f, i) => {
           const Icon = icons[f.icon];
           return (
-            <section key={f.id} id={f.id} className="scroll-mt-28 py-14 sm:py-20">
+            <section key={f.id} id={f.id} className="scroll-mt-28 py-8 sm:py-10">
               <Container className={cn("grid items-center gap-10 lg:grid-cols-2 lg:gap-16")}>
                 <div className={cn(i % 2 === 1 && "lg:order-2")}>
                   <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
@@ -150,7 +150,7 @@ export default function FeaturesPage() {
         })}
       </div>
 
-      <section className="bg-brand-50/60 py-20 sm:py-28">
+      <section className="bg-brand-50/60 py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading eyebrow="Try it" title="Feel the speed of keyboard-first entry." />
           <div className="mt-12">

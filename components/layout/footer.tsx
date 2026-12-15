@@ -147,7 +147,7 @@ export function Footer() {
         </div>
 
         {/* Offices */}
-        <ul className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {site.offices.map((o) => (
             <li key={o.city} className="flex gap-3 rounded-2xl border border-line bg-white p-5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />

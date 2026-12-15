@@ -19,7 +19,7 @@ export default function Home() {
       {/* 1 · Hero */}
       <section className="relative overflow-hidden">
         <MotionBackground />
-        <Container className="relative grid grid-cols-1 items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-20 lg:pb-24">
+        <Container className="relative grid grid-cols-1 items-center gap-12 pt-8 pb-12 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-14 lg:pb-16">
           <div>
             <Eyebrow>Delta iAccount + AI</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.02] font-bold tracking-tight text-balance text-ink-900 sm:text-6xl lg:text-7xl">
@@ -56,7 +56,7 @@ export default function Home() {
             <DeltaIQChat variant="hero" />
           </HeroArt>
         </Container>
-        <Container className="relative pb-14">
+        <Container className="relative pb-10">
           <Island>
             <StatsBand />
           </Island>
@@ -67,7 +67,7 @@ export default function Home() {
       <ClientMarquee />
 
       {/* 2b · Books + AI = Answers */}
-      <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="iAccount + AI"
@@ -78,14 +78,14 @@ export default function Home() {
             }
             lead="Delta iAccount keeps your books right. DeltaIQ, the AI inside it, reads them for you and answers in seconds, with the proof attached."
           />
-          <div className="mt-16">
+          <div className="mt-12">
             <AiEquation />
           </div>
         </Container>
       </section>
 
       {/* 3 · Bahi-khata to DeltaIQ */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="From bahi-khata to AI"
@@ -97,7 +97,7 @@ export default function Home() {
             }
             lead="Every generation made accounting faster. iAccount + DeltaIQ makes it answer back."
           />
-          <div className="mt-16">
+          <div className="mt-12">
             <LazyDemo name="timeline" placeholder="min-h-[1200px] sm:min-h-[600px] lg:min-h-[320px]" />
           </div>
         </Container>
@@ -105,7 +105,7 @@ export default function Home() {
 
       {/* 4 · Meet DeltaIQ (Intelligence mode) */}
       <IntelligencePanel id="deltaiq">
-        <Container className="py-20 sm:py-28">
+        <Container className="py-12 sm:py-16 lg:py-20">
           <SectionHeading
             night
             eyebrow="Meet DeltaIQ"
@@ -117,7 +117,7 @@ export default function Home() {
             }
             lead="DeltaIQ lives inside iAccount. Press Alt+K on any screen and ask the way you'd ask your accountant: typed or spoken, in your own words."
           />
-          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               {
                 icon: MessageCircle,
@@ -144,7 +144,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-14">
+          <div className="mt-10">
             <p className="mb-5 text-sm font-semibold tracking-[0.14em] text-mint-300 uppercase">
               Pick your role. Pick a question. Watch DeltaIQ answer.
             </p>
@@ -154,7 +154,7 @@ export default function Home() {
       </IntelligencePanel>
 
       {/* 5b · Seven clicks or one question */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Why AI in accounts"
@@ -165,28 +165,28 @@ export default function Home() {
             }
             lead="Every day an owner asks something simple: who owes us, how are sales, are we in profit? Here is the difference DeltaIQ makes."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <LazyDemo name="clicks" placeholder="min-h-[820px] lg:min-h-[530px]" />
           </div>
         </Container>
       </section>
 
       {/* 6 · Product tour */}
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="The product"
             title="Everything the accounts team needs. Nothing they have to type twice."
             lead="19 modules, from vouchers to fixed assets, sharing one set of items, parties and ledgers with the rest of Delta iERP."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <ProductBento />
           </div>
         </Container>
       </section>
 
       {/* 7 · Watch a sale post itself */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             align="left"
@@ -205,7 +205,7 @@ export default function Home() {
       </section>
 
       {/* 8 · Keyboard playground */}
-      <section className="relative overflow-hidden bg-brand-50/60 py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-brand-50/60 py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Keyboard-first"
@@ -219,7 +219,7 @@ export default function Home() {
       </section>
 
       {/* 9 · GST */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
@@ -253,7 +253,7 @@ export default function Home() {
       </section>
 
       {/* 10 · Approvals */}
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Controls"
@@ -267,7 +267,7 @@ export default function Home() {
       </section>
 
       {/* 11 · Profit bridge */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
             <SectionHeading
@@ -291,45 +291,45 @@ export default function Home() {
       </section>
 
       {/* 12 · Ecosystem */}
-      <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-20 sm:py-28">
+      <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Works alone. Better together."
             title="iAccount at the centre of Delta iERP."
             lead="Start with accounts. Add Inventory, Gate, Vendor Portal or PPC later, without migrating. Everything lands in the same books."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <LazyDemo name="orbit" placeholder="min-h-[660px] md:min-h-[865px] lg:min-h-[590px]" />
           </div>
         </Container>
       </section>
 
       {/* 13 · Industries */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Industries"
             title="Shaped by 15 years of Indian shop floors and sites."
             lead="Delta has built software for manufacturers, contractors and distributors since 2010. iAccount carries that knowledge."
           />
-          <div className="mt-14">
+          <div className="mt-10">
             <IndustriesGrid />
           </div>
         </Container>
       </section>
 
       {/* 14 · Proof */}
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading eyebrow="Results" title="Faster closes. Clearer numbers. Local support." />
-          <div className="mt-14">
+          <div className="mt-10">
             <Proof />
           </div>
         </Container>
       </section>
 
       {/* 15 · Go live */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="How we get you live"
@@ -343,7 +343,7 @@ export default function Home() {
       </section>
 
       {/* 16 · Calculator */}
-      <section className="bg-brand-50/60 py-20 sm:py-28">
+      <section className="bg-brand-50/60 py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Your month-end"

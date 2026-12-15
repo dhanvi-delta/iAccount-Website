@@ -67,13 +67,13 @@ export function Header() {
       <nav
         ref={navRef}
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-330 items-center gap-6 px-5 sm:px-8 lg:h-18"
+        className="mx-auto flex h-16 w-full max-w-480 items-center gap-6 px-4 sm:px-6 lg:h-18 lg:px-8 xl:px-10"
       >
         <Link href="/" className="shrink-0" aria-label="iAccount home" onClick={() => setMenu(null)}>
           <Logo />
         </Link>
 
-        <ul className="ml-auto hidden items-center gap-1 lg:flex">
+        <ul className="mx-auto hidden items-center gap-1 lg:flex">
           <DropTrigger id="product" label="Product" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
           <li>
             <NavLink href="/ai">
@@ -91,7 +91,7 @@ export function Header() {
           <DropTrigger id="company" label="Company" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
         </ul>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-4">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {site.signInUrl && (
             <a
               href={site.signInUrl}
@@ -130,7 +130,7 @@ export function Header() {
               onMouseEnter={() => openMenu(menu)}
               onMouseLeave={scheduleClose}
             >
-              <div className="mx-auto max-w-330 px-8">
+              <div className="mx-auto w-full max-w-480 px-8 xl:px-10">
                 <div className="mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_-24px_rgb(17_24_39/0.25)]">
                   {menu === "product" && <ProductPanel onNavigate={() => setMenu(null)} />}
                   {menu === "industries" && <IndustryPanel onNavigate={() => setMenu(null)} />}

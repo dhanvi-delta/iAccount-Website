@@ -91,7 +91,7 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-20 sm:py-24">
+      <section className="bg-surface py-12 sm:py-16">
         <Container>
           <SectionHeading eyebrow="Things to try" title="Six things to do in the next five minutes" />
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,7 +110,7 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <section className="py-20 sm:py-24">
+      <section className="py-12 sm:py-16">
         <Container>
           <SectionHeading
             eyebrow="From demo to your books"
