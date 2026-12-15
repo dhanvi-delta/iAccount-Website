@@ -1,8 +1,9 @@
 "use client";
 
 import { m, AnimatePresence } from "motion/react";
-import { ArrowRight, ChevronDown, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, ChevronDown, House, Menu, Sparkles, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
@@ -13,8 +14,16 @@ import { icons } from "@/lib/icons";
 
 type MenuId = "product" | "industries" | "company" | null;
 
+/** Which top-level tab a page belongs to, so the current section is highlighted. */
+const SECTION: Record<Exclude<MenuId, null>, (path: string) => boolean> = {
+  product: (p) => ["/features", "/integrations", "/free-demo", "/watch"].some((x) => p.startsWith(x)),
+  industries: (p) => p.startsWith("/industries"),
+  company: (p) => ["/about", "/customers", "/switch-to-iaccount", "/contact", "/demo"].some((x) => p.startsWith(x)),
+};
+
 export function Header() {
   const [menu, setMenu] = useState<MenuId>(null);
+  const pathname = usePathname() ?? "/";
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -60,35 +69,64 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-colors duration-300",
+        // While the mobile menu is open the header (and the menu inside it) must sit above the floating buttons.
+        "sticky top-0 border-b transition-colors duration-300",
+        mobile ? "z-[60]" : "z-40",
         scrolled ? "border-line bg-white/85 backdrop-blur-xl" : "border-transparent bg-white",
       )}
     >
-      <nav
-        ref={navRef}
-        aria-label="Main"
-        className="flex h-16 w-full items-center gap-6 px-4 sm:px-6 lg:h-18"
-      >
+      <nav ref={navRef} aria-label="Main" className="flex h-16 w-full items-center gap-6 px-4 sm:px-6 lg:h-18">
         <Link href="/" className="shrink-0" aria-label="Delta iAccount +AI, home" onClick={() => setMenu(null)}>
           <Logo />
         </Link>
 
-        <ul className="mx-auto hidden items-center gap-1 lg:flex">
-          <DropTrigger id="product" label="Product" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
+        <ul className="mx-auto hidden items-center gap-0.5 lg:flex xl:gap-1">
           <li>
-            <NavLink href="/ai">
+            <NavLink href="/" active={pathname === "/"}>
+              <House className="size-3.5" aria-hidden />
+              Home
+            </NavLink>
+          </li>
+          <DropTrigger
+            id="product"
+            label="Product"
+            menu={menu}
+            active={SECTION.product(pathname)}
+            onOpen={openMenu}
+            onLeave={scheduleClose}
+          />
+          <li>
+            <NavLink href="/ai" active={pathname.startsWith("/ai")}>
               <Sparkles className="size-3.5 text-leaf-600" aria-hidden />
               DeltaIQ AI
             </NavLink>
           </li>
-          <DropTrigger id="industries" label="Industries" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
+          <DropTrigger
+            id="industries"
+            label="Industries"
+            menu={menu}
+            active={SECTION.industries(pathname)}
+            onOpen={openMenu}
+            onLeave={scheduleClose}
+          />
           <li className="hidden xl:block">
-            <NavLink href="/gst-tds">GST & TDS</NavLink>
+            <NavLink href="/gst-tds" active={pathname.startsWith("/gst-tds")}>
+              GST & TDS
+            </NavLink>
           </li>
           <li>
-            <NavLink href="/pricing">Pricing</NavLink>
+            <NavLink href="/pricing" active={pathname.startsWith("/pricing")}>
+              Pricing
+            </NavLink>
           </li>
-          <DropTrigger id="company" label="Company" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
+          <DropTrigger
+            id="company"
+            label="Company"
+            menu={menu}
+            active={SECTION.company(pathname)}
+            onOpen={openMenu}
+            onLeave={scheduleClose}
+          />
         </ul>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
@@ -100,7 +138,10 @@ export function Header() {
               Sign in
             </a>
           )}
-          <Link href="/free-demo" className={buttonClass("secondary", "sm", "hidden md:inline-flex")}>
+          <Link
+            href="/free-demo"
+            className={buttonClass("secondary", "sm", "hidden md:inline-flex lg:hidden xl:inline-flex")}
+          >
             Free demo
           </Link>
           <Link href="/demo" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
@@ -167,6 +208,17 @@ export function Header() {
               </button>
             </div>
             <div className="flex-1 overflow-y-auto px-5 py-4">
+              <Link
+                href="/"
+                onClick={() => setMobile(false)}
+                aria-current={pathname === "/" ? "page" : undefined}
+                className={cn(
+                  "mb-2 flex items-center gap-2.5 rounded-xl px-3 py-3 text-lg font-semibold hover:bg-surface",
+                  pathname === "/" ? "bg-brand-50 text-brand-700" : "text-ink-900",
+                )}
+              >
+                <House className="size-5 text-brand-600" aria-hidden /> Home
+              </Link>
               <MobileGroup
                 title="Product"
                 items={productMenu.map((p) => ({ label: p.label, href: p.href }))}
@@ -189,7 +241,11 @@ export function Header() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setMobile(false)}
-                    className="block rounded-xl px-3 py-3 text-lg font-semibold text-ink-900 hover:bg-surface"
+                    aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+                    className={cn(
+                      "block rounded-xl px-3 py-3 text-lg font-semibold hover:bg-surface",
+                      pathname.startsWith(l.href) ? "bg-brand-50 text-brand-700" : "text-ink-900",
+                    )}
                   >
                     {l.label}
                   </Link>
@@ -208,11 +264,15 @@ export function Header() {
   );
 }
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+function NavLink({ href, active, children }: { href: string; active?: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14.5px] font-medium whitespace-nowrap transition-colors xl:px-3.5",
+        active ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-brand-50 hover:text-brand-700",
+      )}
     >
       {children}
     </Link>
@@ -223,12 +283,14 @@ function DropTrigger({
   id,
   label,
   menu,
+  active,
   onOpen,
   onLeave,
 }: {
   id: Exclude<MenuId, null>;
   label: string;
   menu: MenuId;
+  active?: boolean;
   onOpen: (id: MenuId) => void;
   onLeave: () => void;
 }) {
@@ -243,8 +305,8 @@ function DropTrigger({
           onOpen(open ? null : id);
         }}
         className={cn(
-          "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
-          open ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-brand-50 hover:text-brand-700",
+          "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] font-medium whitespace-nowrap transition-colors xl:px-3.5",
+          open || active ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-brand-50 hover:text-brand-700",
         )}
       >
         {label}
@@ -359,7 +421,9 @@ function MobileGroup({
   items: { label: string; href: string }[];
   onNavigate: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname() ?? "/";
+  const here = items.some((i) => pathname === i.href);
+  const [open, setOpen] = useState(here);
   return (
     <div className="border-b border-line py-1">
       <button
@@ -378,7 +442,11 @@ function MobileGroup({
               <Link
                 href={i.href}
                 onClick={onNavigate}
-                className="block rounded-lg px-5 py-2 text-[15px] text-ink-600 hover:bg-surface"
+                aria-current={pathname === i.href ? "page" : undefined}
+                className={cn(
+                  "block rounded-lg px-5 py-2 text-[15px] hover:bg-surface",
+                  pathname === i.href ? "bg-brand-50 font-semibold text-brand-700" : "text-ink-600",
+                )}
               >
                 {i.label}
               </Link>

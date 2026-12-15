@@ -19,7 +19,7 @@ const demos = {
   bridge: dynamic(() => import("@/components/signature/profit-bridge").then((m) => m.ProfitBridge)),
   orbit: dynamic(() => import("@/components/signature/ecosystem-orbit").then((m) => m.EcosystemOrbit)),
   askLibrary: dynamic(() => import("@/components/signature/ask-library").then((m) => m.AskLibrary)),
-  clicks: dynamic(() => import("@/components/signature/clicks-vs-question").then((m) => m.ClicksVsQuestion)),
+  planFinder: dynamic(() => import("@/components/signature/plan-finder").then((m) => m.PlanFinder)),
   calculator: dynamic(() => import("@/components/signature/time-calculator").then((m) => m.TimeCalculator)),
   tourFilm: dynamic(() => import("@/components/film/tour-film").then((m) => m.TourFilm)),
   productFilm: dynamic(() => import("@/components/film/product-film").then((m) => m.ProductFilm)),

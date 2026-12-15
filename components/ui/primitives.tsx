@@ -1,20 +1,31 @@
 import { cn } from "@/lib/cn";
-import { NoteTip } from "./logo";
+import type { LucideIcon } from "lucide-react";
+import { createElement } from "react";
+import { eyebrowIcon } from "@/lib/eyebrow-icons";
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
   // Page frame matching deltainfosoft.com: 1280px max (max-w-7xl) with 16 / 24 / 32px side padding.
   return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
 }
 
+/** The small pill above a heading. Its icon matches the words (lib/eyebrow-icons.ts) unless one is passed. */
 export function Eyebrow({
   children,
   night,
   className,
+  icon,
 }: {
   children: React.ReactNode;
   night?: boolean;
   className?: string;
+  icon?: LucideIcon;
 }) {
+  // The icon is a static component picked from a fixed map, not created here.
+  const glyph = createElement(icon ?? eyebrowIcon(children), {
+    className: cn("size-3.5 shrink-0", night ? "text-mint-400" : "text-leaf-600"),
+    "aria-hidden": true,
+    strokeWidth: 2.25,
+  });
   return (
     <span
       className={cn(
@@ -23,7 +34,7 @@ export function Eyebrow({
         className,
       )}
     >
-      <NoteTip className="h-3 w-4.5" />
+      {glyph}
       {children}
     </span>
   );
@@ -37,8 +48,11 @@ export function SectionHeading({
   align = "center",
   className,
   as: Tag = "h2",
+  icon,
 }: {
   eyebrow?: string;
+  /** Override the eyebrow's icon. */
+  icon?: LucideIcon;
   title: React.ReactNode;
   lead?: React.ReactNode;
   night?: boolean;
@@ -48,7 +62,11 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl", className)}>
-      {eyebrow && <Eyebrow night={night}>{eyebrow}</Eyebrow>}
+      {eyebrow && (
+        <Eyebrow night={night} icon={icon}>
+          {eyebrow}
+        </Eyebrow>
+      )}
       <Tag
         className={cn(
           "mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl md:leading-[1.1]",

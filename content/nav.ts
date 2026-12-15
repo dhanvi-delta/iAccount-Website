@@ -43,6 +43,7 @@ export const footerColumns = [
   {
     title: "Company",
     links: [
+      { label: "Home", href: "/" },
       { label: "About us", href: "/about" },
       { label: "Customers", href: "/customers" },
       { label: "Switch to iAccount", href: "/switch-to-iaccount" },

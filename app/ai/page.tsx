@@ -180,20 +180,20 @@ export default function AiPage() {
         </Container>
       </IntelligencePanel>
 
-      {/* Seven clicks */}
-      <section className="py-12 md:py-20">
+      {/* Plan finder */}
+      <section id="plan-finder" className="scroll-mt-24 py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="Why it matters"
+            eyebrow="Plan finder"
             title={
               <>
-                Seven clicks, <span className="text-gradient">or one question.</span>
+                What would DeltaIQ do <span className="text-gradient">for your business?</span>
               </>
             }
-            lead="The report is still there when you want it. DeltaIQ just gets you to the answer first."
+            lead="Answer four quick questions to see your iAccount setup and the questions DeltaIQ would answer for you, then book a demo built around it."
           />
           <div className="mt-10">
-            <LazyDemo name="clicks" placeholder="min-h-[820px] lg:min-h-[530px]" />
+            <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
           </div>
         </Container>
       </section>

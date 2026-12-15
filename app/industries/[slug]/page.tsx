@@ -81,7 +81,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
                 <Icon className="size-6" aria-hidden />
               </span>
-              <Eyebrow>{ind.name}</Eyebrow>
+              <Eyebrow icon={icons[ind.icon]}>{ind.name}</Eyebrow>
             </div>
             <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
               iAccount for <span className="text-gradient">{ind.name}</span>

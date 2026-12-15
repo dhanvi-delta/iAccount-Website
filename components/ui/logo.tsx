@@ -32,17 +32,6 @@ export function DeltaInfosoftLogo({ className }: { className?: string }) {
   return <Image src={deltaInfosoft} alt="Delta Infosoft" className={className} sizes="180px" />;
 }
 
-/** Small glyph: an aqua note with the green folded tip, as in the logo. */
-export function NoteTip({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 16" className={className} aria-hidden>
-      <path d="M2 4.5 20 1.5 18.5 6 3.5 8Z" fill="#67ad4c" />
-      <path d="M2 4.5 20 1.5 19 3.2Z" fill="#4e9634" />
-      <path d="M3.5 8 18.5 6 15 15.5 13.2 15.5 15.4 8.4 4.6 10Z" fill="#52c0c2" />
-    </svg>
-  );
-}
-
 /** Kept for the "Δ change" chip and diagrams. */
 export function Delta({ className }: { className?: string }) {
   return (

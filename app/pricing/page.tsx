@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/primitives";
 import type { Faq } from "@/content/faqs";
 import { cn } from "@/lib/cn";
+import { plans } from "@/content/plans";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
@@ -14,44 +15,6 @@ export const metadata = pageMeta({
     "iAccount pricing is tailored to your business: users, companies and the Delta modules you need. Implementation, migration, training and support from Delta's own team.",
   path: "/pricing",
 });
-
-// TODO (owner): decide on public plans. Until then, this page is quote-based and shows no prices.
-const plans = [
-  {
-    name: "iAccount",
-    for: "For businesses that want modern, GST-ready books first.",
-    items: [
-      "All 19 iAccount modules",
-      "DeltaIQ AI assistant",
-      "GST & TDS reports, GSTR-2B matching",
-      "160+ reports and your own",
-      "4-level payment approvals",
-    ],
-  },
-  {
-    name: "iAccount + Operations",
-    for: "For manufacturers and traders who want stock and gate tied to the books.",
-    items: [
-      "Everything in iAccount",
-      "Delta Inventory",
-      "Gate & barcode module",
-      "Vendor Portal",
-      "Purchase-to-pay in one flow",
-    ],
-    featured: true,
-  },
-  {
-    name: "Complete Delta iERP",
-    for: "For businesses running production, projects, HR and sales on one platform.",
-    items: [
-      "Everything in Operations",
-      "PPC: production planning & control",
-      "CRM, Proniq and TrackoniQ",
-      "MyTime HR & payroll",
-      "Custom workflows and reports",
-    ],
-  },
-];
 
 const faqs: Faq[] = [
   {

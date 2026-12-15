@@ -50,9 +50,9 @@ export default function Home() {
               </span>
             </h1>
             <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
-              GST-ready books for Indian businesses, with <strong className="font-semibold text-white">DeltaIQ AI</strong>{" "}
-              built in. Ask in plain words and get the figure, a chart and the report behind it, calculated from your
-              books and never guessed.
+              GST-ready books for Indian businesses, with{" "}
+              <strong className="font-semibold text-white">DeltaIQ AI</strong> built in. Ask in plain words and get the
+              figure, a chart and the report behind it, calculated from your books and never guessed.
             </p>
             <div className="mt-9">
               <Island>
@@ -66,25 +66,36 @@ export default function Home() {
               <ButtonLink href="/free-demo" size="lg" variant="nightGhost">
                 Try the free demo
               </ButtonLink>
-              <a href="#product-film" className="inline-flex h-12 items-center gap-2 px-3 font-semibold text-mint-300 hover:text-mint-400">
+              <a
+                href="#product-film"
+                className="inline-flex h-12 items-center gap-2 px-3 font-semibold text-mint-300 hover:text-mint-400"
+              >
                 <PlayCircle className="size-5" aria-hidden /> Watch the 50-second film
               </a>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-brand-100/75">
-              {["GST, e-way bill & TDS ready", "Keyboard-first like you're used to", "Made & supported in Ahmedabad"].map(
-                (t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="size-4 text-mint-400" aria-hidden /> {t}
-                  </li>
-                ),
-              )}
+              {[
+                "GST, e-way bill & TDS ready",
+                "Keyboard-first like you're used to",
+                "Made & supported in Ahmedabad",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Check className="size-4 text-mint-400" aria-hidden /> {t}
+                </li>
+              ))}
             </ul>
           </div>
 
           <div id="product-film" className="relative mx-auto mt-14 max-w-6xl scroll-mt-24">
-            <div aria-hidden className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(26_171_171/0.35),transparent)] blur-2xl" />
+            <div
+              aria-hidden
+              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(26_171_171/0.35),transparent)] blur-2xl"
+            />
             <div className="relative">
-              <LazyDemo name="productFilm" placeholder="aspect-video rounded-[1.25rem] bg-night-950 ring-1 ring-white/10" />
+              <LazyDemo
+                name="productFilm"
+                placeholder="aspect-video rounded-[1.25rem] bg-night-950 ring-1 ring-white/10"
+              />
             </div>
             <p className="relative mt-3 text-center text-xs text-brand-100/60">
               Product film · Record, Comply, Understand, Ask, Control · dummy data for an invented company
@@ -204,16 +215,24 @@ export default function Home() {
               lead="Six steps through the Free demo: pick a period and a branch, open any number, raise a GST invoice, check the return and ask DeltaIQ. Then try each step yourself."
             />
             <ol className="mt-7 grid grid-cols-2 gap-2 text-sm">
-              {["Pick a period", "Pick a branch", "Click any number", "Raise an invoice", "Check GST", "Ask DeltaIQ"].map(
-                (x, i) => (
-                  <li key={x} className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3 py-2 font-medium text-ink-800">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
-                      {i + 1}
-                    </span>
-                    {x}
-                  </li>
-                ),
-              )}
+              {[
+                "Pick a period",
+                "Pick a branch",
+                "Click any number",
+                "Raise an invoice",
+                "Check GST",
+                "Ask DeltaIQ",
+              ].map((x, i) => (
+                <li
+                  key={x}
+                  className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3 py-2 font-medium text-ink-800"
+                >
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
+                    {i + 1}
+                  </span>
+                  {x}
+                </li>
+              ))}
             </ol>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/free-demo">
@@ -228,20 +247,20 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 5b · Seven clicks or one question */}
-      <section className="py-12 md:py-20">
+      {/* 5b · Plan finder: a personal setup in four questions, and a demo request */}
+      <section id="plan-finder" className="scroll-mt-24 bg-surface py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="Why AI in accounts"
+            eyebrow="Plan finder"
             title={
               <>
-                Seven clicks, <span className="text-gradient">or one question.</span>
+                Find your iAccount setup <span className="text-gradient">in 30 seconds.</span>
               </>
             }
-            lead="Every day an owner asks something simple: who owes us, how are sales, are we in profit? Here is the difference DeltaIQ makes."
+            lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then get a demo built around it."
           />
           <div className="mt-10">
-            <LazyDemo name="clicks" placeholder="min-h-[820px] lg:min-h-[530px]" />
+            <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
           </div>
         </Container>
       </section>
