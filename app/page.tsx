@@ -19,7 +19,7 @@ export default function Home() {
       {/* 1 · Hero */}
       <section className="relative overflow-hidden">
         <MotionBackground />
-        <Container className="relative grid grid-cols-1 items-center gap-12 pt-8 pb-12 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-14 lg:pb-16">
+        <Container className="relative grid grid-cols-1 items-center gap-12 pt-8 pb-12 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-20 lg:pb-16">
           <div>
             <Eyebrow>Delta iAccount + AI</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.02] font-bold tracking-tight text-balance text-ink-900 sm:text-6xl lg:text-7xl">
