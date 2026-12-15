@@ -48,7 +48,7 @@ function IndustrySkeleton() {
   return (
     <section className="relative overflow-hidden" aria-busy="true">
       <MotionBackground />
-      <Container className="relative grid grid-cols-1 gap-12 py-10 sm:py-14 lg:grid-cols-[1fr_0.95fr] lg:py-24">
+      <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-24">
         <div className="space-y-5">
           <div className="h-4 w-32 rounded bg-line" />
           <div className="h-14 w-4/5 rounded-xl bg-line" />
@@ -72,7 +72,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
     <>
       <section className="relative overflow-hidden">
         <MotionBackground />
-        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 sm:py-14 lg:grid-cols-[1fr_0.95fr] lg:py-24">
+        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-24">
           <div>
             <Link href="/industries" className="text-sm font-medium text-brand-700 hover:underline">
               ← All industries
@@ -95,7 +95,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
         </Container>
       </section>
 
-      <section className="bg-surface py-12 sm:py-16">
+      <section className="bg-surface py-12 md:py-20">
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionHeading align="left" eyebrow="Sound familiar?" title="What slows the accounts team down" />
@@ -122,7 +122,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
         </Container>
       </section>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Proof" title="Trusted by Indian manufacturers and project businesses." />
           <div className="mt-12">

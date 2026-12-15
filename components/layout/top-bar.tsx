@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 export function TopBar() {
   return (
     <div className="overflow-hidden border-b border-line bg-surface text-[13px] text-ink-600">
-      <div className="mx-auto flex h-9 w-full max-w-480 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="flex h-9 w-full items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/free-demo" className="flex min-w-0 items-center gap-2 hover:text-brand-700">
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leaf-700 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
             <Sparkles className="size-3" aria-hidden /> New

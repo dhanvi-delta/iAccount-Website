@@ -102,7 +102,7 @@ export function DemoApp() {
     setToast(null);
   };
 
-  const common = { f, period, go: setView, ask: openIQ, newInvoice: () => setDialog(true) };
+  const common = { f, period, go: setView, ask: () => openIQ(), newInvoice: () => setDialog(true) };
 
   return (
     <div id="free-demo" className="scroll-mt-24">
@@ -187,7 +187,7 @@ export function DemoApp() {
           <button
             type="button"
             data-tour="ask"
-            onClick={openIQ}
+            onClick={() => openIQ()}
             className="inline-flex items-center gap-1.5 rounded-full bg-leaf-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-leaf-800"
           >
             <Sparkles className="size-3.5" aria-hidden /> Ask DeltaIQ
@@ -258,7 +258,7 @@ export function DemoApp() {
               <p className="mt-1 text-xs text-brand-100/80">Ask about dues, sales, GST or cash in plain words.</p>
               <button
                 type="button"
-                onClick={openIQ}
+                onClick={() => openIQ()}
                 className="mt-3 rounded-full bg-mint-400 px-3 py-1.5 text-xs font-semibold text-night-950"
               >
                 Ask now · Alt+K

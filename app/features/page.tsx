@@ -92,7 +92,7 @@ export default function FeaturesPage() {
       </PageHero>
 
       {/* A day with iAccount */}
-      <section className="bg-surface py-10 sm:py-14">
+      <section className="bg-surface py-10 md:py-16">
         <Container>
           <p className="text-center text-xs font-semibold tracking-[0.18em] text-ink-500 uppercase">
             A day with iAccount
@@ -150,7 +150,7 @@ export default function FeaturesPage() {
         })}
       </div>
 
-      <section className="bg-brand-50/60 py-12 sm:py-16 lg:py-20">
+      <section className="bg-brand-50/60 py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Try it" title="Feel the speed of keyboard-first entry." />
           <div className="mt-12">

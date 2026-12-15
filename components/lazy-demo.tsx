@@ -21,6 +21,8 @@ const demos = {
   askLibrary: dynamic(() => import("@/components/signature/ask-library").then((m) => m.AskLibrary)),
   clicks: dynamic(() => import("@/components/signature/clicks-vs-question").then((m) => m.ClicksVsQuestion)),
   calculator: dynamic(() => import("@/components/signature/time-calculator").then((m) => m.TimeCalculator)),
+  tourFilm: dynamic(() => import("@/components/film/tour-film").then((m) => m.TourFilm)),
+  productFilm: dynamic(() => import("@/components/film/product-film").then((m) => m.ProductFilm)),
 };
 
 export type DemoName = keyof typeof demos;

@@ -58,61 +58,74 @@ export const site = {
     { name: "Odoo", role: "Implementation partner" },
     { name: "DoubleTick", role: "WhatsApp partner" },
   ],
-  // TODO (owner): confirm permission to show each client name on the iAccount site.
-  clients: [
-    "Waterman Industries",
-    "Duke Plasto Technique",
-    "Desire Energy Solutions",
-    "Rotodel Pumps",
-    "Grundfos",
-    "L&T",
+  /** Kinds of business iAccount is built for. No real client names: the site shows dummy data only. */
+  builtFor: [
+    "Pump makers",
+    "Engineering works",
+    "EPC contractors",
+    "Traders & distributors",
+    "Cold storage",
+    "Solar EPC",
+    "Fabricators",
+    "Agro processors",
+    "Schools & campuses",
+    "Multi-branch businesses",
   ],
 } as const;
 
-export const testimonials = [
+/**
+ * ILLUSTRATIVE stories. Invented roles and businesses, no real people or
+ * clients: the site shows dummy data only. Replace with real stories only with
+ * each client's written permission (see docs/TODO-owner.md).
+ */
+export const stories = [
   {
     quote:
-      "Delta Infosoft transformed our pump manufacturing workflow. Material shortages are flagged early, and our dispatch reliability jumped dramatically.",
-    name: "Duke Plasto Leadership",
-    role: "Manufacturing client, Gujarat",
-    initials: "DP",
+      "Month-end used to mean late nights matching ledgers from three branches. Now the trial balance is live, and the branch view is one filter away.",
+    role: "Accounts head",
+    business: "Pump manufacturer with 3 branches",
+    initials: "AH",
   },
   {
     quote:
-      "Managing 3,000+ models across design, PPC, quality, stores, and service in one browser-based ERP gave our management live clarity.",
-    name: "Waterman Operations Team",
-    role: "Pump manufacturer, Ahmedabad",
-    initials: "WI",
+      "Before my morning call I ask DeltaIQ who owes us money. I get the list, the past-due amount and the report behind it.",
+    role: "Owner",
+    business: "Trading & distribution firm",
+    initials: "OW",
   },
   {
     quote:
-      "The biggest advantage with Delta is their local Ahmedabad team. Support and new report customisations happen quickly without endless delays.",
-    name: "Gaurav Gupta",
-    role: "Managing Director, Desire Energy Solutions",
-    initials: "GG",
+      "GSTR-2B matching shows the bills that differ before we claim credit, not after a notice arrives.",
+    role: "Tax consultant",
+    business: "Engineering works",
+    initials: "TC",
   },
 ] as const;
 
-export const results = [
+/**
+ * ILLUSTRATIVE results for the dummy company in content/demo-data.ts
+ * (Kesar Demo Industries). Not measured at a real customer.
+ */
+export const exampleResults = [
   {
-    client: "iAccount Financial Suite",
-    before: "Slow month-end closing across spreadsheets",
-    after: "50% faster month-end closing with live GST reports",
+    area: "Month-end close",
+    before: "6 working days, with figures pulled from four spreadsheets",
+    after: "3 working days, with GST reports live all month",
     highlight: true,
   },
   {
-    client: "Duke Plasto Technique (iERP)",
-    before: "60% on-time delivery & manual BOM tracking",
-    after: "98% on-time delivery & 35% less production downtime",
+    area: "GSTR-2B check",
+    before: "Half a day matching supplier bills by hand",
+    after: "44 bills checked in minutes: 38 match, 3 differ, 3 missing",
   },
   {
-    client: "Waterman Industries (iERP)",
-    before: "3,000+ pump models managed on disconnected tools",
-    after: "72+ components per product synced across every department",
+    area: "Collections",
+    before: "Overdue list made by hand every Friday",
+    after: "DeltaIQ names the 4 customers holding ₹12.49 lakh past due, any time",
   },
   {
-    client: "MyTime HR & Payroll",
-    before: "Manual attendance registers & delayed salaries",
-    after: "99.9% payroll accuracy & 40% less HR admin time",
+    area: "Owner questions",
+    before: "Seven clicks across three reports",
+    after: "One question, answered in seconds with the report link",
   },
 ] as const;

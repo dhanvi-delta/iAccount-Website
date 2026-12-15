@@ -82,7 +82,7 @@ export default function SwitchPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-12 sm:py-16 lg:py-20">
+      <section className="bg-surface py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="The move" title="How Delta gets you live" />
           <div className="mt-12">
@@ -91,7 +91,7 @@ export default function SwitchPage() {
         </Container>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Feels familiar" title="Your accountants' fingers already know the way." />
           <div className="mt-12">

@@ -4,8 +4,8 @@ import { useId, useState } from "react";
 import { inr, num } from "@/lib/format";
 
 /**
- * Estimate only. Based on the "50% faster month-end closing" reported for an
- * iAccount deployment on deltainfosoft.com. TODO (owner): confirm the assumption.
+ * Estimate only. Assumes an illustrative 50% faster close (the 6 → 3 day
+ * example on the site, dummy data). TODO (owner): replace with a measured figure.
  */
 const SPEEDUP = 0.5;
 const HOURS_PER_DAY = 8;
@@ -55,8 +55,8 @@ export function TimeCalculator() {
           <Out label="Value of that time, a year" value={inr(valueYear, { paise: false })} wide />
         </div>
         <p className="mt-6 text-xs leading-relaxed text-brand-100/70">
-          Estimate only. It assumes the 50% faster month-end close reported by an iAccount customer, and that your team
-          spends those days fully on closing. Your result will depend on your volumes and process.
+          Estimate only. It assumes an illustrative 50% faster close (our 6 → 3 day example, dummy data) and that your
+          team spends those days fully on closing. Your result will depend on your volumes and process.
         </p>
       </div>
     </div>

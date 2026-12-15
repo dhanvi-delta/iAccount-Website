@@ -6,38 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { SampleBadge } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
 
-type Status = "matched" | "differs" | "missingBooks" | "missing2b";
-
-const rows: { portal?: [string, string, string]; books?: [string, string, string]; status: Status; note?: string }[] = [
-  {
-    portal: ["Prime Steel Corp", "PSC/2611", "₹3,12,000"],
-    books: ["Prime Steel Corp", "PSC/2611", "₹3,12,000"],
-    status: "matched",
-  },
-  {
-    portal: ["Vardhman Cables", "VC-0907", "₹94,400"],
-    books: ["Vardhman Cables", "VC-0907", "₹94,400"],
-    status: "matched",
-  },
-  {
-    portal: ["Ambica Packaging", "AP-338", "₹51,920"],
-    books: ["Ambica Packaging", "AP-338", "₹49,560"],
-    status: "differs",
-    note: "₹2,360 less in books",
-  },
-  { portal: ["Laxmi Hardware", "LH-1204", "₹22,420"], status: "missingBooks", note: "Bill not entered yet" },
-  {
-    portal: ["Swift Logistics", "SL-7781", "₹64,900"],
-    books: ["Swift Logistics", "SL-7781", "₹64,900"],
-    status: "matched",
-  },
-  { books: ["Orbit Paints", "OPT-045", "₹28,320"], status: "missing2b", note: "Supplier hasn't filed yet" },
-  {
-    portal: ["Sterling Fasteners", "SF-219", "₹15,340"],
-    books: ["Sterling Fasteners", "SF-219", "₹15,340"],
-    status: "matched",
-  },
-];
+import { gstr2bSample as rows, type Gstr2bStatus as Status } from "@/content/demo-data";
 
 const meta: Record<Status, { label: string; cls: string }> = {
   matched: { label: "Matched", cls: "bg-leaf-50 text-leaf-700 border-leaf-200" },

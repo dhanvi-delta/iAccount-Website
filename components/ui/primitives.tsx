@@ -2,8 +2,8 @@ import { cn } from "@/lib/cn";
 import { NoteTip } from "./logo";
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
-  // One page frame for the whole site: nearly edge to edge, slim gutters, capped for ultra-wide screens.
-  return <div className={cn("mx-auto w-full max-w-480 px-4 sm:px-6 lg:px-8 xl:px-10", className)}>{children}</div>;
+  // Page frame matching deltainfosoft.com: 1280px max (max-w-7xl) with 16 / 24 / 32px side padding.
+  return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
 }
 
 export function Eyebrow({
@@ -51,7 +51,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow night={night}>{eyebrow}</Eyebrow>}
       <Tag
         className={cn(
-          "mt-5 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-[1.08]",
+          "mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl md:leading-[1.1]",
           night ? "text-white" : "text-ink-900",
         )}
       >

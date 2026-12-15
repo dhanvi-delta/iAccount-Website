@@ -219,7 +219,7 @@ export const recentInvoices: DemoInvoice[] = [
     date: "22 Sep",
     customer: "Rathod Traders",
     branch: "Surat",
-    taxable: 211000,
+    taxable: 211017, // + 18% GST = ₹2,49,000, Rathod Traders' past-due balance
     gstRate: 18,
     status: "Overdue",
     eway: "Added",
@@ -258,3 +258,42 @@ export const demoVouchers = {
   },
   requisition: { no: "PQ-0112", supplier: "Prime Steel Corp", amount: 320000, bank: "ICICI Bank · Current A/c" },
 };
+
+/** Sample GSTR-2B rows (dummy) for the 2B demos and the product film. */
+export type Gstr2bStatus = "matched" | "differs" | "missingBooks" | "missing2b";
+
+export const gstr2bSample: {
+  portal?: [string, string, string];
+  books?: [string, string, string];
+  status: Gstr2bStatus;
+  note?: string;
+}[] = [
+  {
+    portal: ["Prime Steel Corp", "PSC/2611", "₹3,12,000"],
+    books: ["Prime Steel Corp", "PSC/2611", "₹3,12,000"],
+    status: "matched",
+  },
+  {
+    portal: ["Vardhman Cables", "VC-0907", "₹94,400"],
+    books: ["Vardhman Cables", "VC-0907", "₹94,400"],
+    status: "matched",
+  },
+  {
+    portal: ["Ambica Packaging", "AP-338", "₹51,920"],
+    books: ["Ambica Packaging", "AP-338", "₹49,560"],
+    status: "differs",
+    note: "₹2,360 less in books",
+  },
+  { portal: ["Laxmi Hardware", "LH-1204", "₹22,420"], status: "missingBooks", note: "Bill not entered yet" },
+  {
+    portal: ["Swift Logistics", "SL-7781", "₹64,900"],
+    books: ["Swift Logistics", "SL-7781", "₹64,900"],
+    status: "matched",
+  },
+  { books: ["Orbit Paints", "OPT-045", "₹28,320"], status: "missing2b", note: "Supplier hasn't filed yet" },
+  {
+    portal: ["Sterling Fasteners", "SF-219", "₹15,340"],
+    books: ["Sterling Fasteners", "SF-219", "₹15,340"],
+    status: "matched",
+  },
+];

@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 // TODO (owner): replace with Delta Infosoft's reviewed privacy policy.
 export default function PrivacyPage() {
   return (
-    <Container className="max-w-3xl py-12 sm:py-16">
+    <Container className="max-w-3xl py-12 md:py-20">
       <h1 className="text-4xl font-bold tracking-tight text-ink-900">Privacy</h1>
       <div className="mt-8 space-y-5 text-ink-700 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink-900">
         <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">

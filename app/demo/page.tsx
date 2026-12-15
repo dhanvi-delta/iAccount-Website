@@ -17,7 +17,7 @@ export default function DemoPage() {
   return (
     <section className="relative overflow-hidden">
       <MotionBackground />
-      <Container className="relative grid grid-cols-1 gap-12 py-10 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
+      <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
         <div>
           <Eyebrow>Free demo</Eyebrow>
           <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-ink-900 sm:text-5xl">

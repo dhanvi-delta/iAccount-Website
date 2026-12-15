@@ -32,7 +32,7 @@ export default function AboutPage() {
         </div>
       </PageHero>
 
-      <section className="bg-surface py-12 sm:py-16 lg:py-20">
+      <section className="bg-surface py-12 md:py-20">
         <Container className="grid grid-cols-1 gap-12 lg:grid-cols-2">
           <SectionHeading
             align="left"
@@ -56,7 +56,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Partners" title="Working with the platforms you trust" />
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -70,7 +70,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-12 sm:py-16 lg:py-20">
+      <section className="bg-surface py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="How we work" title="From first call to long-term support" />
           <div className="mt-12">
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Offices" title="Come and see us" />
           <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 
-const Ctx = createContext<{ open: () => void }>({ open: () => {} });
+const Ctx = createContext<{ open: (question?: string) => void }>({ open: () => {} });
 
 // Animation features load after first paint; components use the light `m` API.
 const loadMotionFeatures = () => import("@/lib/motion-features").then((mod) => mod.default);
@@ -20,11 +20,14 @@ export function useDeltaIQ() {
  */
 export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false);
+  // A question to ask as soon as the drawer opens (from the hero's ask bar).
+  const [question, setQuestion] = useState<{ text: string; n: number } | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
-  const open = useCallback(() => {
+  const open = useCallback((q?: string) => {
     returnFocus.current = document.activeElement as HTMLElement | null;
+    setQuestion(typeof q === "string" && q.trim() ? { text: q, n: Date.now() } : null);
     setOpen(true);
   }, []);
 
@@ -59,7 +62,7 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
 
           <button
             type="button"
-            onClick={open}
+            onClick={() => open()}
             className="fixed bottom-5 left-5 z-40 inline-flex size-13 items-center justify-center gap-2 rounded-full bg-leaf-700 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgb(63_125_41/0.8)] transition hover:bg-leaf-800 sm:size-auto sm:py-2.5 sm:pr-3 sm:pl-4"
             aria-haspopup="dialog"
             aria-label="Ask DeltaIQ"
@@ -107,7 +110,12 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
                     </button>
                   </div>
                   <div className="min-h-0 flex-1 overflow-y-auto p-3">
-                    <DeltaIQChat variant="panel" className="h-full shadow-none" />
+                    <DeltaIQChat
+                      key={question?.n ?? "panel"}
+                      variant="panel"
+                      autoAsk={question?.text}
+                      className="h-full shadow-none"
+                    />
                   </div>
                   <div className="border-t border-line p-4">
                     <Link
@@ -131,7 +139,7 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
 export function OpenDeltaIQButton({ className, children }: { className?: string; children: React.ReactNode }) {
   const { open } = useDeltaIQ();
   return (
-    <button type="button" onClick={open} className={className}>
+    <button type="button" onClick={() => open()} className={className}>
       {children}
     </button>
   );

@@ -67,9 +67,9 @@ export function Header() {
       <nav
         ref={navRef}
         aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-480 items-center gap-6 px-4 sm:px-6 lg:h-18 lg:px-8 xl:px-10"
+        className="flex h-16 w-full items-center gap-6 px-4 sm:px-6 lg:h-18"
       >
-        <Link href="/" className="shrink-0" aria-label="iAccount home" onClick={() => setMenu(null)}>
+        <Link href="/" className="shrink-0" aria-label="Delta iAccount +AI, home" onClick={() => setMenu(null)}>
           <Logo />
         </Link>
 
@@ -130,7 +130,7 @@ export function Header() {
               onMouseEnter={() => openMenu(menu)}
               onMouseLeave={scheduleClose}
             >
-              <div className="mx-auto w-full max-w-480 px-8 xl:px-10">
+              <div className="mx-auto w-full max-w-7xl px-8">
                 <div className="mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_-24px_rgb(17_24_39/0.25)]">
                   {menu === "product" && <ProductPanel onNavigate={() => setMenu(null)} />}
                   {menu === "industries" && <IndustryPanel onNavigate={() => setMenu(null)} />}

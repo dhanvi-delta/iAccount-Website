@@ -31,7 +31,14 @@ export type IQAnswer = {
   chart?: { labels: string[]; values: number[]; caption: string };
   table?: { columns: string[]; rows: string[][] };
   source: { label: string };
-  keywords: string[];
+  /** Words that point to this scripted answer (library questions only). */
+  keywords?: string[];
+  /** Follow-up questions offered under the answer. */
+  suggestions?: string[];
+  /** A short note on what the figures cover, e.g. "Sales by branch isn't in these books". */
+  note?: string;
+  /** Who read the question: Claude ("ai") or the built-in parser ("local"). Figures always come from the books. */
+  via?: "ai" | "local";
 };
 
 export const sampleCompany = demoCompany.name;
@@ -235,7 +242,7 @@ export function matchConversation(text: string): IQAnswer | undefined {
   const t = text.toLowerCase();
   let best: { c: IQAnswer; score: number } | undefined;
   for (const c of allConversations) {
-    const score = c.keywords.reduce((s, k) => (t.includes(k) ? s + 1 : s), 0);
+    const score = (c.keywords ?? []).reduce((s, k) => (t.includes(k) ? s + 1 : s), 0);
     if (score > 0 && (!best || score > best.score)) best = { c, score };
   }
   return best?.c;

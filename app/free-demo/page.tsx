@@ -1,5 +1,6 @@
 import { ArrowRight, Check, FilePlus2, Filter, Landmark, MousePointerClick, PlayCircle, Sparkles } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
+import { LazyDemo } from "@/components/lazy-demo";
 import { DemoApp, StartTourButton } from "@/components/free-demo/demo-app";
 import { CtaBand, FaqSection, GoLiveSteps } from "@/components/sections/blocks";
 import { MotionBackground } from "@/components/sections/motion-background";
@@ -41,7 +42,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Does DeltaIQ work in the demo?",
-    a: "Yes, on a set of sample questions about the dummy company. In iAccount, DeltaIQ answers from your own books, within each person's rights.",
+    a: "Yes. Ask anything about the dummy company's books, such as sales for a month, a customer's dues, GST or bank balances, in English, Hindi or Gujarati. Every figure is calculated from the books, never guessed. In iAccount, DeltaIQ answers from your own books, within each person's rights.",
   },
   {
     q: "Can I see it with numbers like mine?",
@@ -54,8 +55,8 @@ export default function FreeDemoPage() {
     <>
       <section className="relative overflow-hidden">
         <MotionBackground />
-        <Container className="relative pt-12 pb-10 sm:pt-16">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <Container className="relative pt-12 pb-10 md:pt-16">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <Eyebrow>Free demo · no sign-up</Eyebrow>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
@@ -65,23 +66,27 @@ export default function FreeDemoPage() {
                 A working dashboard for {demoCompany.name}, an invented company with dummy data. Click anything, raise a
                 GST invoice, check returns and ask DeltaIQ. Nothing to install.
               </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <StartTourButton className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-600 via-brand-600 to-leaf-600 px-7 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(14_127_126/0.6)] hover:brightness-110">
+                  <PlayCircle className="size-5" aria-hidden /> Start the guided tour
+                </StartTourButton>
+                <ButtonLink href="/demo" variant="secondary" size="lg">
+                  Book a live demo <ArrowRight className="size-4" aria-hidden />
+                </ButtonLink>
+              </div>
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600">
+                {["No sign-up", "Dummy data only", "Nothing is saved", "Works on your phone"].map((t) => (
+                  <li key={t} className="flex items-center gap-1.5">
+                    <Check className="size-4 text-leaf-600" aria-hidden /> {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-col gap-3 lg:items-end">
-              <StartTourButton className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-600 via-brand-600 to-leaf-600 px-7 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(14_127_126/0.6)] hover:brightness-110">
-                <PlayCircle className="size-5" aria-hidden /> Start the guided tour
-              </StartTourButton>
-              <ButtonLink href="/demo" variant="secondary" size="lg">
-                Book a live demo <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
+            <div>
+              <LazyDemo name="tourFilm" placeholder="aspect-video" />
+              <p className="mt-2 text-center text-xs text-ink-500">Tour guide video · 45 seconds · then try each step below</p>
             </div>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600">
-            {["No sign-up", "Dummy data only", "Nothing is saved", "Works on your phone"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <Check className="size-4 text-leaf-600" aria-hidden /> {t}
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
@@ -91,7 +96,7 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-12 sm:py-16">
+      <section className="bg-surface py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Things to try" title="Six things to do in the next five minutes" />
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,7 +115,7 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading
             eyebrow="From demo to your books"

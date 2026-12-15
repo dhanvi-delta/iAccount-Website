@@ -35,7 +35,7 @@ export default function IntegrationsPage() {
       </section>
 
       <IntelligencePanel>
-        <Container className="grid grid-cols-1 items-center gap-12 py-12 sm:py-16 lg:py-20 lg:grid-cols-2">
+        <Container className="grid grid-cols-1 items-center gap-12 py-12 md:py-20 lg:grid-cols-2">
           <SectionHeading
             night
             align="left"
@@ -47,7 +47,7 @@ export default function IntegrationsPage() {
         </Container>
       </IntelligencePanel>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Partners & connections" title="Works with your ecosystem" />
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

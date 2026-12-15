@@ -1,12 +1,13 @@
 "use client";
 
 import { m, AnimatePresence, useInView, useReducedMotion } from "motion/react";
-import { ArrowUp, ArrowUpRight, Check, Copy, Mic, Sparkles } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Calculator, Check, Copy, CornerDownRight, Mic, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { allConversations as conversations, matchConversation, sampleCompany, type IQAnswer } from "@/content/deltaiq";
+import { allConversations as conversations, sampleCompany, type IQAnswer } from "@/content/deltaiq";
+import { resolveAnswer } from "@/lib/deltaiq/client";
 import { cn } from "@/lib/cn";
 
-type Phase = "idle" | "typing" | "reading" | "answer" | "fallback";
+type Phase = "idle" | "typing" | "reading" | "answer";
 
 const TYPE_MS = 32;
 const READ_MS = 1200;
@@ -19,18 +20,22 @@ export type DeltaIQHandle = {
 };
 
 /**
- * A faithful, scripted copy of the DeltaIQ panel in iAccount.
+ * A faithful copy of the DeltaIQ panel in iAccount. Library questions play
+ * scripted answers; typed questions are answered by lib/deltaiq from the dummy books.
  * variant "hero" autoplays; "panel" (drawer) and "page" wait for the visitor.
  */
 export function DeltaIQChat({
   variant = "hero",
   className,
   initialId,
+  autoAsk,
   ref,
 }: {
   variant?: "hero" | "panel" | "page";
   className?: string;
   initialId?: string;
+  /** A question to answer as soon as the chat mounts. */
+  autoAsk?: string;
   ref?: React.Ref<DeltaIQHandle>;
 }) {
   const reduce = useReducedMotion();
@@ -46,6 +51,8 @@ export function DeltaIQChat({
   // The last answer stays on screen, dimmed, while the next question is typed.
   const [prev, setPrev] = useState<{ c: IQAnswer; asked: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Ignore a slow answer if the visitor has already asked something else.
+  const askSeq = useRef(0);
 
   const clear = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -124,24 +131,42 @@ export function DeltaIQChat({
     },
   }));
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = draft.trim();
+  /** Answer any typed question: worked out from the dummy books, never guessed. */
+  const askText = async (raw: string) => {
+    const text = raw.trim().slice(0, 300);
     if (!text) return;
     stopAutoplay();
     setDraft("");
-    const match = matchConversation(text);
-    if (match) {
-      play(match, text, false);
-    } else {
-      clear();
-      setAsked(text);
-      setPhase("fallback");
-    }
+    clear();
+    const seq = ++askSeq.current;
+    const from = phase === "answer" ? { c: active, asked } : null;
+    setPrev(from);
+    setAsked(text);
+    setActive({ ...active, id: "pending", reading: "Reading your books", translation: undefined });
+    setPhase(reduce ? "answer" : "reading");
+    const started = Date.now();
+    const answer = await resolveAnswer(text);
+    if (seq !== askSeq.current) return;
+    setActive(answer);
+    const wait = reduce ? 0 : Math.max(0, READ_MS - (Date.now() - started));
+    timer.current = setTimeout(() => setPhase("answer"), wait);
+  };
+
+  // Answer a question handed over by the hero's ask bar.
+  useEffect(() => {
+    if (!autoAsk) return;
+    const t = setTimeout(() => void askText(autoAsk), 150);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
+  }, [autoAsk]);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void askText(draft);
   };
 
   const inputValue = phase === "typing" ? asked.slice(0, typed) : draft;
-  const showBubble = phase === "reading" || phase === "answer" || phase === "fallback";
+  const showBubble = phase === "reading" || phase === "answer";
   const compact = variant === "panel";
 
   return (
@@ -187,7 +212,7 @@ export function DeltaIQChat({
         <AnimatePresence mode="wait">
           {showBubble && (
             <m.div
-              key={active.id + asked}
+              key={asked}
               initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -8 }}
@@ -196,12 +221,8 @@ export function DeltaIQChat({
             >
               <UserBubble text={asked} answer={active} />
               {phase === "reading" && <Reading label={active.reading} />}
-              {phase === "answer" && <AnswerCard answer={active} reduce={!!reduce} />}
-              {phase === "fallback" && (
-                <div className="rounded-2xl rounded-tl-md border border-line bg-surface p-3.5 text-sm text-ink-700">
-                  This demo knows a few topics: collections, sales, bank, profit, purchases, branches, payables, GST and
-                  cash flow. Try one of the questions below. In iAccount, DeltaIQ answers from your own books.
-                </div>
+              {phase === "answer" && (
+                <AnswerCard answer={active} reduce={!!reduce} onAsk={compact || variant === "page" || !autoplay ? askText : undefined} />
               )}
             </m.div>
           )}
@@ -248,7 +269,7 @@ export function DeltaIQChat({
               }
             }}
             readOnly={phase === "typing"}
-            placeholder="Ask about outstanding, sales, bank, profit…"
+            placeholder="Ask anything about the books: sales in August, Aarav's dues, GST…"
             className="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-ink-900 outline-none placeholder:text-ink-500"
             autoComplete="off"
           />
@@ -331,7 +352,15 @@ function Reading({ label }: { label: string }) {
   );
 }
 
-function AnswerCard({ answer, reduce }: { answer: IQAnswer; reduce: boolean }) {
+function AnswerCard({
+  answer,
+  reduce,
+  onAsk,
+}: {
+  answer: IQAnswer;
+  reduce: boolean;
+  onAsk?: (q: string) => void;
+}) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -407,6 +436,8 @@ function AnswerCard({ answer, reduce }: { answer: IQAnswer; reduce: boolean }) {
         </div>
       )}
 
+      {answer.note && <p className="mt-2.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-800">{answer.note}</p>}
+
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700">
           <ArrowUpRight className="size-3.5" aria-hidden />
@@ -426,7 +457,32 @@ function AnswerCard({ answer, reduce }: { answer: IQAnswer; reduce: boolean }) {
             {copied ? "Copied" : "Copy table"}
           </button>
         )}
+        {answer.via && (
+          <span className="inline-flex items-center gap-1 text-[10.5px] text-ink-500">
+            <Calculator className="size-3" aria-hidden />
+            {answer.via === "ai" ? "Understood by AI · figures calculated from the books" : "Figures calculated from the books"}
+          </span>
+        )}
       </div>
+
+      {onAsk && answer.suggestions && answer.suggestions.length > 0 && (
+        <div className="mt-3 border-t border-line pt-2.5">
+          <p className="text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">Ask next</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {answer.suggestions.slice(0, 3).map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => onAsk(q)}
+                className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-left text-[11px] font-medium text-ink-700 hover:border-brand-300 hover:text-brand-700"
+              >
+                <CornerDownRight className="size-3 text-brand-500" aria-hidden />
+                {q}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function AiPage() {
           aria-hidden
           className="absolute right-0 bottom-0 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.2),transparent)]"
         />
-        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 sm:py-14 lg:grid-cols-[1fr_1fr] lg:py-24">
+        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 md:py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
           <div>
             <Eyebrow night>DeltaIQ · the AI inside Delta iAccount</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.04] font-bold tracking-tight text-balance sm:text-6xl">
@@ -61,7 +61,7 @@ export default function AiPage() {
       </section>
 
       {/* Principles */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading
             eyebrow="Trust first"
@@ -104,7 +104,7 @@ export default function AiPage() {
       </section>
 
       {/* How it works */}
-      <section className="bg-surface py-12 sm:py-16 lg:py-20">
+      <section className="bg-surface py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="How it works" title="From your question to a checked answer, in seconds." />
           <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-4">
@@ -144,7 +144,7 @@ export default function AiPage() {
       </section>
 
       {/* What you can ask about */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading
             eyebrow="What you can ask"
@@ -163,7 +163,7 @@ export default function AiPage() {
 
       {/* Question library */}
       <IntelligencePanel>
-        <Container className="py-12 sm:py-16 lg:py-20">
+        <Container className="py-12 md:py-20">
           <SectionHeading
             night
             eyebrow="Question library"
@@ -181,7 +181,7 @@ export default function AiPage() {
       </IntelligencePanel>
 
       {/* Seven clicks */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-12 md:py-20">
         <Container>
           <SectionHeading
             eyebrow="Why it matters"

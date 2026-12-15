@@ -92,3 +92,20 @@ The full build instructions are in [02-master-prompt.md](./02-master-prompt.md).
 - **What we took for the Free demo:** no sign-up; a clear demo banner and a "Demo company" tag; believable Indian dummy data whose totals add up; a payment summary strip above the invoices; CGST+SGST vs IGST by state; a guided tour with a pulsing highlight and an end card with next steps; a demo-only save notice.
 - **Footer:** most sites put a CTA strip above the footer and use a 12-column grid (brand, link columns, contact). Ours has four next-step cards with one primary, then brand, Product, Industries, Company and "Talk to us" columns, office cards and a bottom bar.
 - **FAQ:** competitors use a single column with no contact card. Ours has a sticky left column with topics and a "Still have a question?" card, and grouped questions on the right with the first one open. It includes FAQPage JSON-LD.
+
+## 7. deltainfosoft.com layout, measured again (Dec 2026)
+
+Delta's site has been rebuilt (Tailwind, Inter). Measured with a headless browser at 1920, 1440, 1280, 768 and 390px wide:
+
+| What | deltainfosoft.com | This site now |
+|---|---|---|
+| Content frame | `max-w-7xl` = 1280px, centred | Same (`Container`) |
+| Side padding | 16px phone, 24px tablet, 32px desktop (`px-4 sm:px-6 lg:px-8`) | Same |
+| Header | Full width, logo near the left edge, nav centred, CTA at the right | Same |
+| Section spacing | `py-12 md:py-20`: 48px on phones, 80px from 768px up (a few feature sections use 96–128px) | `py-12 md:py-20` everywhere |
+| Grid gaps | 24px, 32px on desktop | 16–32px |
+| H1 | Inter 84px bold, line-height 1, tracking −0.05em (36px on phones) | 84px bold, tracking −0.04em (48px on phones) |
+| H2 | Inter 48px semibold | 48px semibold |
+| Footer | Same 1280px frame, 64px top padding | Same frame |
+
+Also changed in this round, following "use only dummy data": client names, testimonials and client case results copied from deltainfosoft.com were removed. The logo strip now shows kinds of business, and the stories and results are labelled illustrative, using the dummy company.
