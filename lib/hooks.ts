@@ -1,7 +1,8 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 /** Steps through 0..count-1 while the element is in view. */
 export function useAutoStep(count: number, ms: number, opts: { loopPause?: number; enabled?: boolean } = {}) {

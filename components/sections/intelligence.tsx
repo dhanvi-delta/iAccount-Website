@@ -1,8 +1,9 @@
 "use client";
 
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 /**
  * "Intelligence mode": a night-teal panel that grows to full width as it

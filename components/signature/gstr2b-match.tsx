@@ -1,12 +1,13 @@
 "use client";
 
-import { m, useInView, useReducedMotion } from "motion/react";
+import { m, useInView } from "motion/react";
 import { RotateCcw, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SampleBadge } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
 
 import { gstr2bSample as rows, type Gstr2bStatus as Status } from "@/content/demo-data";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 const meta: Record<Status, { label: string; cls: string }> = {
   matched: { label: "Matched", cls: "bg-leaf-50 text-leaf-700 border-leaf-200" },

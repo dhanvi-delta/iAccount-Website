@@ -1,11 +1,12 @@
 "use client";
 
-import { m, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { m, AnimatePresence, useInView } from "motion/react";
 import { ArrowUp, ArrowUpRight, Calculator, Check, Copy, CornerDownRight, Mic, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { allConversations as conversations, sampleCompany, type IQAnswer } from "@/content/deltaiq";
 import { resolveAnswer } from "@/lib/deltaiq/client";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 type Phase = "idle" | "typing" | "reading" | "answer";
 
@@ -222,7 +223,11 @@ export function DeltaIQChat({
               <UserBubble text={asked} answer={active} />
               {phase === "reading" && <Reading label={active.reading} />}
               {phase === "answer" && (
-                <AnswerCard answer={active} reduce={!!reduce} onAsk={compact || variant === "page" || !autoplay ? askText : undefined} />
+                <AnswerCard
+                  answer={active}
+                  reduce={!!reduce}
+                  onAsk={compact || variant === "page" || !autoplay ? askText : undefined}
+                />
               )}
             </m.div>
           )}
@@ -352,15 +357,7 @@ function Reading({ label }: { label: string }) {
   );
 }
 
-function AnswerCard({
-  answer,
-  reduce,
-  onAsk,
-}: {
-  answer: IQAnswer;
-  reduce: boolean;
-  onAsk?: (q: string) => void;
-}) {
+function AnswerCard({ answer, reduce, onAsk }: { answer: IQAnswer; reduce: boolean; onAsk?: (q: string) => void }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -436,7 +433,9 @@ function AnswerCard({
         </div>
       )}
 
-      {answer.note && <p className="mt-2.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-800">{answer.note}</p>}
+      {answer.note && (
+        <p className="mt-2.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-800">{answer.note}</p>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700">
@@ -460,7 +459,9 @@ function AnswerCard({
         {answer.via && (
           <span className="inline-flex items-center gap-1 text-[10.5px] text-ink-500">
             <Calculator className="size-3" aria-hidden />
-            {answer.via === "ai" ? "Understood by AI · figures calculated from the books" : "Figures calculated from the books"}
+            {answer.via === "ai"
+              ? "Understood by AI · figures calculated from the books"
+              : "Figures calculated from the books"}
           </span>
         )}
       </div>

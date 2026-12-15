@@ -1,9 +1,10 @@
 "use client";
 
-import { m, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { Mark } from "@/components/ui/logo";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 const modules = [
   {

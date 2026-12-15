@@ -1,9 +1,10 @@
 "use client";
 
-import { m, useInView, useReducedMotion } from "motion/react";
+import { m, useInView } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 const steps = [
   {

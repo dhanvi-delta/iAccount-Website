@@ -1,8 +1,9 @@
 "use client";
 
-import { m, useInView, useReducedMotion } from "motion/react";
+import { m, useInView } from "motion/react";
 import { useRef } from "react";
 import { profitBridge } from "@/content/demo-data";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 type Bar = { label: string; value: number; kind: "total" | "minus" };
 

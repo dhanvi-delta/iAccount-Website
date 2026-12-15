@@ -1,10 +1,11 @@
 "use client";
 
-import { m, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { Keyboard } from "lucide-react";
 import { useState } from "react";
 import { SampleBadge } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 type Voucher = {
   key: string;

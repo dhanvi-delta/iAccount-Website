@@ -1,8 +1,9 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { useReducedMotion } from "@/lib/reduced-motion";
 
 export function StatsBand({ night }: { night?: boolean }) {
   return (
