@@ -1,6 +1,7 @@
 import { ArrowRight, Check, X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
@@ -28,7 +29,38 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   });
 }
 
-export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
+/**
+ * The URL param is read inside <Suspense>, so every industry link shares one
+ * prefetched app shell (instant navigation in Next.js 16).
+ */
+export default function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
+  return (
+    <>
+      <Suspense fallback={<IndustrySkeleton />}>
+        <IndustryContent params={params} />
+      </Suspense>
+      <CtaBand source="industry" />
+    </>
+  );
+}
+
+function IndustrySkeleton() {
+  return (
+    <section className="relative overflow-hidden" aria-busy="true">
+      <MotionBackground />
+      <Container className="relative grid grid-cols-1 gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_0.95fr] lg:py-24">
+        <div className="space-y-5">
+          <div className="h-4 w-32 rounded bg-line" />
+          <div className="h-14 w-4/5 rounded-xl bg-line" />
+          <div className="h-24 w-full rounded-xl bg-line/70" />
+        </div>
+        <div className="h-[34rem] rounded-3xl bg-line/60" />
+      </Container>
+    </section>
+  );
+}
+
+async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">, "params">) {
   const { slug } = await params;
   const ind = industryBySlug(slug);
   if (!ind) notFound();
@@ -117,7 +149,6 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </Container>
       </section>
 
-      <CtaBand source={`industry-${ind.slug}`} />
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },

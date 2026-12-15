@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Plus, Quote } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, Phone, Plus, Quote, Sparkles } from "lucide-react";
 import Link from "next/link";
 import {
   ApprovalsMini,
@@ -7,7 +7,7 @@ import {
   InvoiceListMini,
   KpiGrid,
   MonthBarsMini,
-  NeedsAttentionMini,
+  InsightMini,
   ReportCenterMini,
 } from "@/components/product-ui/mocks";
 import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
@@ -16,11 +16,13 @@ import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MotionBackground } from "@/components/sections/motion-background";
 import { Coin } from "@/components/ui/coin";
 import { Container, Eyebrow, Keycap, SectionHeading } from "@/components/ui/primitives";
-import type { Faq } from "@/content/faqs";
+import { JsonLd } from "@/components/json-ld";
+import type { Faq, FaqGroup } from "@/content/faqs";
 import { industries } from "@/content/industries";
 import { results, site, testimonials } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { icons } from "@/lib/icons";
+import { faqLd } from "@/lib/seo";
 
 /* ---------- Inner page hero ---------- */
 export function PageHero({
@@ -63,7 +65,7 @@ export function ProductBento() {
       ui: (
         <div className="space-y-2.5">
           <KpiGrid count={6} className="lg:grid-cols-2" />
-          <NeedsAttentionMini />
+          <InsightMini />
           <MonthBarsMini />
         </div>
       ),
@@ -248,7 +250,96 @@ export function GoLiveSteps() {
 }
 
 /* ---------- FAQ ---------- */
-export function FaqList({ faqs, night }: { faqs: Faq[]; night?: boolean }) {
+/**
+ * FAQ section: sticky heading, topic list and a contact card on the left,
+ * grouped questions on the right. Adds FAQPage JSON-LD.
+ */
+export function FaqSection({
+  eyebrow = "FAQ",
+  title = "Questions, answered.",
+  lead,
+  groups,
+  className,
+}: {
+  eyebrow?: string;
+  title?: React.ReactNode;
+  lead?: React.ReactNode;
+  groups: FaqGroup[];
+  className?: string;
+}) {
+  const slug = (label: string) => "faq-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const count = groups.reduce((n, g) => n + g.faqs.length, 0);
+  return (
+    <section id="faq" className={cn("py-20 sm:py-28", className)}>
+      <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading align="left" eyebrow={eyebrow} title={title} lead={lead} />
+            {groups.length > 1 && (
+              <nav aria-label="FAQ topics" className="mt-8">
+                <ul className="space-y-1 border-l-2 border-line">
+                  {groups.map((g) => (
+                    <li key={g.label}>
+                      <a
+                        href={`#${slug(g.label)}`}
+                        className="-ml-0.5 flex items-center justify-between border-l-2 border-transparent py-2 pr-2 pl-4 text-sm font-semibold text-ink-700 hover:border-brand-500 hover:text-brand-700"
+                      >
+                        {g.label}
+                        <span className="tabular rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink-500">
+                          {g.faqs.length}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <div className="fold mt-8 rounded-3xl border border-line bg-brand-50/60 p-6">
+              <p className="font-semibold text-ink-900">Still have a question?</p>
+              <p className="mt-1 text-sm text-ink-600">Talk to the Delta team that builds and supports iAccount.</p>
+              <div className="mt-4 grid gap-2">
+                <a
+                  href={site.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-ink-900 hover:text-brand-700"
+                >
+                  <Phone className="size-4 text-brand-600" aria-hidden /> Call {site.phone}
+                </a>
+                <a
+                  href={site.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-ink-900 hover:text-brand-700"
+                >
+                  <MessageCircle className="size-4 text-brand-600" aria-hidden /> WhatsApp us
+                </a>
+                <OpenDeltaIQButton className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-ink-900 hover:text-brand-700">
+                  <Sparkles className="size-4 text-leaf-600" aria-hidden /> Ask DeltaIQ (Alt+K)
+                </OpenDeltaIQButton>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="space-y-10 lg:col-span-8">
+          {groups.map((g, gi) => (
+            <div key={g.label} id={slug(g.label)} className="scroll-mt-28">
+              {groups.length > 1 && (
+                <h3 className="mb-4 flex items-center gap-3 text-sm font-semibold tracking-[0.16em] text-brand-700 uppercase">
+                  {g.label}
+                  <span className="h-px flex-1 bg-line" aria-hidden />
+                </h3>
+              )}
+              <FaqList faqs={g.faqs} openFirst={gi === 0} />
+            </div>
+          ))}
+          <p className="text-sm text-ink-500">{count} answers</p>
+        </div>
+      </Container>
+      <JsonLd data={faqLd(groups.flatMap((g) => g.faqs))} />
+    </section>
+  );
+}
+
+export function FaqList({ faqs, night, openFirst }: { faqs: Faq[]; night?: boolean; openFirst?: boolean }) {
   return (
     <div
       className={cn(
@@ -256,8 +347,12 @@ export function FaqList({ faqs, night }: { faqs: Faq[]; night?: boolean }) {
         night ? "divide-white/10 border-white/10" : "divide-line border-line bg-white",
       )}
     >
-      {faqs.map((f) => (
-        <details key={f.q} className="group px-6 py-1 [&_summary::-webkit-details-marker]:hidden">
+      {faqs.map((f, i) => (
+        <details
+          key={f.q}
+          open={openFirst && i === 0}
+          className="group px-6 py-1 [&_summary::-webkit-details-marker]:hidden"
+        >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left">
             <span className={cn("font-semibold", night ? "text-white" : "text-ink-900")}>{f.q}</span>
             <Plus

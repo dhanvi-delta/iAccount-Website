@@ -15,7 +15,7 @@ export function HeroArt({ children }: { children: React.ReactNode }) {
         className="absolute -top-28 -right-24 hidden h-[34rem] w-auto rotate-[8deg] opacity-90 lg:block"
       />
       <div className="relative">{children}</div>
-      <InsightCoin className="-top-16 left-2" symbol="₹" title="₹9.84 L overdue" sub="found by DeltaIQ" delay="0s" />
+      <InsightCoin className="-top-16 left-2" symbol="₹" title="₹12.49 L past due" sub="found by DeltaIQ" delay="0s" />
       <InsightCoin className="-bottom-16 left-6" symbol="✓" title="Debit = Credit" sub="books tally" delay="1.2s" />
       <InsightCoin
         className="-right-4 -bottom-16 lg:-right-8"

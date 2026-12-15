@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 import { NoteTip } from "./logo";
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-330 px-5 sm:px-8", className)}>{children}</div>;
 }
 
 export function Eyebrow({
@@ -116,7 +116,7 @@ export function SampleBadge({ night, className }: { night?: boolean; className?:
         className,
       )}
     >
-      Sample data
+      Dummy data
     </span>
   );
 }

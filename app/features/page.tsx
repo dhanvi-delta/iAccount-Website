@@ -9,7 +9,7 @@ import {
   InvoiceListMini,
   KpiGrid,
   MonthBarsMini,
-  NeedsAttentionMini,
+  InsightMini,
   ReportCenterMini,
 } from "@/components/product-ui/mocks";
 import { CtaBand, PageHero } from "@/components/sections/blocks";
@@ -48,7 +48,7 @@ function Visual({ id }: { id: string }) {
       return (
         <div className="space-y-2.5">
           <KpiGrid count={4} className="lg:grid-cols-2" />
-          <NeedsAttentionMini />
+          <InsightMini />
           <MonthBarsMini />
         </div>
       );

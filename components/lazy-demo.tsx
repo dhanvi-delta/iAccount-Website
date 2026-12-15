@@ -12,7 +12,6 @@ import { cn } from "@/lib/cn";
 const demos = {
   timeline: dynamic(() => import("@/components/signature/bahi-khata-timeline").then((m) => m.BahiKhataTimeline)),
   chat: dynamic(() => import("@/components/signature/deltaiq-chat").then((m) => m.DeltaIQChat)),
-  selfChecking: dynamic(() => import("@/components/signature/self-checking-books").then((m) => m.SelfCheckingBooks)),
   ledger: dynamic(() => import("@/components/signature/ledger-posting").then((m) => m.LedgerPosting)),
   keyboard: dynamic(() => import("@/components/signature/keyboard-playground").then((m) => m.KeyboardPlayground)),
   gstr2b: dynamic(() => import("@/components/signature/gstr2b-match").then((m) => m.Gstr2bMatch)),

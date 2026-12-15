@@ -1,11 +1,11 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
-import { CtaBand, FaqList, GoLiveSteps, PageHero } from "@/components/sections/blocks";
+import { CtaBand, FaqSection, GoLiveSteps, PageHero } from "@/components/sections/blocks";
 import { KeyboardPlayground } from "@/components/signature/keyboard-playground";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import type { Faq } from "@/content/faqs";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Switch to iAccount from Tally, Excel or old software",
@@ -102,21 +102,13 @@ export default function SwitchPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-20 sm:py-28">
-        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading align="left" eyebrow="FAQ" title="Switching questions" />
-          <FaqList faqs={faqs} />
-        </Container>
-        <JsonLd
-          data={[
-            faqLd(faqs),
-            breadcrumbLd([
-              { name: "Home", path: "/" },
-              { name: "Switch to iAccount", path: "/switch-to-iaccount" },
-            ]),
-          ]}
-        />
-      </section>
+      <FaqSection className="bg-surface" title="Switching questions" groups={[{ label: "Switching", faqs }]} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Switch to iAccount", path: "/switch-to-iaccount" },
+        ])}
+      />
 
       <CtaBand
         source="switch"

@@ -10,7 +10,7 @@ const stations = [
   { role: "Team Leader", short: "TL", check: "Purchase order and goods receipt checked" },
   { role: "Taxation", short: "TX", check: "GST and TDS on the bill checked" },
   { role: "Account HOD", short: "HOD", check: "Ledger, budget and due date checked" },
-  { role: "Treasury", short: "TR", check: "Paid from HDFC Bank · Current A/c" },
+  { role: "Treasury", short: "TR", check: "Paid from ICICI Bank · Current A/c" },
 ];
 
 export function ApprovalRelay() {
@@ -25,8 +25,8 @@ export function ApprovalRelay() {
     >
       <div className="flex flex-wrap items-center gap-3">
         <div>
-          <p className="font-mono text-xs text-ink-500">PQ/26-27/0087 · Payment requisition</p>
-          <p className="mt-0.5 font-semibold text-ink-900">Shree Steel Traders · ₹2,40,000.00</p>
+          <p className="font-mono text-xs text-ink-500">PQ-0112 · Payment requisition</p>
+          <p className="mt-0.5 font-semibold text-ink-900">Prime Steel Corp · ₹3,20,000.00</p>
         </div>
         <SampleBadge />
         <button

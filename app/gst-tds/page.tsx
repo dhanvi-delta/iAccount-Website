@@ -1,12 +1,12 @@
-import { Check, FileCheck2, FileUp, ReceiptText, ScrollText, Truck, Wallet } from "lucide-react";
+import { FileCheck2, FileUp, ReceiptText, ScrollText, Truck, Wallet } from "lucide-react";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
-import { CtaBand, FaqList, PageHero } from "@/components/sections/blocks";
+import { CtaBand, FaqSection, PageHero } from "@/components/sections/blocks";
 import { Gstr2bMatch } from "@/components/signature/gstr2b-match";
 import { LedgerPosting } from "@/components/signature/ledger-posting";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import type { Faq } from "@/content/faqs";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "GST & TDS accounting software: GSTR-1, 3B, 2B reconciliation",
@@ -139,27 +139,18 @@ export default function GstPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-20 sm:py-28">
-        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <SectionHeading align="left" eyebrow="FAQ" title="GST & TDS questions" />
-            <p className="mt-6 flex gap-2 text-sm text-ink-600">
-              <Check className="size-4 shrink-0 text-leaf-600" aria-hidden />
-              Delta Infosoft works with ClearTax as its GST and e-invoice filing partner.
-            </p>
-          </div>
-          <FaqList faqs={faqs} />
-        </Container>
-        <JsonLd
-          data={[
-            faqLd(faqs),
-            breadcrumbLd([
-              { name: "Home", path: "/" },
-              { name: "GST & TDS", path: "/gst-tds" },
-            ]),
-          ]}
-        />
-      </section>
+      <FaqSection
+        className="bg-surface"
+        title="GST & TDS questions"
+        lead="Delta Infosoft works with ClearTax as its GST and e-invoice filing partner."
+        groups={[{ label: "GST & TDS", faqs }]}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "GST & TDS", path: "/gst-tds" },
+        ])}
+      />
 
       <CtaBand source="gst" title="Make next month's GST the easiest yet." />
     </>

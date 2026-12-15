@@ -83,3 +83,12 @@ Seven sites were checked. Five loaded: Tally, Zoho Books (India), Xero, Vyapar a
 Signature interactions: a live-looking DeltaIQ chat in the hero; Alt+K opens it on any page (just like the product); a keyboard playground; a "watch a sale post itself" double-entry animation; a self-checking balance scale; a GSTR-2B matching animation; an approval relay; a Profit Bridge waterfall; an ecosystem orbit; a month-end time calculator; and a 404 page that "doesn't tally".
 
 The full build instructions are in [02-master-prompt.md](./02-master-prompt.md).
+
+## 6. Free demo, footer and FAQ research (Dec 2026)
+
+- **Tally** (`/tally-prime-demo/`): "Explore TallyPrime Instantly", no installation, a click-through demo with pulsing hotspots, chapters and Restart, ending in "start your free trial" and "Talk to an advisor".
+- **Zoho Books**: a "Demo organization" opens the real app with no sign-up, under a sticky "DEMO ACCOUNT" banner and a "Test organization" label. Saving is blocked. There is no guided tour, and its generated dummy data looks fake (random product names, $ mixed with ₹).
+- **Busy and Vyapar**: no web demo. Their demos are downloads or trials behind a phone-number form.
+- **What we took for the Free demo:** no sign-up; a clear demo banner and a "Demo company" tag; believable Indian dummy data whose totals add up; a payment summary strip above the invoices; CGST+SGST vs IGST by state; a guided tour with a pulsing highlight and an end card with next steps; a demo-only save notice.
+- **Footer:** most sites put a CTA strip above the footer and use a 12-column grid (brand, link columns, contact). Ours has four next-step cards with one primary, then brand, Product, Industries, Company and "Talk to us" columns, office cards and a bottom bar.
+- **FAQ:** competitors use a single column with no contact card. Ours has a sticky left column with topics and a "Still have a question?" card, and grouped questions on the right with the first one open. It includes FAQPage JSON-LD.

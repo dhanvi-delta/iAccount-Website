@@ -1,11 +1,11 @@
 import { ArrowRight, Check } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
-import { CtaBand, FaqList, PageHero } from "@/components/sections/blocks";
+import { CtaBand, FaqSection, PageHero } from "@/components/sections/blocks";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/primitives";
 import type { Faq } from "@/content/faqs";
 import { cn } from "@/lib/cn";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
 export const metadata = pageMeta({
@@ -133,20 +133,13 @@ export default function PricingPage() {
           </div>
         </Container>
       </section>
-      <section className="bg-surface py-20 sm:py-28">
-        <Container className="max-w-3xl">
-          <FaqList faqs={faqs} />
-        </Container>
-        <JsonLd
-          data={[
-            faqLd(faqs),
-            breadcrumbLd([
-              { name: "Home", path: "/" },
-              { name: "Pricing", path: "/pricing" },
-            ]),
-          ]}
-        />
-      </section>
+      <FaqSection className="bg-surface" title="Pricing questions" groups={[{ label: "Pricing", faqs }]} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ])}
+      />
       <CtaBand source="pricing" title="Get a quote that fits your business." />
     </>
   );

@@ -67,7 +67,7 @@ export function Header() {
       <nav
         ref={navRef}
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8 lg:h-18"
+        className="mx-auto flex h-16 max-w-330 items-center gap-6 px-5 sm:px-8 lg:h-18"
       >
         <Link href="/" className="shrink-0" aria-label="iAccount home" onClick={() => setMenu(null)}>
           <Logo />
@@ -82,7 +82,7 @@ export function Header() {
             </NavLink>
           </li>
           <DropTrigger id="industries" label="Industries" menu={menu} onOpen={openMenu} onLeave={scheduleClose} />
-          <li>
+          <li className="hidden xl:block">
             <NavLink href="/gst-tds">GST & TDS</NavLink>
           </li>
           <li>
@@ -100,6 +100,9 @@ export function Header() {
               Sign in
             </a>
           )}
+          <Link href="/free-demo" className={buttonClass("secondary", "sm", "hidden md:inline-flex")}>
+            Free demo
+          </Link>
           <Link href="/demo" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
             Book a demo
           </Link>
@@ -127,7 +130,7 @@ export function Header() {
               onMouseEnter={() => openMenu(menu)}
               onMouseLeave={scheduleClose}
             >
-              <div className="mx-auto max-w-7xl px-8">
+              <div className="mx-auto max-w-330 px-8">
                 <div className="mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_-24px_rgb(17_24_39/0.25)]">
                   {menu === "product" && <ProductPanel onNavigate={() => setMenu(null)} />}
                   {menu === "industries" && <IndustryPanel onNavigate={() => setMenu(null)} />}
@@ -177,6 +180,7 @@ export function Header() {
               <MobileGroup title="Company" items={companyMenu} onNavigate={() => setMobile(false)} />
               <div className="mt-2 space-y-1 border-t border-line pt-4">
                 {[
+                  { label: "Free demo", href: "/free-demo" },
                   { label: "DeltaIQ AI", href: "/ai" },
                   { label: "GST & TDS", href: "/gst-tds" },
                   { label: "Pricing", href: "/pricing" },

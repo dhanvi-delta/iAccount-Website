@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Urbanist } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { DeltaIQProvider } from "@/components/layout/deltaiq-launcher";
 import { Footer } from "@/components/layout/footer";
@@ -12,13 +12,6 @@ import "./globals.css";
 
 // "optional" keeps the first paint stable: no late re-render of the headline when the font arrives.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
-// Geometric display face, close to the letters of the Delta iAccount wordmark.
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  variable: "--font-urbanist",
-  display: "optional",
-  weight: ["600", "700", "800"],
-});
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono-face",
@@ -59,11 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en-IN"
-      data-scroll-behavior="smooth"
-      className={`${inter.variable} ${urbanist.variable} ${mono.variable}`}
-    >
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

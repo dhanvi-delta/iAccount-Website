@@ -1,8 +1,24 @@
 /**
- * Scripted DeltaIQ conversations for the website demo.
- * All figures belong to a fictional sample company ("Your Company Pvt. Ltd.").
- * The real DeltaIQ answers from the customer's own live books.
+ * Scripted DeltaIQ conversations for the website demos.
+ * All figures come from content/demo-data.ts: dummy data for an invented
+ * company. The real DeltaIQ answers from the customer's own live books.
  */
+import {
+  bankAccounts,
+  branchReceivables,
+  demoCompany,
+  gstNov,
+  L,
+  monthlyCash,
+  monthlySales,
+  months,
+  profitBridge,
+  topCustomers,
+  topSuppliers,
+  topVendorsThisMonth,
+  totals,
+} from "./demo-data";
+
 export type IQAnswer = {
   id: string;
   category: string;
@@ -14,143 +30,127 @@ export type IQAnswer = {
   stats: { label: string; value: string; tone?: "up" | "down" | "warn" }[];
   chart?: { labels: string[]; values: number[]; caption: string };
   table?: { columns: string[]; rows: string[][] };
-  source: { label: string; code: string };
+  source: { label: string };
   keywords: string[];
 };
 
-export const sampleCompany = "Your Company Pvt. Ltd.";
+export const sampleCompany = demoCompany.name;
+
+const inr = (n: number) => "₹" + new Intl.NumberFormat("en-IN").format(n);
+const lakh = (n: number, d = 1) => `₹${(n / L).toFixed(d)} lakh`;
+const shortL = (n: number) => `₹${Number((n / L).toFixed(2))} L`;
+
+const topOutstanding = topCustomers.reduce((s, c) => s + c.outstanding, 0);
+const vendorsTop5 = topVendorsThisMonth.reduce((s, v) => s + v.purchases, 0);
+const bestMonthIdx = monthlySales.indexOf(Math.max(...monthlySales));
+const salesGrowth = Math.round((monthlySales[monthlySales.length - 1] / monthlySales[0] - 1) * 100);
+const gross = profitBridge.find((b) => b.label === "Gross profit")!.value;
+const net = profitBridge.find((b) => b.label === "Net profit")!.value;
+const sales = profitBridge[0].value;
+const topBranch = [...branchReceivables].sort((a, b) => b.overdue - a.overdue)[0];
+const dueSoon = [...topSuppliers].sort((a, b) => a.dueInDays - b.dueInDays)[0];
+const lowCashIdx = monthlyCash.indexOf(Math.min(...monthlyCash));
+const downMonths = monthlyCash.map((v, i) => (i > 0 && v < monthlyCash[i - 1] ? months[i] : null)).filter(Boolean);
 
 export const conversations: IQAnswer[] = [
   {
     id: "owed",
-    category: "Money owed",
-    question: "Which customers owe us the most, and how much is overdue?",
-    reading: "Reading Ledger Ageing",
-    summary: "Your top 5 customers owe ₹31.6 lakh of your ₹42.2 lakh receivables. ₹9.84 lakh of it is overdue.",
+    category: "Collections",
+    question: "Which customers should we follow up for payment?",
+    reading: "Checking receivables by age",
+    summary: `Start with these five. Together they owe ${lakh(topOutstanding)} of your ${lakh(totals.receivable)} receivables, and ${lakh(totals.overdue, 2)} of it is past due.`,
     stats: [
-      { label: "Total receivable", value: "₹42,15,800" },
-      { label: "Overdue", value: "₹9,84,200", tone: "warn" },
-      { label: "Customers", value: "23" },
+      { label: "Receivables", value: inr(totals.receivable) },
+      { label: "Past due", value: inr(totals.overdue), tone: "warn" },
+      { label: "Customers", value: String(totals.customers) },
     ],
     table: {
-      columns: ["Customer", "Outstanding", "Overdue"],
-      rows: [
-        ["Shakti Infra Projects", "₹9,80,000", "₹3,40,000"],
-        ["Om Sai Traders", "₹7,45,000", "—"],
-        ["Patel Agro Industries", "₹6,20,000", "₹2,85,000"],
-        ["Kaveri Builders", "₹4,90,000", "₹1,90,000"],
-        ["Ganga Fabricators", "₹3,25,000", "₹1,69,200"],
-      ],
+      columns: ["Customer", "Outstanding", "Past due"],
+      rows: topCustomers.map((c) => [c.name, inr(c.outstanding), c.overdue ? inr(c.overdue) : "—"]),
     },
-    source: { label: "Ledger Ageing", code: "OA" },
-    keywords: ["owe", "overdue", "outstanding", "receivable", "udhaar", "baaki", "due", "customer"],
+    source: { label: "Receivables ageing" },
+    keywords: ["follow up", "collect", "owe us", "receivable", "overdue", "past due", "outstanding", "udhaar", "baaki"],
   },
   {
     id: "sales",
     category: "Sales",
-    question: "How are sales trending month by month this year?",
-    reading: "Reading Sales Register",
-    summary: "Sales are up 48% from April to November. November was your best month at ₹43.4 lakh.",
+    question: "Show me the sales trend since April",
+    reading: "Adding up the sales register",
+    summary: `Sales grew ${salesGrowth}% from April to November. ${months[bestMonthIdx]} was the best month at ₹${monthlySales[bestMonthIdx]} lakh.`,
     stats: [
-      { label: "Year to date", value: "₹2,84,60,000" },
-      { label: "Best month", value: "Nov · ₹43.4 L", tone: "up" },
-      { label: "Apr → Nov", value: "+48%", tone: "up" },
+      { label: "Year to date", value: inr(totals.salesYtd) },
+      { label: "Best month", value: `${months[bestMonthIdx]} · ₹${monthlySales[bestMonthIdx]} L`, tone: "up" },
+      { label: "Apr → Nov", value: `+${salesGrowth}%`, tone: "up" },
     ],
-    chart: {
-      labels: ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
-      values: [29.4, 31.2, 33.8, 34.6, 36.1, 38.9, 37.2, 43.4],
-      caption: "Sales before GST, ₹ lakh",
-    },
-    source: { label: "Sales Register", code: "LG" },
-    keywords: ["sales", "trend", "month", "revenue", "turnover", "vechan", "bikri"],
+    chart: { labels: [...months], values: monthlySales, caption: "Sales before GST, ₹ lakh" },
+    source: { label: "Sales register" },
+    keywords: ["sales", "trend", "revenue", "turnover", "vechan", "bikri"],
   },
   {
     id: "bank",
     category: "Cash & bank",
-    question: "Mane bank balance janav",
-    translation: "Gujarati: “Tell me my bank balance”",
-    reading: "Reading Date-wise Bank Book",
-    summary: "Your cash and bank balance today is ₹18,42,350 across 3 accounts.",
+    question: "Aaje bank ma ketla paisa chhe?",
+    translation: "Gujarati: “How much money is in the bank today?”",
+    reading: "Reading cash and bank books",
+    summary: `You have ${inr(totals.cashAndBank)} across ${bankAccounts.length} accounts today.`,
     stats: [
-      { label: "Cash & bank", value: "₹18,42,350" },
-      { label: "Bank", value: "₹17,69,350" },
-      { label: "Cash", value: "₹73,000" },
+      { label: "Cash & bank", value: inr(totals.cashAndBank) },
+      { label: "In banks", value: inr(totals.bank) },
+      { label: "Cash in hand", value: inr(totals.cash) },
     ],
-    table: {
-      columns: ["Account", "Balance"],
-      rows: [
-        ["HDFC Bank · Current A/c", "₹11,20,400"],
-        ["SBI · Cash Credit A/c", "₹6,48,950"],
-        ["Cash in hand", "₹73,000"],
-      ],
-    },
-    source: { label: "Date-wise Bank Book", code: "DB" },
-    keywords: ["bank", "balance", "cash", "janav", "batao", "kitna", "paisa"],
+    table: { columns: ["Account", "Balance"], rows: bankAccounts.map((b) => [b.name, inr(b.balance)]) },
+    source: { label: "Bank book" },
+    keywords: ["bank", "balance", "paisa", "cash in hand", "rokad"],
   },
   {
     id: "profit",
     category: "Profit",
-    question: "What is our profit so far this year?",
-    reading: "Reading Profit & Loss",
-    summary: "Net profit so far is ₹63.25 lakh, 22.2% of sales. Gross margin is 33.9%.",
+    question: "How much profit have we made this year?",
+    reading: "Building the profit & loss",
+    summary: `Net profit so far is ₹${net} lakh, ${((net / sales) * 100).toFixed(1)}% of sales. Gross margin is ${((gross / sales) * 100).toFixed(1)}%.`,
     stats: [
-      { label: "Sales", value: "₹2,84,60,000" },
-      { label: "Gross profit", value: "₹96,40,000", tone: "up" },
-      { label: "Net profit", value: "₹63,25,000", tone: "up" },
+      { label: "Sales", value: inr(totals.salesYtd) },
+      { label: "Gross profit", value: inr(totals.grossProfit), tone: "up" },
+      { label: "Net profit", value: inr(totals.netProfit), tone: "up" },
     ],
-    chart: {
-      labels: ["Sales", "Gross", "Net"],
-      values: [284.6, 96.4, 63.25],
-      caption: "Year to date, ₹ lakh",
-    },
-    source: { label: "Profit & Loss", code: "PL" },
-    keywords: ["profit", "loss", "margin", "earning", "nafo", "munafa", "p&l", "pl"],
+    chart: { labels: ["Sales", "Gross", "Net"], values: [sales, gross, net], caption: "Year to date, ₹ lakh" },
+    source: { label: "Profit & loss" },
+    keywords: ["profit", "loss", "margin", "earning", "nafo", "munafa", "p&l"],
   },
   {
     id: "vendors",
     category: "Purchases",
-    question: "Top 10 vendors by purchase this month",
-    reading: "Reading Purchase Register",
-    summary:
-      "You bought ₹26.8 lakh from 31 vendors this month. The top 5 are below; Shree Steel Traders leads at ₹7.2 lakh.",
+    question: "Which suppliers did we buy the most from this month?",
+    reading: "Reading the purchase register",
+    summary: `You bought ${lakh(totals.purchasesThisMonth)} from ${totals.suppliers} suppliers in November. ${topVendorsThisMonth[0].name} leads at ${lakh(topVendorsThisMonth[0].purchases)}.`,
     stats: [
-      { label: "Purchases this month", value: "₹26,80,000" },
-      { label: "Vendors", value: "31" },
-      { label: "Top 5 share", value: "71%" },
+      { label: "Bought this month", value: inr(totals.purchasesThisMonth) },
+      { label: "Suppliers", value: String(totals.suppliers) },
+      { label: "Top 5 share", value: `${Math.round((vendorsTop5 / totals.purchasesThisMonth) * 100)}%` },
     ],
     table: {
-      columns: ["Vendor", "Purchases", "Bills"],
-      rows: [
-        ["Shree Steel Traders", "₹7,20,000", "6"],
-        ["Sagar Cables", "₹4,10,000", "4"],
-        ["Om Packaging", "₹3,05,000", "9"],
-        ["Rajdeep Hardware", "₹2,40,000", "12"],
-        ["Navsari Transport", "₹2,28,000", "15"],
-      ],
+      columns: ["Supplier", "Purchases", "Bills"],
+      rows: topVendorsThisMonth.map((v) => [v.name, inr(v.purchases), String(v.bills)]),
     },
-    source: { label: "Purchase Register", code: "PU" },
-    keywords: ["vendor", "supplier", "purchase", "bought", "kharid", "top"],
+    source: { label: "Purchase register" },
+    keywords: ["buy", "bought", "purchase", "vendor", "kharidi"],
   },
   {
     id: "branches",
     category: "Branches",
-    question: "Which branch has the most overdue receivables?",
-    reading: "Reading Ledger Ageing · all branches",
-    summary: "Ahmedabad has the most overdue: ₹5.1 lakh of your ₹9.84 lakh overdue receivables.",
+    question: "Compare overdue payments across branches",
+    reading: "Comparing receivables by branch",
+    summary: `${topBranch.branch} has the most past due: ${shortL(topBranch.overdue)} of your ${shortL(totals.overdue)}.`,
     stats: [
-      { label: "Overdue, all branches", value: "₹9,84,200", tone: "warn" },
-      { label: "Branches", value: "3" },
+      { label: "Past due, all branches", value: inr(totals.overdue), tone: "warn" },
+      { label: "Branches", value: String(branchReceivables.length) },
     ],
     table: {
-      columns: ["Branch", "Outstanding", "Overdue"],
-      rows: [
-        ["Ahmedabad", "₹21,40,000", "₹5,10,000"],
-        ["Vadodara", "₹12,55,800", "₹3,05,000"],
-        ["Jaipur", "₹8,20,000", "₹1,69,200"],
-      ],
+      columns: ["Branch", "Outstanding", "Past due"],
+      rows: branchReceivables.map((b) => [b.branch, inr(b.outstanding), inr(b.overdue)]),
     },
-    source: { label: "Ledger Ageing", code: "OA" },
-    keywords: ["branch", "branches", "location", "city"],
+    source: { label: "Receivables by branch" },
+    keywords: ["branch", "branches", "compare", "location", "city"],
   },
 ];
 
@@ -158,67 +158,58 @@ export const moreConversations: IQAnswer[] = [
   {
     id: "payables",
     category: "Payables",
-    question: "Which suppliers do we owe the most?",
-    reading: "Reading Ledger Ageing · payables",
-    summary: "You owe ₹27.6 lakh to suppliers and nothing is overdue. ₹3.85 lakh falls due this week, to Om Packaging.",
+    question: "Which supplier bills are due soon?",
+    reading: "Checking payables by due date",
+    summary: `You owe suppliers ${lakh(totals.payable)} and nothing is past due. ${shortL(totals.payableDueThisWeek)} falls due this week, to ${dueSoon.name}.`,
     stats: [
-      { label: "Total payable", value: "₹27,63,400" },
-      { label: "Overdue", value: "Nothing", tone: "up" },
-      { label: "Due this week", value: "₹3,85,000", tone: "warn" },
+      { label: "Payables", value: inr(totals.payable) },
+      { label: "Past due", value: "Nothing", tone: "up" },
+      { label: "Due this week", value: inr(totals.payableDueThisWeek), tone: "warn" },
     ],
     table: {
       columns: ["Supplier", "Payable", "Due in"],
-      rows: [
-        ["Shree Steel Traders", "₹8,40,000", "12 days"],
-        ["Sagar Cables", "₹5,20,000", "20 days"],
-        ["Om Packaging", "₹3,85,000", "6 days"],
-        ["Rajdeep Hardware", "₹2,10,000", "25 days"],
-      ],
+      rows: topSuppliers.map((s) => [s.name, inr(s.payable), `${s.dueInDays} days`]),
     },
-    source: { label: "Ledger Ageing", code: "OA" },
-    keywords: ["suppliers do we owe", "we owe", "payable", "creditor", "dues", "chukvana"],
+    source: { label: "Payables ageing" },
+    keywords: ["supplier bills", "due soon", "payable", "creditor", "we owe", "chukvana"],
   },
   {
     id: "gst",
     category: "GST",
-    question: "What is our GST position this month?",
-    reading: "Reading GSTR-3B",
-    summary: "Net GST payable for November is ₹3,12,640: ₹8,94,600 output GST less ₹5,81,960 input tax credit.",
+    question: "Is mahine GST kitna bharna hai?",
+    translation: "Hindi: “How much GST do we pay this month?”",
+    reading: "Preparing the GSTR-3B summary",
+    summary: `Net GST to pay for November is ${inr(gstNov.net)}: ${inr(gstNov.output)} output tax less ${inr(gstNov.credit)} input credit.`,
     stats: [
-      { label: "Output GST", value: "₹8,94,600" },
-      { label: "Input credit", value: "₹5,81,960", tone: "up" },
-      { label: "Net payable", value: "₹3,12,640", tone: "warn" },
+      { label: "Output tax", value: inr(gstNov.output) },
+      { label: "Input credit", value: inr(gstNov.credit), tone: "up" },
+      { label: "Net to pay", value: inr(gstNov.net), tone: "warn" },
     ],
     table: {
       columns: ["Tax", "Output", "Credit", "Net"],
-      rows: [
-        ["CGST", "₹3,41,300", "₹2,10,480", "₹1,30,820"],
-        ["SGST", "₹3,41,300", "₹2,10,480", "₹1,30,820"],
-        ["IGST", "₹2,12,000", "₹1,61,000", "₹51,000"],
-      ],
+      rows: gstNov.rows.map((r) => [r.tax, inr(r.output), inr(r.credit), inr(r.net)]),
     },
-    source: { label: "GSTR-3B", code: "GB" },
-    keywords: ["gst position", "gst", "3b", "itc", "input credit", "input tax", "output tax", "tax position"],
+    source: { label: "GSTR-3B summary" },
+    keywords: ["gst", "3b", "itc", "input credit", "bharna", "tax"],
   },
   {
     id: "cashflow",
     category: "Cash flow",
-    question: "How is cash flowing this year?",
-    reading: "Reading Cash Flow",
-    summary:
-      "Cash and bank grew from ₹6.4 lakh in April to ₹18.4 lakh in November. More money went out than came in during May, August and October.",
+    question: "How has our cash moved since April?",
+    reading: "Reading cash flow",
+    summary: `Cash and bank grew from ₹${monthlyCash[0]} lakh in April to ₹${monthlyCash[monthlyCash.length - 1]} lakh in November. More went out than came in during ${downMonths.join(", ").replace(/, ([^,]*)$/, " and $1")}.`,
     stats: [
-      { label: "Closing today", value: "₹18,42,350" },
-      { label: "Since April", value: "+₹12.0 L", tone: "up" },
-      { label: "Lowest month", value: "May · ₹4.6 L", tone: "warn" },
+      { label: "Today", value: inr(totals.cashAndBank) },
+      {
+        label: "Since April",
+        value: `+₹${(monthlyCash[monthlyCash.length - 1] - monthlyCash[0]).toFixed(1)} L`,
+        tone: "up",
+      },
+      { label: "Lowest month", value: `${months[lowCashIdx]} · ₹${monthlyCash[lowCashIdx]} L`, tone: "warn" },
     ],
-    chart: {
-      labels: ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
-      values: [6.4, 4.6, 8.2, 11.1, 10.5, 15.6, 14.6, 18.4],
-      caption: "Cash & bank at month-end, ₹ lakh",
-    },
-    source: { label: "Cash Flow", code: "WF" },
-    keywords: ["cash flow", "cashflow", "flowing", "inflow", "outflow", "liquidity"],
+    chart: { labels: [...months], values: monthlyCash, caption: "Cash & bank at month-end, ₹ lakh" },
+    source: { label: "Cash flow" },
+    keywords: ["cash moved", "cash flow", "cashflow", "inflow", "outflow", "since april"],
   },
 ];
 

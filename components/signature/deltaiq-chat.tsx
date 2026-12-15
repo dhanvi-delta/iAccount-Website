@@ -162,7 +162,7 @@ export function DeltaIQChat({
           <p className="text-sm font-semibold text-ink-900">
             DeltaIQ <span className="font-normal text-ink-500">· iAccount assistant</span>
           </p>
-          <p className="truncate text-[11px] text-ink-500">{sampleCompany} · Sample data</p>
+          <p className="truncate text-[11px] text-ink-500">{sampleCompany} · Dummy data</p>
         </div>
         <span className="hidden items-center gap-1 rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-500 sm:inline-flex">
           Alt+K
@@ -199,8 +199,8 @@ export function DeltaIQChat({
               {phase === "answer" && <AnswerCard answer={active} reduce={!!reduce} />}
               {phase === "fallback" && (
                 <div className="rounded-2xl rounded-tl-md border border-line bg-surface p-3.5 text-sm text-ink-700">
-                  In this demo I can answer the sample questions below, about money owed, sales, bank, profit, vendors
-                  and branches. In iAccount, DeltaIQ answers from your own books.
+                  This demo knows a few topics: collections, sales, bank, profit, purchases, branches, payables, GST and
+                  cash flow. Try one of the questions below. In iAccount, DeltaIQ answers from your own books.
                 </div>
               )}
             </m.div>
@@ -303,9 +303,11 @@ function Welcome() {
       <span className="grid size-12 place-items-center rounded-2xl bg-leaf-600 text-white">
         <Sparkles className="size-5" aria-hidden />
       </span>
-      <p className="mt-4 text-base font-semibold text-ink-900">Hi, I am DeltaIQ. Ask me about your business.</p>
+      <p className="mt-4 text-base font-semibold text-ink-900">
+        Namaste! I&apos;m DeltaIQ. What would you like to know?
+      </p>
       <p className="mt-1.5 max-w-xs text-xs text-ink-500">
-        Figures come from the same reports you can open. I only read. I never enter or change anything.
+        I answer from your iAccount reports, show where each number comes from, and never change an entry.
       </p>
     </div>
   );
@@ -409,7 +411,6 @@ function AnswerCard({ answer, reduce }: { answer: IQAnswer; reduce: boolean }) {
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700">
           <ArrowUpRight className="size-3.5" aria-hidden />
           Open {answer.source.label}
-          <span className="font-mono text-[10px] text-brand-700">{answer.source.code}</span>
         </span>
         {answer.table && (
           <button

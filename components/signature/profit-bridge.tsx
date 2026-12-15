@@ -2,26 +2,17 @@
 
 import { m, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
+import { profitBridge } from "@/content/demo-data";
 
 type Bar = { label: string; value: number; kind: "total" | "minus" };
 
-// ₹ lakh, sample company. Sales − costs = gross; gross − expenses = net.
-const data: Bar[] = [
-  { label: "Sales", value: 284.6, kind: "total" },
-  { label: "Materials", value: -152.3, kind: "minus" },
-  { label: "Direct labour", value: -35.9, kind: "minus" },
-  { label: "Gross profit", value: 96.4, kind: "total" },
-  { label: "Salaries", value: -14.8, kind: "minus" },
-  { label: "Rent & power", value: -6.25, kind: "minus" },
-  { label: "Freight", value: -4.9, kind: "minus" },
-  { label: "Other", value: -7.2, kind: "minus" },
-  { label: "Net profit", value: 63.25, kind: "total" },
-];
+// ₹ lakh, dummy company. Sales − costs = gross; gross − expenses = net.
+const data: Bar[] = profitBridge;
 
 const W = 900;
 const H = 360;
 const PAD = { t: 30, b: 56, l: 10, r: 10 };
-const MAX = 300;
+const MAX = 380;
 
 const slot = (W - PAD.l - PAD.r) / data.length;
 const bw = slot * 0.62;
@@ -59,7 +50,7 @@ export function ProfitBridge() {
           role="img"
           aria-labelledby="pb-title pb-desc"
         >
-          <title id="pb-title">Profit Bridge, sample company, year to date</title>
+          <title id="pb-title">Profit bridge, dummy company, year to date</title>
           <desc id="pb-desc">
             {data
               .map((d) => `${d.label}: ₹${Math.abs(d.value)} lakh${d.kind === "minus" ? " taken from profit" : ""}`)
@@ -127,7 +118,7 @@ export function ProfitBridge() {
         </svg>
       </div>
       <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-500">
-        <span>₹ lakh · sample company · ties to the Profit & Loss to the paisa</span>
+        <span>₹ lakh · dummy data · ties to the profit & loss to the paisa</span>
         <span className="flex items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm bg-brand-600" /> Totals

@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 
 const steps = [
   "Open Financial Reports",
-  "Open Ledger Ageing",
+  "Open receivables ageing",
   "Choose the receivables side",
   "Set the date and branch",
   "Sort by overdue",
@@ -16,7 +16,7 @@ const steps = [
   "Write a summary for the owner",
 ];
 
-const QUESTION = "Which customers owe us the most, and how much is overdue?";
+const QUESTION = "Which customers should we follow up for payment?";
 const STEP_MS = 420;
 const TYPE_MS = 24;
 
@@ -125,11 +125,11 @@ export function ClicksVsQuestion() {
               className="relative mt-4 rounded-2xl bg-white p-4 text-ink-900"
             >
               <p className="text-sm leading-relaxed">
-                Your top 5 customers owe <strong>₹31.6 lakh</strong> of your ₹42.2 lakh receivables.{" "}
-                <strong className="text-rose-600">₹9.84 lakh</strong> is overdue.
+                Start with five customers: they owe <strong>₹38.9 lakh</strong> of your ₹51.4 lakh receivables.{" "}
+                <strong className="text-rose-600">₹12.49 lakh</strong> is past due.
               </p>
               <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
-                <ArrowUpRight className="size-3.5" aria-hidden /> Open Ledger Ageing
+                <ArrowUpRight className="size-3.5" aria-hidden /> Open receivables ageing
               </span>
             </m.div>
           )}

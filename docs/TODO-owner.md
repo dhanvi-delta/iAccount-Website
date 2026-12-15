@@ -23,4 +23,6 @@ The site is complete and builds, but these points need an owner's answer. Each o
 | 17 | **Hindi / Gujarati pages** in v1? | — | English only; all copy lives in `content/` for easy translation |
 | 18 | **Is DeltaIQ included in every iAccount plan?** | `app/pricing/page.tsx` | Listed as included in the iAccount plan |
 | 19 | **DeltaIQ topics**: confirm it can answer about each topic on `/ai` (incl. stock via Delta Inventory) | `components/sections/ai-blocks.tsx` | Nine topics, each mapped to iAccount reports |
-| 20 | **Hero coin "Asked in Gujarati"** (depends on item 8) | `components/sections/hero-art.tsx` | Shown |
+| 20 | **Hero coin "Asked in Gujarati"** and the Gujarati/Hindi sample questions (depends on item 8) | `components/sections/hero-art.tsx`, `content/deltaiq.ts` | Shown |
+| 21 | **Free demo**: happy with "Kesar Demo Industries" as the dummy company, and with the figures in `content/demo-data.ts`? | `content/demo-data.ts` | Invented; totals checked |
+| 22 | **"Avg. days to get paid: 48"** in the Free demo is dummy | `components/free-demo/views.tsx` | Dummy |

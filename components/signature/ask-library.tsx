@@ -82,7 +82,7 @@ export function AskLibrary({ initialRole = 0 }: { initialRole?: number }) {
           })}
         </ul>
         <p className="mt-5 text-xs text-brand-100/60">
-          Sample data. In iAccount, DeltaIQ answers from your own books, within each person&apos;s rights.
+          Dummy data. In iAccount, DeltaIQ answers from your own books, within each person&apos;s rights.
         </p>
       </div>
       <DeltaIQChat ref={chat} variant="page" initialId={current.ids[0]} />

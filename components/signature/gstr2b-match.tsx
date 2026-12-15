@@ -10,27 +10,31 @@ type Status = "matched" | "differs" | "missingBooks" | "missing2b";
 
 const rows: { portal?: [string, string, string]; books?: [string, string, string]; status: Status; note?: string }[] = [
   {
-    portal: ["Shree Steel Traders", "INV-2291", "₹2,40,000"],
-    books: ["Shree Steel Traders", "INV-2291", "₹2,40,000"],
+    portal: ["Prime Steel Corp", "PSC/2611", "₹3,12,000"],
+    books: ["Prime Steel Corp", "PSC/2611", "₹3,12,000"],
     status: "matched",
   },
-  { portal: ["Sagar Cables", "SC/1187", "₹86,500"], books: ["Sagar Cables", "SC/1187", "₹86,500"], status: "matched" },
   {
-    portal: ["Om Packaging", "OP-554", "₹42,000"],
-    books: ["Om Packaging", "OP-554", "₹40,200"],
+    portal: ["Vardhman Cables", "VC-0907", "₹94,400"],
+    books: ["Vardhman Cables", "VC-0907", "₹94,400"],
+    status: "matched",
+  },
+  {
+    portal: ["Ambica Packaging", "AP-338", "₹51,920"],
+    books: ["Ambica Packaging", "AP-338", "₹49,560"],
     status: "differs",
-    note: "₹1,800 less in books",
+    note: "₹2,360 less in books",
   },
-  { portal: ["Rajdeep Hardware", "RH-77", "₹18,900"], status: "missingBooks", note: "Bill not entered yet" },
+  { portal: ["Laxmi Hardware", "LH-1204", "₹22,420"], status: "missingBooks", note: "Bill not entered yet" },
   {
-    portal: ["Navsari Transport", "NT-3021", "₹56,000"],
-    books: ["Navsari Transport", "NT-3021", "₹56,000"],
+    portal: ["Swift Logistics", "SL-7781", "₹64,900"],
+    books: ["Swift Logistics", "SL-7781", "₹64,900"],
     status: "matched",
   },
-  { books: ["Classic Paints", "CP-901", "₹31,400"], status: "missing2b", note: "Supplier hasn't filed" },
+  { books: ["Orbit Paints", "OPT-045", "₹28,320"], status: "missing2b", note: "Supplier hasn't filed yet" },
   {
-    portal: ["Vimal Fasteners", "VF-212", "₹12,750"],
-    books: ["Vimal Fasteners", "VF-212", "₹12,750"],
+    portal: ["Sterling Fasteners", "SF-219", "₹15,340"],
+    books: ["Sterling Fasteners", "SF-219", "₹15,340"],
     status: "matched",
   },
 ];

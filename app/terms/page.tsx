@@ -18,7 +18,7 @@ export default function TermsPage() {
           This website describes iAccount, software by {site.company}. Content is for information and may change without
           notice.
         </p>
-        <h2>Sample data</h2>
+        <h2>Dummy data</h2>
         <p>
           All figures, companies and people shown in product screens and the DeltaIQ demo on this website are fictional
           sample data.

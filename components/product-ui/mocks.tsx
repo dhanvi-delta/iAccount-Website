@@ -1,40 +1,64 @@
 import { Check, FileSpreadsheet, Link2, Mail, Star } from "lucide-react";
 import { DeltaChip, SampleBadge } from "@/components/ui/primitives";
+import { bankAccounts, gstNov, monthlySales, months, recentInvoices, totals } from "@/content/demo-data";
 import { cn } from "@/lib/cn";
+import { inr } from "@/lib/format";
 
-/** Coded copies of iAccount screens, filled with sample data. */
+/** Coded product screens, filled with dummy data from content/demo-data.ts. */
+
+const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
 
 const kpis = [
-  { label: "Cash & bank", value: "₹18,42,350", sub: "cash ₹73,000 · bank ₹17,69,350", border: "border-l-leaf-500" },
   {
-    label: "Customers owe you",
-    value: "₹42,15,800",
-    sub: "net of advances · ₹9,84,200 overdue",
-    border: "border-l-sky-500",
-    bar: 23,
+    label: "Cash & bank",
+    value: inr(totals.cashAndBank, { paise: false }),
+    sub: `${bankAccounts.length} accounts · cash ${inr(totals.cash, { paise: false })}`,
+    border: "border-l-leaf-500",
   },
   {
-    label: "You owe suppliers",
-    value: "₹27,63,400",
-    sub: "net of advances · nothing overdue",
+    label: "Receivables",
+    value: inr(totals.receivable, { paise: false }),
+    sub: `${inr(totals.overdue, { paise: false })} past due`,
+    border: "border-l-sky-500",
+    bar: Math.round((totals.overdue / totals.receivable) * 100),
+  },
+  {
+    label: "Payables",
+    value: inr(totals.payable, { paise: false }),
+    sub: "nothing past due",
     border: "border-l-violet-500",
   },
-  { label: "GST position", value: "₹3,12,640", sub: "net payable this month", border: "border-l-amber-500" },
   {
-    label: "Sales",
-    value: "₹2,84,60,000",
-    sub: "year to date · before GST",
-    border: "border-l-leaf-500",
-    delta: "18%",
+    label: "GST to pay (Nov)",
+    value: inr(gstNov.net, { paise: false }),
+    sub: "output less input credit",
+    border: "border-l-amber-500",
   },
-  { label: "Expenses", value: "₹2,21,35,000", sub: "direct and indirect", border: "border-l-amber-500" },
-  { label: "Gross profit", value: "₹96,40,000", sub: "33.9% of sales", border: "border-l-leaf-500" },
+  {
+    label: "Sales, year to date",
+    value: inr(totals.salesYtd, { paise: false }),
+    sub: "before GST",
+    border: "border-l-leaf-500",
+    delta: totals.salesGrowthVsLastYear,
+  },
+  {
+    label: "Expenses, year to date",
+    value: inr(totals.expensesYtd, { paise: false }),
+    sub: "direct and indirect",
+    border: "border-l-amber-500",
+  },
+  {
+    label: "Gross profit",
+    value: inr(totals.grossProfit, { paise: false }),
+    sub: `${pct(totals.grossProfit, totals.salesYtd)} of sales`,
+    border: "border-l-leaf-500",
+  },
   {
     label: "Net profit",
-    value: "₹63,25,000",
-    sub: "22.2% · the bottom line",
+    value: inr(totals.netProfit, { paise: false }),
+    sub: `${pct(totals.netProfit, totals.salesYtd)} of sales`,
     border: "border-l-leaf-500",
-    badge: "in profit",
+    badge: "on track",
   },
 ];
 
@@ -94,17 +118,18 @@ export function AppWindow({
 }
 
 export function MonthBarsMini() {
-  const v = [29.4, 31.2, 33.8, 34.6, 36.1, 38.9, 37.2, 43.4];
-  const m = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+  const v = monthlySales;
+  const m = months;
+  const max = Math.max(...v);
   return (
     <div className="rounded-xl border border-line bg-white p-3">
-      <p className="text-[10px] font-semibold tracking-wide text-ink-500 uppercase">Income, month by month</p>
+      <p className="text-[10px] font-semibold tracking-wide text-ink-500 uppercase">Sales, month by month (₹ lakh)</p>
       <div className="mt-2 flex h-20 items-end gap-1.5" aria-hidden>
         {v.map((x, i) => (
           <span
             key={m[i]}
-            className={cn("flex-1 rounded-t", i === 7 ? "bg-leaf-500" : "bg-brand-300")}
-            style={{ height: `${(x / 43.4) * 100}%` }}
+            className={cn("flex-1 rounded-t", x === max ? "bg-leaf-500" : "bg-brand-300")}
+            style={{ height: `${(x / max) * 100}%` }}
           />
         ))}
       </div>
@@ -119,36 +144,43 @@ export function MonthBarsMini() {
   );
 }
 
-export function NeedsAttentionMini() {
+export function InsightMini() {
+  const growth = Math.round((monthlySales[monthlySales.length - 1] / monthlySales[0] - 1) * 100);
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-rose-100 bg-white p-2.5">
-      <span className="mt-1 size-2 shrink-0 rounded-full bg-rose-500" />
+    <div className="flex items-start gap-2 rounded-xl border border-leaf-100 bg-white p-2.5">
+      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-leaf-600 text-[10px] text-white">
+        ✦
+      </span>
       <p className="text-[11px] text-ink-700">
-        <span className="font-semibold text-ink-900">Needs attention · 1</span> The Balance Sheet does not tally.{" "}
-        <span className="rounded bg-rose-50 px-1 text-[9px] font-bold text-rose-700">CRITICAL</span>
+        <span className="font-semibold text-ink-900">DeltaIQ insight:</span> sales are up {growth}% since April.
+        November was your best month.
       </p>
     </div>
   );
 }
 
 export function InvoiceListMini() {
-  const rows = [
-    { no: "INV/26-27/0415", party: "Kaveri Builders", amt: "₹2,36,000", status: "Draft", eway: "Needed" },
-    { no: "INV/26-27/0414", party: "Patel Agro Industries", amt: "₹88,500", status: "Posted", eway: "—" },
-    { no: "INV/26-27/0413", party: "Ganga Fabricators", amt: "₹1,47,500", status: "Posted", eway: "Added" },
-    { no: "INV/26-27/0412", party: "Om Sai Traders", amt: "₹1,18,000", status: "Posted", eway: "Added" },
-  ];
+  const rows = recentInvoices.slice(0, 4).map((r) => ({
+    no: r.no,
+    party: r.customer,
+    amt: inr(Math.round(r.taxable * (1 + r.gstRate / 100)), { paise: false }),
+    status: r.status,
+  }));
   return (
     <div className="space-y-1.5">
       {rows.map((r) => (
         <div key={r.no} className="flex items-center gap-2 rounded-lg bg-white px-2.5 py-2 text-[11px]">
-          <span className="w-24 shrink-0 font-mono text-ink-500">{r.no.slice(-4)}</span>
+          <span className="w-16 shrink-0 font-mono text-ink-500">{r.no}</span>
           <span className="min-w-0 flex-1 truncate font-medium text-ink-900">{r.party}</span>
           <span className="tabular font-semibold text-ink-900">{r.amt}</span>
           <span
             className={cn(
               "rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold",
-              r.status === "Draft" ? "bg-amber-50 text-amber-700" : "bg-leaf-50 text-leaf-700",
+              r.status === "Paid"
+                ? "bg-leaf-50 text-leaf-700"
+                : r.status === "Overdue"
+                  ? "bg-rose-50 text-rose-700"
+                  : "bg-amber-50 text-amber-800",
             )}
           >
             {r.status}
@@ -161,12 +193,12 @@ export function InvoiceListMini() {
 
 export function ReportCenterMini() {
   const reports = [
-    { n: "Balance Sheet", c: "BS", star: true },
-    { n: "Profit & Loss", c: "PL", star: true },
-    { n: "GSTR-1", c: "GT" },
-    { n: "Ledger Ageing", c: "OA" },
-    { n: "Cash Flow", c: "WF" },
-    { n: "Payment Cycle", c: "OY" },
+    { n: "Balance sheet", c: "Statement", star: true },
+    { n: "Profit & loss", c: "Statement", star: true },
+    { n: "GSTR-1", c: "GST" },
+    { n: "Receivables ageing", c: "Parties" },
+    { n: "Cash flow", c: "Statement" },
+    { n: "Payment cycle", c: "Parties" },
   ];
   return (
     <div>
@@ -189,7 +221,7 @@ export function ReportCenterMini() {
               <span className="size-3" />
             )}
             <span className="flex-1 truncate font-medium text-ink-800">{r.n}</span>
-            <span className="font-mono text-[9px] text-ink-500">{r.c}</span>
+            <span className="text-[9px] text-ink-500">{r.c}</span>
           </div>
         ))}
       </div>
@@ -212,7 +244,11 @@ export function GstMini() {
   const items = [
     { n: "GSTR-1", s: "Ready", ok: true },
     { n: "GSTR-3B", s: "Ready", ok: true },
-    { n: "GSTR-2B match", s: "5 of 7 matched", ok: false },
+    {
+      n: "GSTR-2B match",
+      s: `${gstNov.twoB.matched} of ${gstNov.twoB.matched + gstNov.twoB.differs + gstNov.twoB.missingInBooks + gstNov.twoB.missingIn2B} matched`,
+      ok: false,
+    },
     { n: "TDS report", s: "Ready", ok: true },
   ];
   return (
@@ -233,7 +269,7 @@ export function ApprovalsMini() {
   const levels = ["Team Leader", "Taxation", "Account HOD", "Treasury"];
   return (
     <div>
-      <p className="text-[11px] font-semibold text-ink-900">PQ/26-27/0087 · ₹2,40,000</p>
+      <p className="text-[11px] font-semibold text-ink-900">PQ-0112 · ₹3,20,000</p>
       <ol className="mt-2 flex items-center gap-1">
         {levels.map((l, i) => (
           <li key={l} className="flex flex-1 items-center gap-1">

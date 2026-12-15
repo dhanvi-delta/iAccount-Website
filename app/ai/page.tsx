@@ -1,19 +1,17 @@
 import { ArrowRight, BookOpenCheck, Eye, History, Lock, Mic, ShieldCheck, Sparkles } from "lucide-react";
-import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
 import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
-import { CtaBand, FaqList } from "@/components/sections/blocks";
+import { CtaBand, FaqSection } from "@/components/sections/blocks";
 import { AiTopics } from "@/components/sections/ai-blocks";
 import { HeroArt } from "@/components/sections/hero-art";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { LazyDemo } from "@/components/lazy-demo";
 import { Coin } from "@/components/ui/coin";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
-import { SelfCheckingBooks } from "@/components/signature/self-checking-books";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Eyebrow, Keycap, SectionHeading } from "@/components/ui/primitives";
 import { aiFaqs } from "@/content/faqs";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "DeltaIQ: AI assistant for your accounts",
@@ -200,41 +198,13 @@ export default function AiPage() {
         </Container>
       </section>
 
-      <IntelligencePanel>
-        <Container className="py-20 sm:py-28">
-          <SectionHeading
-            night
-            eyebrow="Beyond questions"
-            title={
-              <>
-                The books also <span className="text-gradient-night">speak up first.</span>
-              </>
-            }
-            lead="iAccount's Needs attention panel finds problems before you ask: a Balance Sheet that does not tally, receipts not applied, invoices missing e-way details."
-          />
-          <div className="mt-14">
-            <Island>
-              <SelfCheckingBooks />
-            </Island>
-          </div>
-        </Container>
-      </IntelligencePanel>
-
-      <section className="py-20 sm:py-28">
-        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading align="left" eyebrow="FAQ" title="About DeltaIQ" />
-          <FaqList faqs={aiFaqs} />
-        </Container>
-        <JsonLd
-          data={[
-            faqLd(aiFaqs),
-            breadcrumbLd([
-              { name: "Home", path: "/" },
-              { name: "DeltaIQ AI", path: "/ai" },
-            ]),
-          ]}
-        />
-      </section>
+      <FaqSection title="About DeltaIQ" groups={[{ label: "DeltaIQ AI", faqs: aiFaqs }]} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "DeltaIQ AI", path: "/ai" },
+        ])}
+      />
 
       <CtaBand source="ai" title="Ask your own books a question." />
     </>

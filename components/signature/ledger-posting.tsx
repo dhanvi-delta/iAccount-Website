@@ -78,7 +78,7 @@ export function LedgerPosting() {
 
       <div className="relative min-h-[25rem] rounded-3xl border border-line bg-white p-5 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-7">
         <div className="mb-4 flex items-center justify-between">
-          <p className="font-mono text-xs text-ink-500">INV/26-27/0412 · Om Sai Traders</p>
+          <p className="font-mono text-xs text-ink-500">INV-1538 · Mehta Agro Foods</p>
           <SampleBadge />
         </div>
         <AnimatePresence mode="wait">
@@ -123,7 +123,7 @@ function Invoice() {
       <div className="grid grid-cols-2 gap-3 text-sm">
         <div className="rounded-xl bg-surface p-3">
           <p className="text-[11px] font-semibold tracking-wide text-ink-500 uppercase">Bill to</p>
-          <p className="mt-1 font-semibold text-ink-900">Om Sai Traders</p>
+          <p className="mt-1 font-semibold text-ink-900">Mehta Agro Foods</p>
           <p className="text-xs text-ink-500">Gujarat · same as ship to</p>
         </div>
         <div className="rounded-xl bg-surface p-3">
@@ -135,10 +135,10 @@ function Invoice() {
         </div>
       </div>
       <div className="mt-4 divide-y divide-line rounded-xl border border-line px-4">
-        <Row l="Pump sets, 5 nos." r="₹1,00,000.00" />
-        <Row l="CGST 9%" r="₹9,000.00" />
-        <Row l="SGST 9%" r="₹9,000.00" />
-        <Row l="Grand total" r="₹1,18,000.00" strong />
+        <Row l="Pump sets, 5 nos." r="₹1,40,000.00" />
+        <Row l="CGST 9%" r="₹12,600.00" />
+        <Row l="SGST 9%" r="₹12,600.00" />
+        <Row l="Grand total" r="₹1,65,200.00" strong />
       </div>
       <div className="mt-5 flex justify-end">
         <span className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white">Post invoice</span>
@@ -149,10 +149,10 @@ function Invoice() {
 
 function Journal() {
   const lines = [
-    { a: "Om Sai Traders", dr: "1,18,000.00", cr: "" },
-    { a: "Sales A/c", dr: "", cr: "1,00,000.00" },
-    { a: "Output CGST", dr: "", cr: "9,000.00" },
-    { a: "Output SGST", dr: "", cr: "9,000.00" },
+    { a: "Mehta Agro Foods", dr: "1,65,200.00", cr: "" },
+    { a: "Sales A/c", dr: "", cr: "1,40,000.00" },
+    { a: "Output CGST", dr: "", cr: "12,600.00" },
+    { a: "Output SGST", dr: "", cr: "12,600.00" },
   ];
   return (
     <div>
@@ -181,8 +181,8 @@ function Journal() {
             ))}
             <tr className="border-t-2 border-ink-900/80 bg-surface font-semibold">
               <td className="px-4 py-2.5">Total</td>
-              <td className="tabular px-4 py-2.5 text-right">1,18,000.00</td>
-              <td className="tabular px-4 py-2.5 text-right">1,18,000.00</td>
+              <td className="tabular px-4 py-2.5 text-right">1,65,200.00</td>
+              <td className="tabular px-4 py-2.5 text-right">1,65,200.00</td>
             </tr>
           </tbody>
         </table>
@@ -201,10 +201,10 @@ function Journal() {
 
 function TrialBalance() {
   const rows = [
-    { a: "Sundry Debtors · Om Sai Traders", v: "₹7,45,000.00 Dr", d: "+₹1,18,000" },
-    { a: "Sales A/c", v: "₹2,84,60,000.00 Cr", d: "+₹1,00,000" },
-    { a: "Output CGST", v: "₹12,34,500.00 Cr", d: "+₹9,000" },
-    { a: "Output SGST", v: "₹12,34,500.00 Cr", d: "+₹9,000" },
+    { a: "Sundry Debtors · Mehta Agro Foods", v: "₹9,35,000.00 Dr", d: "+₹1,65,200" },
+    { a: "Sales A/c", v: "₹3,40,90,000.00 Cr", d: "+₹1,40,000" },
+    { a: "Output CGST", v: "₹15,82,400.00 Cr", d: "+₹12,600" },
+    { a: "Output SGST", v: "₹15,82,400.00 Cr", d: "+₹12,600" },
   ];
   return (
     <div>
@@ -233,10 +233,10 @@ function TrialBalance() {
 
 function Reports() {
   const cards = [
-    { t: "Profit & Loss", v: "Sales ₹2,84,60,000", d: "+₹1,00,000" },
-    { t: "Balance Sheet", v: "Receivables ₹42,15,800", d: "+₹1,18,000" },
-    { t: "GSTR-1", v: "B2B invoices: 1 added", d: "+₹18,000 tax" },
-    { t: "Ledger Ageing", v: "Om Sai Traders · 0–30 days", d: "+₹1,18,000" },
+    { t: "Profit & loss", v: "Sales ₹3,40,90,000", d: "+₹1,40,000" },
+    { t: "Balance sheet", v: "Receivables ₹51,36,500", d: "+₹1,65,200" },
+    { t: "GSTR-1", v: "B2B invoices: 1 added", d: "+₹25,200 tax" },
+    { t: "Receivables ageing", v: "Mehta Agro Foods · 0–30 days", d: "+₹1,65,200" },
   ];
   return (
     <div>

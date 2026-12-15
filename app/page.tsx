@@ -1,8 +1,7 @@
 import { ArrowRight, Eye, Lock, MessageCircle } from "lucide-react";
 import { Island } from "@/components/island";
-import { JsonLd } from "@/components/json-ld";
 import { LazyDemo } from "@/components/lazy-demo";
-import { CtaBand, FaqList, GoLiveSteps, IndustriesGrid, ProductBento, Proof } from "@/components/sections/blocks";
+import { CtaBand, FaqSection, GoLiveSteps, IndustriesGrid, ProductBento, Proof } from "@/components/sections/blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
 import { AiEquation } from "@/components/sections/ai-blocks";
 import { HeroArt } from "@/components/sections/hero-art";
@@ -12,8 +11,7 @@ import { StatsBand } from "@/components/sections/stats-band";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
-import { homeFaqs } from "@/content/faqs";
-import { faqLd } from "@/lib/seo";
+import { homeFaqGroups } from "@/content/faqs";
 
 export default function Home() {
   return (
@@ -36,10 +34,10 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href="/demo" size="lg">
-                Book a free demo <ArrowRight className="size-4" aria-hidden />
+                Book a live demo <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonLink href="#deltaiq" variant="secondary" size="lg">
-                See DeltaIQ in action
+              <ButtonLink href="/free-demo" variant="secondary" size="lg">
+                Try the free demo
               </ButtonLink>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600">
@@ -124,7 +122,7 @@ export default function Home() {
               {
                 icon: MessageCircle,
                 t: "Asks in your words",
-                d: "Type or speak, the way you’d ask your accountant, even in Gujarati: “Mane bank balance janav”.",
+                d: "Type or speak, the way you’d ask your accountant, even in Gujarati: “Aaje bank ma ketla paisa chhe?”",
               },
               {
                 icon: Lock,
@@ -153,25 +151,6 @@ export default function Home() {
             <LazyDemo name="askLibrary" placeholder="min-h-[1270px] md:min-h-[1100px] lg:min-h-[650px]" />
           </div>
         </Container>
-
-        {/* 5 · Books that check themselves */}
-        <div className="border-t border-white/10">
-          <Container className="py-20 sm:py-28">
-            <SectionHeading
-              night
-              eyebrow="Needs attention"
-              title={
-                <>
-                  Books that <span className="text-gradient-night">check themselves.</span>
-                </>
-              }
-              lead="iAccount watches for the problems accountants find at year-end, and tells you today, in plain words. Press Fix and watch the books balance."
-            />
-            <div className="mt-14">
-              <LazyDemo name="selfChecking" placeholder="min-h-[1240px] md:min-h-[910px] lg:min-h-[480px]" />
-            </div>
-          </Container>
-        </div>
       </IntelligencePanel>
 
       {/* 5b · Seven clicks or one question */}
@@ -378,23 +357,10 @@ export default function Home() {
       </section>
 
       {/* 17 · FAQ */}
-      <section className="py-20 sm:py-28">
-        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading
-            align="left"
-            eyebrow="FAQ"
-            title="Questions, answered."
-            lead={
-              <>
-                Still curious? Ask DeltaIQ about the sample books with <span className="font-mono text-sm">Alt+K</span>,
-                or call our team.
-              </>
-            }
-          />
-          <FaqList faqs={homeFaqs} />
-        </Container>
-        <JsonLd data={faqLd(homeFaqs)} />
-      </section>
+      <FaqSection
+        groups={homeFaqGroups}
+        lead="Everything people ask us about Delta iAccount and DeltaIQ, in one place."
+      />
 
       {/* 18 · CTA */}
       <CtaBand source="home" />

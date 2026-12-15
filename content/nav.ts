@@ -27,6 +27,7 @@ export const footerColumns = [
   {
     title: "Product",
     links: [
+      { label: "Free demo", href: "/free-demo" },
       { label: "All features", href: "/features" },
       { label: "DeltaIQ AI", href: "/ai" },
       { label: "GST & TDS", href: "/gst-tds" },
