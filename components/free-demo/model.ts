@@ -87,6 +87,8 @@ export function computeFigures(period: Period, branch: BranchFilter, added: Demo
     receivable,
     overdue,
     customers,
+    /** Customers with money past the 60-day credit term. */
+    lateCount: customers.filter((c) => c.overdue > 0).length,
     invoices,
     ageingRows,
     gstOutput: gstNov.output + addedTax,

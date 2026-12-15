@@ -46,6 +46,47 @@ type Common = {
 
 /* ---------------- building blocks ---------------- */
 
+/** Outstanding vs past due, and who to chase: fills the ageing card on wide screens. */
+function ReceivableSummary({ f, onOpen }: { f: Figures; onOpen: () => void }) {
+  const share = f.receivable ? Math.round((f.overdue / f.receivable) * 100) : 0;
+  const late = f.lateCount;
+  return (
+    <>
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="rounded-xl bg-surface p-3">
+          <p className="text-xs text-ink-500">Outstanding</p>
+          <p className="tabular mt-1 font-semibold text-ink-900">{rs(f.receivable)}</p>
+        </div>
+        <div className="rounded-xl bg-rose-50 p-3">
+          <p className="text-xs text-rose-700">Past due · {share}%</p>
+          <p className="tabular mt-1 font-semibold text-rose-700">{rs(f.overdue)}</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="mt-3 flex w-full items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 text-left text-sm text-ink-700 hover:border-brand-300"
+      >
+        <span>
+          {late ? (
+            <>
+              <strong className="text-ink-900">
+                {late} customer{late > 1 ? "s" : ""}
+              </strong>{" "}
+              past 60 days
+            </>
+          ) : (
+            "Nobody is past due"
+          )}
+        </span>
+        <span className="flex shrink-0 items-center gap-1 font-semibold text-brand-700">
+          Follow up <ArrowRight className="size-3.5" aria-hidden />
+        </span>
+      </button>
+    </>
+  );
+}
+
 function Card({
   title,
   action,
@@ -259,8 +300,10 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
           <Sparkles className="size-4" aria-hidden />
         </span>
         <span className="min-w-0 flex-1 text-sm text-ink-800">
-          <strong>DeltaIQ insight:</strong> sales are up {growth}% since April and November was your best month. Five
-          customers hold {rs(f.overdue)} of past-due money.
+          <strong>DeltaIQ insight:</strong> sales are up {growth}% since April and November was your best month.{" "}
+          {f.lateCount
+            ? `${f.lateCount} customer${f.lateCount > 1 ? "s hold" : " holds"} ${rs(f.overdue)} of past-due money.`
+            : "Nobody is past due."}
         </span>
         <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-leaf-700 sm:inline-flex">
           Ask a question <ArrowRight className="size-4" aria-hidden />
@@ -314,6 +357,7 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
             ))}
           </ul>
           <p className="mt-3 text-xs text-ink-500">Credit terms 60 days. Older than that is past due.</p>
+          <ReceivableSummary f={f} onOpen={() => go("receivables")} />
         </Card>
       </div>
 
