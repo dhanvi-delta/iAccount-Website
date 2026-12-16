@@ -18,6 +18,7 @@ const demos = {
   approvals: dynamic(() => import("@/components/signature/approval-relay").then((m) => m.ApprovalRelay)),
   bridge: dynamic(() => import("@/components/signature/profit-bridge").then((m) => m.ProfitBridge)),
   orbit: dynamic(() => import("@/components/signature/ecosystem-orbit").then((m) => m.EcosystemOrbit)),
+  featureOrbit: dynamic(() => import("@/components/signature/feature-orbit").then((m) => m.FeatureOrbit)),
   askLibrary: dynamic(() => import("@/components/signature/ask-library").then((m) => m.AskLibrary)),
   planFinder: dynamic(() => import("@/components/signature/plan-finder").then((m) => m.PlanFinder)),
   calculator: dynamic(() => import("@/components/signature/time-calculator").then((m) => m.TimeCalculator)),

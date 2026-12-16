@@ -89,9 +89,7 @@ export function EcosystemOrbit() {
         >
           <span className="flex flex-col items-center">
             <Mark className="h-14 w-auto" sizes="56px" />
-            <span className="mt-1 text-lg font-bold text-ink-900">
-              <span className="text-brand-600">i</span>Account
-            </span>
+            <span className="mt-1 text-lg font-bold text-brand-600">GroNiq</span>
           </span>
         </button>
 
@@ -208,7 +206,7 @@ function Node({
   );
 }
 
-/** From the iERP sign-in screen: purchase and sales both flow into accounts. */
+/** Purchase and sales both flow into the accounts (as in Delta iERP). */
 export function FlowIntoBooks() {
   const col = (title: string, items: { t: string; s?: string }[]) => (
     <div>

@@ -1,7 +1,8 @@
 import { featureGroups } from "./features";
 import { industries } from "./industries";
 
-export const productMenu = featureGroups.map((f) => ({
+/** The "Features" menu: the parts of GroNiq, from content/features.ts. */
+export const featureMenu = featureGroups.map((f) => ({
   label: f.title,
   description: f.short,
   href: `/features#${f.id}`,
@@ -25,7 +26,7 @@ export const companyMenu = [
 
 export const footerColumns = [
   {
-    title: "Product",
+    title: "GroNiq",
     links: [
       { label: "Free demo", href: "/free-demo" },
       { label: "Watch the films", href: "/watch" },

@@ -7,16 +7,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
-import { companyMenu, industryMenu, productMenu } from "@/content/nav";
+import { companyMenu, featureMenu, industryMenu } from "@/content/nav";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { icons } from "@/lib/icons";
 
-type MenuId = "product" | "industries" | "company" | null;
+type MenuId = "features" | "industries" | "company" | null;
 
 /** Which top-level tab a page belongs to, so the current section is highlighted. */
 const SECTION: Record<Exclude<MenuId, null>, (path: string) => boolean> = {
-  product: (p) => ["/features", "/integrations", "/free-demo", "/watch"].some((x) => p.startsWith(x)),
+  features: (p) => p.startsWith("/features"),
   industries: (p) => p.startsWith("/industries"),
   company: (p) => ["/about", "/customers", "/switch-to-groniq", "/contact", "/demo"].some((x) => p.startsWith(x)),
 };
@@ -88,10 +88,10 @@ export function Header() {
             </NavLink>
           </li>
           <DropTrigger
-            id="product"
-            label="Product"
+            id="features"
+            label="Features"
             menu={menu}
-            active={SECTION.product(pathname)}
+            active={SECTION.features(pathname)}
             onOpen={openMenu}
             onLeave={scheduleClose}
           />
@@ -173,7 +173,7 @@ export function Header() {
             >
               <div className="mx-auto w-full max-w-7xl px-8">
                 <div className="mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_-24px_rgb(17_24_39/0.25)]">
-                  {menu === "product" && <ProductPanel onNavigate={() => setMenu(null)} />}
+                  {menu === "features" && <FeaturesPanel onNavigate={() => setMenu(null)} />}
                   {menu === "industries" && <IndustryPanel onNavigate={() => setMenu(null)} />}
                   {menu === "company" && <CompanyPanel onNavigate={() => setMenu(null)} />}
                 </div>
@@ -220,8 +220,11 @@ export function Header() {
                 <House className="size-5 text-brand-600" aria-hidden /> Home
               </Link>
               <MobileGroup
-                title="Product"
-                items={productMenu.map((p) => ({ label: p.label, href: p.href }))}
+                title="Features"
+                items={[
+                  ...featureMenu.map((p) => ({ label: p.label, href: p.href })),
+                  { label: "All features", href: "/features" },
+                ]}
                 onNavigate={() => setMobile(false)}
               />
               <MobileGroup
@@ -316,27 +319,37 @@ function DropTrigger({
   );
 }
 
-function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
+/** The Features menu: every part of GroNiq, plus GroNiq AI. */
+function FeaturesPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
     <div className="grid grid-cols-[1fr_320px]">
-      <ul className="grid grid-cols-2 gap-1 p-4">
-        {productMenu.map((p) => {
-          const Icon = icons[p.icon];
-          return (
-            <li key={p.href}>
-              <Link href={p.href} onClick={onNavigate} className="group flex gap-3 rounded-2xl p-3 hover:bg-brand-50">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-brand-100 bg-white text-brand-600 group-hover:border-brand-200">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-ink-900">{p.label}</span>
-                  <span className="mt-0.5 block text-[13px] text-ink-500">{p.description}</span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="p-4">
+        <ul className="grid grid-cols-2 gap-1">
+          {featureMenu.map((p) => {
+            const Icon = icons[p.icon];
+            return (
+              <li key={p.href}>
+                <Link href={p.href} onClick={onNavigate} className="group flex gap-3 rounded-2xl p-3 hover:bg-brand-50">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-brand-100 bg-white text-brand-600 group-hover:border-brand-200">
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-ink-900">{p.label}</span>
+                    <span className="mt-0.5 block text-[13px] text-ink-500">{p.description}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link
+          href="/features"
+          onClick={onNavigate}
+          className="mt-2 flex items-center justify-between rounded-2xl border border-line px-4 py-3 text-sm font-semibold text-brand-700 hover:border-brand-200 hover:bg-brand-50"
+        >
+          All 19 modules on the Features page <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      </div>
       <Link
         href="/ai"
         onClick={onNavigate}

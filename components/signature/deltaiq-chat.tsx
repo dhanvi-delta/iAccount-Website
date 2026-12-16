@@ -8,7 +8,8 @@ import { resolveAnswer } from "@/lib/deltaiq/client";
 import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/lib/reduced-motion";
 
-type Phase = "idle" | "typing" | "reading" | "answer";
+// "asking" waits for a typed question's answer; unlike "reading" it never moves on by itself.
+type Phase = "idle" | "typing" | "reading" | "asking" | "answer";
 
 const TYPE_MS = 32;
 const READ_MS = 1200;
@@ -62,6 +63,7 @@ export function DeltaIQChat({
   const play = useCallback(
     (c: IQAnswer, question = c.question, animateTyping = true, from: { c: IQAnswer; asked: string } | null = null) => {
       clear();
+      askSeq.current++; // a typed question still waiting must not overwrite this one
       setPrev(from);
       setActive(c);
       setAsked(question);
@@ -144,7 +146,7 @@ export function DeltaIQChat({
     setPrev(from);
     setAsked(text);
     setActive({ ...active, id: "pending", reading: "Reading your books", translation: undefined });
-    setPhase(reduce ? "answer" : "reading");
+    setPhase("asking");
     const started = Date.now();
     const answer = await resolveAnswer(text);
     if (seq !== askSeq.current) return;
@@ -167,7 +169,7 @@ export function DeltaIQChat({
   };
 
   const inputValue = phase === "typing" ? asked.slice(0, typed) : draft;
-  const showBubble = phase === "reading" || phase === "answer";
+  const showBubble = phase === "reading" || phase === "asking" || phase === "answer";
   const compact = variant === "panel";
 
   return (
@@ -221,7 +223,7 @@ export function DeltaIQChat({
               className="space-y-3"
             >
               <UserBubble text={asked} answer={active} />
-              {phase === "reading" && <Reading label={active.reading} />}
+              {(phase === "reading" || phase === "asking") && <Reading label={active.reading} />}
               {phase === "answer" && (
                 <AnswerCard
                   answer={active}

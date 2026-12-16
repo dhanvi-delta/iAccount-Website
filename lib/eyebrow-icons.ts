@@ -60,6 +60,7 @@ const EYEBROW_ICONS: Record<string, LucideIcon> = {
   insights: ChartColumn,
   controls: ShieldCheck,
   "works alone. better together.": Puzzle,
+  "inside groniq": LayoutGrid,
   integrations: Plug,
   "partners & connections": Handshake,
   partners: Handshake,

@@ -426,16 +426,20 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 12 · Ecosystem */}
+      {/* 12 · Inside GroNiq: the features around one set of books */}
       <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="Works alone. Better together."
-            title="GroNiq at the centre of Delta iERP."
-            lead="Start with accounts. Add Inventory, Gate, Vendor Portal or PPC later, without migrating. Everything lands in the same books."
+            eyebrow="Inside GroNiq"
+            title={
+              <>
+                Everything your accounts need, <span className="text-gradient">around one set of books.</span>
+              </>
+            }
+            lead="Billing, GST, ledgers, reports, approvals and GroNiq AI all share the same parties and ledgers, so you enter a figure once and every report agrees. Pick any point to see what it does."
           />
           <div className="mt-10">
-            <LazyDemo name="orbit" placeholder="min-h-[660px] md:min-h-[865px] lg:min-h-[590px]" />
+            <LazyDemo name="featureOrbit" placeholder="min-h-[1100px] md:min-h-[1000px] lg:min-h-[620px]" />
           </div>
         </Container>
       </section>

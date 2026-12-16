@@ -26,7 +26,7 @@ npm run lint
 | `public/videos/` | MP4 exports of both films (1080p) for WhatsApp, YouTube or sales decks. Re-export after changing a film (see below). |
 | `app/actions/lead.ts` | Demo request form handler (validation, honeypot, rate limit). |
 | `lib/leads.ts` | Where leads go. Set `LEAD_WEBHOOK_URL` to forward each request as JSON (Zoho CRM, Delta iCRM, any webhook). |
-| `components/signature/` | The interactive pieces: GroNiq AI chat, question library, plan finder (lead form), keyboard playground, auto-posting ledger, GSTR-2B match, approval relay, profit bridge, ecosystem orbit, time calculator, bahi-khata timeline. |
+| `components/signature/` | The interactive pieces: GroNiq AI chat, question library, plan finder (lead form), feature orbit (GroNiq at the centre with its features, home page), Delta iERP orbit (`/integrations`), keyboard playground, auto-posting ledger, GSTR-2B match, approval relay, profit bridge, ecosystem orbit, time calculator, bahi-khata timeline. |
 | `components/product-ui/` | Coded copies of GroNiq screens (sample data). |
 | `app/globals.css` | Brand tokens (GroNiq teal `brand`, blue `ocean`, orange `accent`, amber `sun`, night "Intelligence mode"), utilities and animations. |
 
@@ -52,7 +52,7 @@ npm run lint
 - **Alt+K** opens the GroNiq AI demo on any page, just like in the product.
 - **Plan finder** (`components/signature/plan-finder.tsx`, on Home and `/ai`): four questions (business, size, current software, priorities) give a plan from `content/plans.ts`, the modules to switch on, how Delta moves the data and GroNiq AI questions to try, then a short demo form. Leads arrive with `source: plan-finder` and the answers in `message`.
 - **Heading pills** ("eyebrows") show an icon that matches their words, from `lib/eyebrow-icons.ts`; industry pages use the industry's own icon. Add a line there when you add a new eyebrow.
-- **Navigation:** Home is the first tab; the current page or section is highlighted (`aria-current`).
+- **Navigation:** Home, Features (the parts of GroNiq, from `content/features.ts`), GroNiq AI, Industries, GST & TDS, Pricing and Company. The current page or section is highlighted (`aria-current`).
 - **Page frame, matched to deltainfosoft.com:** `Container` (`components/ui/primitives.tsx`) is `max-w-7xl` (1280px) with `px-4 sm:px-6 lg:px-8`; the header and top bar run full width with `px-4 sm:px-6`, like Delta's. Sections use `py-12 md:py-20` (48px on phones, 80px from tablets up). Section titles are 48px semibold Inter, the home headline 84px bold, as on Delta's site.
 - **Home hero:** deep blue-teal, the GroNiq mark drawn live with floating proof cards, an "Ask GroNiq AI" bar that answers real questions from the dummy books (it opens the Alt+K drawer), and the product film below.
 - **GroNiq AI is exact:** typed questions go through `lib/deltaiq` and every number is calculated, so it agrees with the Free demo to the rupee. Out-of-scope questions (stock, payroll, forecasts) get an honest "not in these books"; requests to create or delete get "I only read".
