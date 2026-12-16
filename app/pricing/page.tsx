@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { CtaBand, FaqSection, PageHero } from "@/components/sections/blocks";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/primitives";
-import type { Faq } from "@/content/faqs";
+import { pricingFaqs } from "@/content/faqs";
 import { cn } from "@/lib/cn";
 import { plans } from "@/content/plans";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
@@ -15,21 +15,6 @@ export const metadata = pageMeta({
     "GroNiq pricing is tailored to your business: users, companies and the Delta modules you need. Implementation, migration, training and support from Delta's own team.",
   path: "/pricing",
 });
-
-const faqs: Faq[] = [
-  {
-    q: "Why isn't there a price list?",
-    a: "Every business needs a different mix of users, companies and modules, and many need custom reports or approvals. We quote after a short call so you only pay for what you use.",
-  },
-  {
-    q: "Can I start small and add modules later?",
-    a: "Yes. Every Delta product works on its own or as part of iERP, so you can add modules later without migrating.",
-  },
-  {
-    q: "What does every quote include?",
-    a: "Implementation, data migration, training for your team in English, Hindi or Gujarati, and AMC support from Delta's engineering team.",
-  },
-];
 
 export default function PricingPage() {
   return (
@@ -96,7 +81,7 @@ export default function PricingPage() {
           </div>
         </Container>
       </section>
-      <FaqSection className="bg-surface" title="Pricing questions" groups={[{ label: "Pricing", faqs }]} />
+      <FaqSection className="bg-surface" title="Pricing questions" groups={[{ label: "Pricing", faqs: pricingFaqs }]} />
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },

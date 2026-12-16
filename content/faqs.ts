@@ -1,3 +1,5 @@
+import { demoCompany } from "./demo-data";
+
 export type Faq = { q: string; a: string };
 
 export type FaqGroup = { label: string; faqs: Faq[] };
@@ -90,5 +92,86 @@ export const aiFaqs: Faq[] = [
   {
     q: "How do I open it?",
     a: "Press Alt+K on any GroNiq screen, or click the GroNiq AI button. Your recent chats are kept so you can pick up where you left off.",
+  },
+];
+
+/* Page FAQs, kept here so the site assistant can answer from them too. */
+export const switchFaqs: Faq[] = [
+  {
+    q: "Will my accountants need to relearn everything?",
+    a: "No. The common vouchers sit on familiar F-keys (F1 Cash Receipt, F2 Cash Payment, F3 Bank Receipt, F10 Bank Payment, F6 Contra), and every screen has a two-letter code. Training is hands-on, in English, Hindi or Gujarati.",
+  },
+  {
+    q: "What do you migrate?",
+    a: "Customer and vendor masters, the chart of accounts and ledgers, opening balances and open bills. The exact scope is agreed in the needs assessment.",
+  },
+  {
+    q: "Can we keep using Tally for a while?",
+    a: "Yes. Delta integrates with Tally where needed, so you can move at your own pace.",
+  },
+  {
+    q: "How long does it take?",
+    a: "It depends on your data and the modules you choose. Delta gives you a timeline after the needs assessment.",
+  },
+];
+
+export const gstFaqs: Faq[] = [
+  {
+    q: "How does GSTR-2B reconciliation work in GroNiq?",
+    a: "On the GST portal go to Returns → GSTR-2B, pick the month and download the JSON file. Upload it in GroNiq and it is matched against your purchase bills, so you can see what matches, what differs and what is missing.",
+  },
+  {
+    q: "Are GSTR-1 and GSTR-3B prepared from my books?",
+    a: "Yes. GSTR-1 and GSTR-3B are reports in GroNiq built from your posted vouchers, so there is no separate data entry.",
+  },
+  {
+    q: "Does GroNiq handle e-way bills?",
+    a: "Sales invoices carry e-way bill details, and the invoice list shows which invoices over the limit still need them.",
+  },
+  {
+    q: "What about filing?",
+    a: "Delta works with ClearTax, its GST and e-invoice filing partner, to connect filing with your books.",
+  },
+  {
+    q: "Can I track TDS?",
+    a: "Yes. GroNiq has a TDS Report and a TDS on Earlier Bills report.",
+  },
+];
+
+export const pricingFaqs: Faq[] = [
+  {
+    q: "Why isn't there a price list?",
+    a: "Every business needs a different mix of users, companies and modules, and many need custom reports or approvals. We quote after a short call so you only pay for what you use.",
+  },
+  {
+    q: "Can I start small and add modules later?",
+    a: "Yes. Every Delta product works on its own or as part of iERP, so you can add modules later without migrating.",
+  },
+  {
+    q: "What does every quote include?",
+    a: "Implementation, data migration, training for your team in English, Hindi or Gujarati, and AMC support from Delta's engineering team.",
+  },
+];
+
+export const freeDemoFaqs: Faq[] = [
+  {
+    q: "Is this real data?",
+    a: `No. ${demoCompany.name}, its customers, suppliers, banks and every figure are invented dummy data, made up for this demo.`,
+  },
+  {
+    q: "Is anything I do saved?",
+    a: "No. Invoices you raise live only in this browser tab. Refresh the page, or press Reset, and the demo starts again.",
+  },
+  {
+    q: "Is this the full product?",
+    a: "It is a guided slice of GroNiq: dashboard, sales invoices, receivables, payables, cash & bank, GST and a few reports. The full product has 19 modules, 160+ reports, approvals, fixed assets and more.",
+  },
+  {
+    q: "Does GroNiq AI work in the demo?",
+    a: "Yes. Ask anything about the dummy company's books, such as sales for a month, a customer's dues, GST or bank balances, in English, Hindi or Gujarati. Every figure is calculated from the books, never guessed. In GroNiq, GroNiq AI answers from your own books, within each person's rights.",
+  },
+  {
+    q: "Can I see it with numbers like mine?",
+    a: "Yes. Book a live demo and Delta's team will walk you through GroNiq and its AI on a business like yours, in English, Hindi or Gujarati.",
   },
 ];

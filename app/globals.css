@@ -179,6 +179,39 @@
   }
 }
 
+/* The GroNiq AI side panel: on large screens the page makes room for it instead of being covered. */
+@layer base {
+  :root {
+    --assistant-w: 400px;
+  }
+  body {
+    transition: padding-right 0.3s ease-out;
+  }
+  /* Tablets and laptops: the panel floats over the right edge (no blur), so fixed buttons move clear of it. */
+  @media (min-width: 768px) {
+    html[data-assistant="open"] {
+      --assistant-offset: 380px;
+    }
+  }
+  @media (min-width: 1024px) {
+    html[data-assistant="open"] {
+      --assistant-offset: var(--assistant-w);
+    }
+  }
+  /* Wide screens: the page makes room for the panel, like a browser's AI side panel. */
+  @media (min-width: 1440px) {
+    html[data-assistant="open"] body {
+      padding-right: var(--assistant-w);
+    }
+    html[data-assistant="open"] .assistant-hide {
+      display: none !important;
+    }
+    html[data-assistant="open"] .assistant-wrap {
+      white-space: normal !important;
+    }
+  }
+}
+
 /* Skip layout and paint for sections far below the fold until they scroll near. */
 @layer base {
   main > section:not(:first-child) {

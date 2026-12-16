@@ -5,7 +5,7 @@ import { CtaBand, FaqSection, PageHero } from "@/components/sections/blocks";
 import { Gstr2bMatch } from "@/components/signature/gstr2b-match";
 import { LedgerPosting } from "@/components/signature/ledger-posting";
 import { Container, SectionHeading } from "@/components/ui/primitives";
-import type { Faq } from "@/content/faqs";
+import { gstFaqs } from "@/content/faqs";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -14,29 +14,6 @@ export const metadata = pageMeta({
     "GST-ready accounting from Delta Infosoft. GSTR-1 and GSTR-3B from your books, GSTR-2B reconciliation against purchase bills, e-way bill details on invoices, TDS reports, RCM register and MSME payments.",
   path: "/gst-tds",
 });
-
-const faqs: Faq[] = [
-  {
-    q: "How does GSTR-2B reconciliation work in GroNiq?",
-    a: "On the GST portal go to Returns → GSTR-2B, pick the month and download the JSON file. Upload it in GroNiq and it is matched against your purchase bills, so you can see what matches, what differs and what is missing.",
-  },
-  {
-    q: "Are GSTR-1 and GSTR-3B prepared from my books?",
-    a: "Yes. GSTR-1 and GSTR-3B are reports in GroNiq built from your posted vouchers, so there is no separate data entry.",
-  },
-  {
-    q: "Does GroNiq handle e-way bills?",
-    a: "Sales invoices carry e-way bill details, and the invoice list shows which invoices over the limit still need them.",
-  },
-  {
-    q: "What about filing?",
-    a: "Delta works with ClearTax, its GST and e-invoice filing partner, to connect filing with your books.",
-  },
-  {
-    q: "Can I track TDS?",
-    a: "Yes. GroNiq has a TDS Report and a TDS on Earlier Bills report.",
-  },
-];
 
 export default function GstPage() {
   return (
@@ -143,7 +120,7 @@ export default function GstPage() {
         className="bg-surface"
         title="GST & TDS questions"
         lead="Delta Infosoft works with ClearTax as its GST and e-invoice filing partner."
-        groups={[{ label: "GST & TDS", faqs }]}
+        groups={[{ label: "GST & TDS", faqs: gstFaqs }]}
       />
       <JsonLd
         data={breadcrumbLd([

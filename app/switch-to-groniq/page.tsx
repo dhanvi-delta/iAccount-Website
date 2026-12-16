@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { CtaBand, FaqSection, GoLiveSteps, PageHero } from "@/components/sections/blocks";
 import { KeyboardPlayground } from "@/components/signature/keyboard-playground";
 import { Container, SectionHeading } from "@/components/ui/primitives";
-import type { Faq } from "@/content/faqs";
+import { switchFaqs } from "@/content/faqs";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -13,25 +13,6 @@ export const metadata = pageMeta({
     "Move to GroNiq with Delta's team: masters, ledgers, opening balances and open bills migrated, F-key shortcuts your accountants know, and training in English, Hindi or Gujarati.",
   path: "/switch-to-groniq",
 });
-
-const faqs: Faq[] = [
-  {
-    q: "Will my accountants need to relearn everything?",
-    a: "No. The common vouchers sit on familiar F-keys (F1 Cash Receipt, F2 Cash Payment, F3 Bank Receipt, F10 Bank Payment, F6 Contra), and every screen has a two-letter code. Training is hands-on, in English, Hindi or Gujarati.",
-  },
-  {
-    q: "What do you migrate?",
-    a: "Customer and vendor masters, the chart of accounts and ledgers, opening balances and open bills. The exact scope is agreed in the needs assessment.",
-  },
-  {
-    q: "Can we keep using Tally for a while?",
-    a: "Yes. Delta integrates with Tally where needed, so you can move at your own pace.",
-  },
-  {
-    q: "How long does it take?",
-    a: "It depends on your data and the modules you choose. Delta gives you a timeline after the needs assessment.",
-  },
-];
 
 export default function SwitchPage() {
   return (
@@ -102,7 +83,7 @@ export default function SwitchPage() {
         </Container>
       </section>
 
-      <FaqSection className="bg-surface" title="Switching questions" groups={[{ label: "Switching", faqs }]} />
+      <FaqSection className="bg-surface" title="Switching questions" groups={[{ label: "Switching", faqs: switchFaqs }]} />
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },

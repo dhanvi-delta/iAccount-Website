@@ -109,7 +109,7 @@ export function Header() {
             onOpen={openMenu}
             onLeave={scheduleClose}
           />
-          <li className="hidden xl:block">
+          <li className="assistant-hide hidden xl:block">
             <NavLink href="/gst-tds" active={pathname.startsWith("/gst-tds")}>
               GST & TDS
             </NavLink>
@@ -140,7 +140,7 @@ export function Header() {
           )}
           <Link
             href="/free-demo"
-            className={buttonClass("secondary", "sm", "hidden md:inline-flex lg:hidden xl:inline-flex")}
+            className={buttonClass("secondary", "sm", "assistant-hide hidden md:inline-flex lg:hidden xl:inline-flex")}
           >
             Free demo
           </Link>

@@ -7,7 +7,7 @@ import { MotionBackground } from "@/components/sections/motion-background";
 import { ButtonLink } from "@/components/ui/button";
 import { Coin } from "@/components/ui/coin";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
-import type { Faq } from "@/content/faqs";
+import { freeDemoFaqs } from "@/content/faqs";
 import { demoCompany } from "@/content/demo-data";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -25,29 +25,6 @@ const tryList = [
   { icon: Landmark, t: "Check GST returns", d: "GSTR-3B summary, GSTR-1 counts and the 2B match." },
   { icon: Sparkles, t: "Ask GroNiq AI", d: "Ask about dues, sales, GST or cash, in plain words." },
   { icon: PlayCircle, t: "Take the tour", d: "Six short steps through the main screens." },
-];
-
-const faqs: Faq[] = [
-  {
-    q: "Is this real data?",
-    a: `No. ${demoCompany.name}, its customers, suppliers, banks and every figure are invented dummy data, made up for this demo.`,
-  },
-  {
-    q: "Is anything I do saved?",
-    a: "No. Invoices you raise live only in this browser tab. Refresh the page, or press Reset, and the demo starts again.",
-  },
-  {
-    q: "Is this the full product?",
-    a: "It is a guided slice of GroNiq: dashboard, sales invoices, receivables, payables, cash & bank, GST and a few reports. The full product has 19 modules, 160+ reports, approvals, fixed assets and more.",
-  },
-  {
-    q: "Does GroNiq AI work in the demo?",
-    a: "Yes. Ask anything about the dummy company's books, such as sales for a month, a customer's dues, GST or bank balances, in English, Hindi or Gujarati. Every figure is calculated from the books, never guessed. In GroNiq, GroNiq AI answers from your own books, within each person's rights.",
-  },
-  {
-    q: "Can I see it with numbers like mine?",
-    a: "Yes. Book a live demo and Delta's team will walk you through GroNiq and its AI on a business like yours, in English, Hindi or Gujarati.",
-  },
 ];
 
 export default function FreeDemoPage() {
@@ -130,7 +107,7 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <FaqSection className="bg-surface" title="About the free demo" groups={[{ label: "Free demo", faqs }]} />
+      <FaqSection className="bg-surface" title="About the free demo" groups={[{ label: "Free demo", faqs: freeDemoFaqs }]} />
 
       <CtaBand source="free-demo" title="Now see it with numbers like yours." />
       <JsonLd

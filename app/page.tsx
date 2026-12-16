@@ -44,47 +44,53 @@ export default function Home() {
             <div>
               <Eyebrow night>GroNiq · Accounts + AI</Eyebrow>
               <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[3.4rem] lg:text-[3.2rem] xl:text-[3.9rem]">
-                <span className="lg:whitespace-nowrap">Accounts kept right</span>
-                <svg
-                  aria-hidden
-                  viewBox="0 0 48 40"
-                  className="ml-2 inline-block h-[0.72em] w-[0.86em] -translate-y-[0.06em] align-baseline"
-                >
-                  <path
-                    d="M6 22 L 18 33 L 42 7"
-                    fill="none"
-                    stroke="#f8b030"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    pathLength={1}
-                    strokeDasharray="1"
-                    strokeDashoffset="1"
-                    className="animate-draw"
-                    style={{ animationDelay: "0.6s", animationDuration: "0.6s" }}
-                  />
-                </svg>
+                <span className="assistant-wrap lg:whitespace-nowrap">Accounts kept </span>
+                <span className="whitespace-nowrap">
+                  right
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 48 40"
+                    className="ml-2 inline-block h-[0.72em] w-[0.86em] -translate-y-[0.06em] align-baseline"
+                  >
+                    <path
+                      d="M6 22 L 18 33 L 42 7"
+                      fill="none"
+                      stroke="#f8b030"
+                      strokeWidth="7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      pathLength={1}
+                      strokeDasharray="1"
+                      strokeDashoffset="1"
+                      className="animate-draw"
+                      style={{ animationDelay: "0.6s", animationDuration: "0.6s" }}
+                    />
+                  </svg>
+                </span>
                 <br />
-                <span className="text-gradient-night lg:whitespace-nowrap">AI that helps you grow</span>
-                <svg
-                  aria-hidden
-                  viewBox="0 0 48 48"
-                  className="ml-2 inline-block h-[0.7em] w-[0.7em] -translate-y-[0.04em] align-baseline"
-                >
-                  <path
-                    d="M8 40 L 40 8 M 18 8 H 40 V 30"
-                    fill="none"
-                    stroke="#ffd27a"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    pathLength={1}
-                    strokeDasharray="1"
-                    strokeDashoffset="1"
-                    className="animate-draw"
-                    style={{ animationDelay: "1.1s", animationDuration: "0.7s" }}
-                  />
-                </svg>
+                <span className="text-gradient-night assistant-wrap lg:whitespace-nowrap">AI that helps you </span>
+                <span className="whitespace-nowrap">
+                  <span className="text-gradient-night">grow</span>
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 48 48"
+                    className="ml-2 inline-block h-[0.7em] w-[0.7em] -translate-y-[0.04em] align-baseline"
+                  >
+                    <path
+                      d="M8 40 L 40 8 M 18 8 H 40 V 30"
+                      fill="none"
+                      stroke="#ffd27a"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      pathLength={1}
+                      strokeDasharray="1"
+                      strokeDashoffset="1"
+                      className="animate-draw"
+                      style={{ animationDelay: "1.1s", animationDuration: "0.7s" }}
+                    />
+                  </svg>
+                </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
                 <strong className="font-semibold text-white">GroNiq</strong> is GST-ready accounting for Indian

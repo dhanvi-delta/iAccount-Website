@@ -359,7 +359,7 @@ function Reading({ label }: { label: string }) {
   );
 }
 
-function AnswerCard({ answer, reduce, onAsk }: { answer: IQAnswer; reduce: boolean; onAsk?: (q: string) => void }) {
+export function AnswerCard({ answer, reduce, onAsk }: { answer: IQAnswer; reduce: boolean; onAsk?: (q: string) => void }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
