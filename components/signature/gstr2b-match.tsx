@@ -10,7 +10,7 @@ import { gstr2bSample as rows, type Gstr2bStatus as Status } from "@/content/dem
 import { useReducedMotion } from "@/lib/reduced-motion";
 
 const meta: Record<Status, { label: string; cls: string }> = {
-  matched: { label: "Matched", cls: "bg-leaf-50 text-leaf-700 border-leaf-200" },
+  matched: { label: "Matched", cls: "bg-brand-50 text-brand-700 border-brand-200" },
   differs: { label: "Amount differs", cls: "bg-amber-50 text-amber-800 border-amber-200" },
   missingBooks: { label: "Missing in books", cls: "bg-rose-50 text-rose-700 border-rose-200" },
   missing2b: { label: "Missing in 2B", cls: "bg-violet-50 text-violet-700 border-violet-200" },

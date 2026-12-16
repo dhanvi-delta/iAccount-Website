@@ -24,10 +24,10 @@ export default function PrivacyPage() {
         </p>
         <h2>How we use it</h2>
         <p>Only to contact you about your request and to arrange a demo or quote. We do not sell your information.</p>
-        <h2>The DeltaIQ demo on this site</h2>
+        <h2>The GroNiq AI demo on this site</h2>
         <p>
-          The DeltaIQ demo on this website runs in your browser on fictional sample data. Questions you type into it are
-          not sent to any server.
+          The GroNiq AI demo on this website runs in your browser on fictional sample data. Questions you type into it
+          are not sent to any server.
         </p>
         <h2>Contact</h2>
         <p>

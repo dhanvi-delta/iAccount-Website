@@ -17,7 +17,7 @@ export function StatsBand({ night }: { night?: boolean }) {
             }
           >
             <CountUp to={s.value} />
-            <span className={night ? "text-mint-400" : "text-brand-600"}>{s.suffix}</span>
+            <span className={night ? "text-sun-400" : "text-brand-600"}>{s.suffix}</span>
           </dd>
         </div>
       ))}

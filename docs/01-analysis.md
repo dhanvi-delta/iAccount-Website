@@ -1,5 +1,7 @@
 # iAccount + AI Website: Research and Analysis
 
+> **Note (Dec 2026):** iAccount has been renamed **GroNiq** (groniq.ai, "Accounts + AI"), and the site now calls the AI assistant **GroNiq AI**. This document is kept as written at the time.
+
 *Researched 14 Dec 2026 from deltainfosoft.com, the live iAccount demo (Delta iERP 2.0) and seven competitor websites.*
 
 ## 1. deltainfosoft.com (brand to follow)

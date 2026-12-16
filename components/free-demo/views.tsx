@@ -132,7 +132,7 @@ function Kpi({
 }) {
   const border = {
     teal: "border-l-brand-500",
-    leaf: "border-l-leaf-500",
+    leaf: "border-l-accent-500",
     sky: "border-l-sky-500",
     violet: "border-l-violet-500",
     amber: "border-l-amber-500",
@@ -146,7 +146,7 @@ function Kpi({
       className={cn(
         "group rounded-2xl border border-line border-l-4 bg-white p-3.5 text-left transition",
         border,
-        onClick && "hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(14_127_126/0.6)]",
+        onClick && "hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(11_125_137/0.6)]",
       )}
     >
       <p className="flex items-center justify-between text-[11px] font-semibold tracking-wide text-ink-500 uppercase">
@@ -192,7 +192,7 @@ function Table({ cols, rows, align }: { cols: string[]; rows: React.ReactNode[][
 }
 
 const statusChip: Record<DemoInvoice["status"], string> = {
-  Paid: "bg-leaf-50 text-leaf-700",
+  Paid: "bg-brand-50 text-brand-700",
   Unpaid: "bg-amber-50 text-amber-800",
   Overdue: "bg-rose-50 text-rose-700",
 };
@@ -294,18 +294,18 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
         type="button"
         onClick={ask}
         data-tour="insight"
-        className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-leaf-200 bg-linear-to-r from-leaf-50 to-white p-4 text-left hover:border-leaf-300"
+        className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-accent-200 bg-linear-to-r from-accent-50 to-white p-4 text-left hover:border-accent-300"
       >
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-leaf-600 text-white">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-600 text-white">
           <Sparkles className="size-4" aria-hidden />
         </span>
         <span className="min-w-0 flex-1 text-sm text-ink-800">
-          <strong>DeltaIQ insight:</strong> sales are up {growth}% since April and November was your best month.{" "}
+          <strong>GroNiq AI insight:</strong> sales are up {growth}% since April and November was your best month.{" "}
           {f.lateCount
             ? `${f.lateCount} customer${f.lateCount > 1 ? "s hold" : " holds"} ${rs(f.overdue)} of past-due money.`
             : "Nobody is past due."}
         </span>
-        <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-leaf-700 sm:inline-flex">
+        <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-accent-700 sm:inline-flex">
           Ask a question <ArrowRight className="size-4" aria-hidden />
         </span>
       </button>
@@ -320,7 +320,7 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
                 <span className="size-2.5 rounded-sm bg-brand-600" /> Sales
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="size-2.5 rounded-sm bg-leaf-500" /> Expenses
+                <span className="size-2.5 rounded-sm bg-accent-500" /> Expenses
               </span>
             </span>
           }
@@ -362,7 +362,7 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[1.5fr_1fr]">
-        <Card title="Follow up these customers" action={<LinkBtn onClick={ask}>Ask DeltaIQ</LinkBtn>}>
+        <Card title="Follow up these customers" action={<LinkBtn onClick={ask}>Ask GroNiq AI</LinkBtn>}>
           {f.customers.length ? (
             <Table
               cols={["Customer", "Branch", "Outstanding", "Past due"]}
@@ -543,7 +543,11 @@ export function ReceivablesView({ f, ask }: Common) {
           ))}
         </div>
       </Card>
-      <Card className="mt-4" title="Largest balances" action={<LinkBtn onClick={ask}>Ask DeltaIQ who to call</LinkBtn>}>
+      <Card
+        className="mt-4"
+        title="Largest balances"
+        action={<LinkBtn onClick={ask}>Ask GroNiq AI who to call</LinkBtn>}
+      >
         <Table
           cols={["Customer", "Branch", "Outstanding", "Past due", "Oldest bill"]}
           align={["l", "l", "r", "r", "r"]}
@@ -657,7 +661,7 @@ export function BankingView({}: Common) {
           title="Recent transactions"
           action={
             match === "done" ? (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-leaf-700">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
                 <CheckCircle2 className="size-3.5" aria-hidden /> All matched
               </span>
             ) : (
@@ -679,12 +683,12 @@ export function BankingView({}: Common) {
               t.date,
               t.text,
               t.account,
-              <span key="a" className={cn("font-semibold", t.amount < 0 ? "text-rose-600" : "text-leaf-700")}>
+              <span key="a" className={cn("font-semibold", t.amount < 0 ? "text-rose-600" : "text-brand-700")}>
                 {t.amount < 0 ? "−" : "+"}
                 {rs(Math.abs(t.amount))}
               </span>,
               reconciled(i) ? (
-                <span key="r" className="inline-flex items-center gap-1 text-xs text-leaf-700">
+                <span key="r" className="inline-flex items-center gap-1 text-xs text-brand-700">
                   <CheckCircle2 className="size-3.5" aria-hidden /> Yes
                 </span>
               ) : (
@@ -733,14 +737,14 @@ export function GstView({ f }: Common) {
         <Card title="GSTR-2B reconciliation">
           <SegmentBar
             parts={[
-              { label: "Matched", value: gstNov.twoB.matched, color: "bg-leaf-500" },
+              { label: "Matched", value: gstNov.twoB.matched, color: "bg-brand-500" },
               { label: "Differs", value: gstNov.twoB.differs, color: "bg-amber-400" },
               { label: "Missing in books", value: gstNov.twoB.missingInBooks, color: "bg-rose-500" },
               { label: "Missing in 2B", value: gstNov.twoB.missingIn2B, color: "bg-violet-500" },
             ]}
           />
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            <li className="rounded-xl bg-leaf-50 p-3 text-leaf-800">
+            <li className="rounded-xl bg-brand-50 p-3 text-brand-800">
               <strong className="tabular">{gstNov.twoB.matched}</strong> matched
             </li>
             <li className="rounded-xl bg-amber-50 p-3 text-amber-800">
@@ -801,7 +805,7 @@ export function ReportsView({ go }: Common) {
   const [note, setNote] = useState<string | null>(null);
   return (
     <div>
-      <ViewHeader title="Reports" sub="A few of the 160+ reports in iAccount" />
+      <ViewHeader title="Reports" sub="A few of the 160+ reports in GroNiq" />
       {open === "pl" ? (
         <Card
           title="Profit & loss · year to date"
@@ -876,7 +880,7 @@ export function ReportsView({ go }: Common) {
               className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
             >
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-              {note} is part of iAccount. In this free demo, try Profit & loss, the ageing reports, GST or Cash flow.
+              {note} is part of GroNiq. In this free demo, try Profit & loss, the ageing reports, GST or Cash flow.
             </p>
           )}
         </>

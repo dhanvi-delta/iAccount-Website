@@ -11,7 +11,7 @@ export function Footer() {
       {/* Next-step cards (one primary) */}
       <div className="border-b border-line bg-white">
         <Container className="py-12">
-          <p className="text-2xl font-bold tracking-tight text-ink-900">See Delta iAccount + AI for yourself</p>
+          <p className="text-2xl font-bold tracking-tight text-ink-900">See GroNiq for yourself</p>
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
@@ -42,7 +42,7 @@ export function Footer() {
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={
                     primary
-                      ? "fold flex h-full items-start gap-3 rounded-2xl bg-linear-to-br from-brand-600 to-leaf-700 p-5 text-white transition hover:brightness-110"
+                      ? "fold flex h-full items-start gap-3 rounded-2xl bg-linear-to-br from-brand-600 to-ocean-700 p-5 text-white transition hover:brightness-110"
                       : "fold flex h-full items-start gap-3 rounded-2xl border border-line bg-surface p-5 transition hover:border-brand-300 hover:bg-white"
                   }
                 >
@@ -71,8 +71,8 @@ export function Footer() {
           <div className="col-span-2 md:col-span-4 lg:col-span-4 lg:pr-8">
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-600">
-              GST-ready books by Delta iAccount. Answers by DeltaIQ AI. Made, implemented and supported in Ahmedabad
-              since {site.founded}.
+              GroNiq: GST-ready books with AI built in. Made, implemented and supported in Ahmedabad since{" "}
+              {site.founded}.
             </p>
             <a
               href={site.deltaUrl}

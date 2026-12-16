@@ -6,44 +6,53 @@
 
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* iAccount logo: teal coins and aqua notes */
+  /* GroNiq logo: the teal shield */
   --color-brand-50: #eefaf9;
-  --color-brand-100: #d4f2f1;
-  --color-brand-200: #a9e4e3;
-  --color-brand-300: #7dd3d4;
-  --color-brand-400: #52c0c2; /* logo aqua (notes) */
-  --color-brand-500: #1aabab; /* logo teal (coins, "iAccount") */
-  --color-brand-600: #0e7f7e; /* accessible teal for text and buttons */
-  --color-brand-700: #0b6968;
-  --color-brand-800: #0a5352;
-  --color-brand-900: #083e3d;
-  --color-brand-950: #052a29;
+  --color-brand-100: #d3f1ef;
+  --color-brand-200: #a7e3e0;
+  --color-brand-300: #74cfcd;
+  --color-brand-400: #3dbab8;
+  --color-brand-500: #18a8a8; /* logo teal (shield, wordmark) */
+  --color-brand-600: #0b7d89; /* accessible teal for text and buttons (logo deep teal) */
+  --color-brand-700: #0a6872;
+  --color-brand-800: #0b5560;
+  --color-brand-900: #0b444e;
+  --color-brand-950: #062e36;
 
-  /* iAccount logo: green folded tips of the notes */
-  --color-leaf-50: #f1f8ec;
-  --color-leaf-100: #dfefd3;
-  --color-leaf-200: #c2e2ad;
-  --color-leaf-300: #9dcf80;
-  --color-leaf-400: #67ad4c; /* logo light green */
-  --color-leaf-500: #4e9634; /* logo green */
-  --color-leaf-600: #3f7d29;
-  --color-leaf-700: #336521;
-  --color-leaf-800: #2a521c;
-  --color-leaf-900: #223f17;
+  /* GroNiq logo: the blue at the top of the shield */
+  --color-ocean-50: #edf7fb;
+  --color-ocean-100: #d2ecf5;
+  --color-ocean-200: #a6d8ea;
+  --color-ocean-300: #74c1dd;
+  --color-ocean-400: #3aa9cf;
+  --color-ocean-500: #249cc0; /* logo blue */
+  --color-ocean-600: #1a82a6;
+  --color-ocean-700: #166a88;
+  --color-ocean-800: #145570;
+  --color-ocean-900: #12465c;
 
-  /* "Delta" in the logo */
-  --color-delta-gray: #808080;
+  /* GroNiq logo: the orange check. The accent for highlights and everything AI. */
+  --color-accent-50: #fff8eb;
+  --color-accent-100: #ffefcc;
+  --color-accent-200: #ffdc94;
+  --color-accent-300: #fdc45a;
+  --color-accent-400: #f8b030; /* logo orange */
+  --color-accent-500: #f29a12;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309; /* accessible orange for text and filled buttons */
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
 
-  /* "Intelligence mode": deep teal for every AI section */
-  --color-night-950: #031f1e;
-  --color-night-900: #062d2c;
-  --color-night-800: #0a3a39;
-  --color-night-700: #0e4847;
+  /* "Intelligence mode": deep blue-teal from the shield's shadow side */
+  --color-night-950: #04222b;
+  --color-night-900: #062f3a;
+  --color-night-800: #0a3c48;
+  --color-night-700: #0e4b58;
 
-  /* light leaf accents used on deep teal */
-  --color-mint-300: #b4dd9a;
-  --color-mint-400: #8fcb6e;
-  --color-mint-500: #67ad4c;
+  /* light amber highlights used on deep teal */
+  --color-sun-300: #ffd98a;
+  --color-sun-400: #fbc14d;
+  --color-sun-500: #f8b030;
 
   --color-ink-900: #111827;
   --color-ink-800: #1f2937;
@@ -64,6 +73,9 @@
   --animate-blink: blink 1s steps(2, start) infinite;
   --animate-draw: draw 1.1s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   --animate-glow: glow 6s ease-in-out infinite;
+  --animate-rise-in: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-orbit: orbit 48s linear infinite;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 
   @keyframes marquee {
     from {
@@ -105,6 +117,31 @@
   @keyframes draw {
     to {
       stroke-dashoffset: 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
   @keyframes glow {
@@ -156,14 +193,14 @@
 
 /* Gradient headline text. Ends stay above 3:1 on white for large text. */
 @utility text-gradient {
-  background-image: linear-gradient(95deg, #0e7f7e 0%, #12908f 45%, #4e9634 100%);
+  background-image: linear-gradient(95deg, #0b7d89 0%, #128f99 45%, #1a82a6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility text-gradient-night {
-  background-image: linear-gradient(95deg, #a9e4e3 0%, #9dcf80 100%);
+  background-image: linear-gradient(95deg, #8fe3df 0%, #ffd27a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -180,16 +217,16 @@
       rgb(217 72 90 / 0.25) calc(var(--margin, 7%) + 5px) calc(var(--margin, 7%) + 6px),
       transparent calc(var(--margin, 7%) + 6px)
     ),
-    repeating-linear-gradient(to bottom, transparent 0 39px, rgb(14 127 126 / 0.1) 39px 40px);
+    repeating-linear-gradient(to bottom, transparent 0 39px, rgb(11 125 137 / 0.1) 39px 40px);
 }
 
 /* Dotted grid for the AI "Intelligence mode" */
 @utility dot-grid {
-  background-image: radial-gradient(rgb(169 228 227 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(167 227 224 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-/* The green folded tip from the iAccount notes, as a tab on top of a card. */
+/* An orange tab on top of key cards: the GroNiq check colour. */
 @utility fold {
   position: relative;
   &::before {
@@ -200,23 +237,23 @@
     z-index: 1;
     width: 3.25rem;
     height: 0.55rem;
-    background: linear-gradient(100deg, #67ad4c 0%, #4e9634 100%);
+    background: linear-gradient(100deg, #fbc14d 0%, #f29a12 100%);
     clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
     border-bottom-left-radius: 3px;
   }
 }
 
-/* Embossed teal coin, as in the logo */
+/* Embossed teal coin in the shield's colours */
 @utility coin {
   display: inline-grid;
   place-items: center;
   border-radius: 9999px;
   color: #fff;
-  background: radial-gradient(circle at 35% 30%, #2cc0bf 0%, #1aabab 45%, #128c8c 100%);
+  background: radial-gradient(circle at 35% 30%, #3dbab8 0%, #18a8a8 45%, #0b7d89 100%);
   box-shadow:
-    inset 0 -3px 6px rgb(3 31 30 / 0.25),
+    inset 0 -3px 6px rgb(4 34 43 / 0.25),
     inset 0 2px 3px rgb(255 255 255 / 0.25),
-    0 6px 14px -6px rgb(14 127 126 / 0.6);
+    0 6px 14px -6px rgb(11 125 137 / 0.6);
 }
 
 @utility no-scrollbar {

@@ -11,7 +11,7 @@ const routes = [
   { path: "/gst-tds", priority: 0.9 },
   { path: "/industries", priority: 0.7 },
   { path: "/integrations", priority: 0.6 },
-  { path: "/switch-to-iaccount", priority: 0.7 },
+  { path: "/switch-to-groniq", priority: 0.7 },
   { path: "/pricing", priority: 0.7 },
   { path: "/customers", priority: 0.6 },
   { path: "/demo", priority: 0.8 },

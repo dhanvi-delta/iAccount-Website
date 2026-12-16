@@ -12,9 +12,9 @@ import { demoCompany } from "@/content/demo-data";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Free demo: try Delta iAccount + AI in your browser",
+  title: "Free demo: try GroNiq in your browser",
   description:
-    "Click through a working Delta iAccount dashboard with dummy data: sales, receivables, payables, cash, GST returns and reports. Raise a GST invoice and ask DeltaIQ. No sign-up.",
+    "Click through a working GroNiq dashboard with dummy data: sales, receivables, payables, cash, GST returns and reports. Raise a GST invoice and ask GroNiq AI. No sign-up.",
   path: "/free-demo",
 });
 
@@ -23,7 +23,7 @@ const tryList = [
   { icon: Filter, t: "Change period and branch", d: "This month, this quarter or the year; all branches or one." },
   { icon: FilePlus2, t: "Raise a GST invoice", d: "Watch receivables, sales and GST update instantly." },
   { icon: Landmark, t: "Check GST returns", d: "GSTR-3B summary, GSTR-1 counts and the 2B match." },
-  { icon: Sparkles, t: "Ask DeltaIQ", d: "Ask about dues, sales, GST or cash, in plain words." },
+  { icon: Sparkles, t: "Ask GroNiq AI", d: "Ask about dues, sales, GST or cash, in plain words." },
   { icon: PlayCircle, t: "Take the tour", d: "Six short steps through the main screens." },
 ];
 
@@ -38,15 +38,15 @@ const faqs: Faq[] = [
   },
   {
     q: "Is this the full product?",
-    a: "It is a guided slice of iAccount: dashboard, sales invoices, receivables, payables, cash & bank, GST and a few reports. The full product has 19 modules, 160+ reports, approvals, fixed assets and more.",
+    a: "It is a guided slice of GroNiq: dashboard, sales invoices, receivables, payables, cash & bank, GST and a few reports. The full product has 19 modules, 160+ reports, approvals, fixed assets and more.",
   },
   {
-    q: "Does DeltaIQ work in the demo?",
-    a: "Yes. Ask anything about the dummy company's books, such as sales for a month, a customer's dues, GST or bank balances, in English, Hindi or Gujarati. Every figure is calculated from the books, never guessed. In iAccount, DeltaIQ answers from your own books, within each person's rights.",
+    q: "Does GroNiq AI work in the demo?",
+    a: "Yes. Ask anything about the dummy company's books, such as sales for a month, a customer's dues, GST or bank balances, in English, Hindi or Gujarati. Every figure is calculated from the books, never guessed. In GroNiq, GroNiq AI answers from your own books, within each person's rights.",
   },
   {
     q: "Can I see it with numbers like mine?",
-    a: "Yes. Book a live demo and Delta's team will walk you through iAccount and DeltaIQ on a business like yours, in English, Hindi or Gujarati.",
+    a: "Yes. Book a live demo and Delta's team will walk you through GroNiq and its AI on a business like yours, in English, Hindi or Gujarati.",
   },
 ];
 
@@ -60,14 +60,14 @@ export default function FreeDemoPage() {
             <div>
               <Eyebrow>Free demo · no sign-up</Eyebrow>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
-                Try Delta iAccount + AI. <span className="text-gradient">Right here, right now.</span>
+                Try GroNiq. <span className="text-gradient">Right here, right now.</span>
               </h1>
               <p className="mt-5 max-w-2xl text-lg text-ink-600">
                 A working dashboard for {demoCompany.name}, an invented company with dummy data. Click anything, raise a
-                GST invoice, check returns and ask DeltaIQ. Nothing to install.
+                GST invoice, check returns and ask GroNiq AI. Nothing to install.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <StartTourButton className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-600 via-brand-600 to-leaf-600 px-7 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(14_127_126/0.6)] hover:brightness-110">
+                <StartTourButton className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-600 via-brand-600 to-ocean-600 px-7 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(11_125_137/0.6)] hover:brightness-110">
                   <PlayCircle className="size-5" aria-hidden /> Start the guided tour
                 </StartTourButton>
                 <ButtonLink href="/demo" variant="secondary" size="lg">
@@ -77,14 +77,16 @@ export default function FreeDemoPage() {
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600">
                 {["No sign-up", "Dummy data only", "Nothing is saved", "Works on your phone"].map((t) => (
                   <li key={t} className="flex items-center gap-1.5">
-                    <Check className="size-4 text-leaf-600" aria-hidden /> {t}
+                    <Check className="size-4 text-accent-600" aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
               <LazyDemo name="tourFilm" placeholder="aspect-video" />
-              <p className="mt-2 text-center text-xs text-ink-500">Tour guide video · 45 seconds · then try each step below</p>
+              <p className="mt-2 text-center text-xs text-ink-500">
+                Tour guide video · 45 seconds · then try each step below
+              </p>
             </div>
           </div>
         </Container>
@@ -120,7 +122,7 @@ export default function FreeDemoPage() {
           <SectionHeading
             eyebrow="From demo to your books"
             title="Liked the demo? Here is how you go live."
-            lead="Delta's own team in Ahmedabad sets iAccount up around how your business works."
+            lead="Delta's own team in Ahmedabad sets GroNiq up around how your business works."
           />
           <div className="mt-12">
             <GoLiveSteps />

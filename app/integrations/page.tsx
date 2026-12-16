@@ -10,7 +10,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Integrations: Delta iERP, ClearTax, Tally, Zoho and WhatsApp",
   description:
-    "iAccount works alone or at the centre of Delta iERP: Inventory, Gate, Vendor Portal, PPC, CRM, Proniq, MyTime and TrackoniQ. Plus ClearTax, Tally, Zoho, WhatsApp and biometric devices.",
+    "GroNiq works alone or at the centre of Delta iERP: Inventory, Gate, Vendor Portal, PPC, CRM, Proniq, MyTime and TrackoniQ. Plus ClearTax, Tally, Zoho, WhatsApp and biometric devices.",
   path: "/integrations",
 });
 
@@ -24,7 +24,7 @@ export default function IntegrationsPage() {
             Enter it once. <span className="text-gradient">It lands in the books.</span>
           </>
         }
-        lead="iAccount shares one set of items, parties and ledgers with every Delta module, and connects to the tools Indian businesses already use."
+        lead="GroNiq shares one set of items, parties and ledgers with every Delta module, and connects to the tools Indian businesses already use."
       />
       <section className="pb-20 sm:pb-28">
         <Container>

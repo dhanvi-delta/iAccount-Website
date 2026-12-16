@@ -1,6 +1,6 @@
 import { site } from "@/content/site";
 
-/** Kinds of business iAccount is built for. No client names: the site uses dummy data only. */
+/** Kinds of business GroNiq is built for. No client names: the site uses dummy data only. */
 export function ClientMarquee() {
   const names = [...site.builtFor, ...site.builtFor];
   return (
@@ -17,7 +17,7 @@ export function ClientMarquee() {
               className="flex items-center gap-10 text-xl font-semibold tracking-tight whitespace-nowrap text-ink-500"
             >
               {n}
-              <span className="size-1.5 rounded-full bg-leaf-400" aria-hidden />
+              <span className="size-1.5 rounded-full bg-accent-400" aria-hidden />
             </li>
           ))}
         </ul>

@@ -13,7 +13,7 @@ const kpis = [
     label: "Cash & bank",
     value: inr(totals.cashAndBank, { paise: false }),
     sub: `${bankAccounts.length} accounts · cash ${inr(totals.cash, { paise: false })}`,
-    border: "border-l-leaf-500",
+    border: "border-l-accent-500",
   },
   {
     label: "Receivables",
@@ -38,7 +38,7 @@ const kpis = [
     label: "Sales, year to date",
     value: inr(totals.salesYtd, { paise: false }),
     sub: "before GST",
-    border: "border-l-leaf-500",
+    border: "border-l-accent-500",
     delta: totals.salesGrowthVsLastYear,
   },
   {
@@ -51,13 +51,13 @@ const kpis = [
     label: "Gross profit",
     value: inr(totals.grossProfit, { paise: false }),
     sub: `${pct(totals.grossProfit, totals.salesYtd)} of sales`,
-    border: "border-l-leaf-500",
+    border: "border-l-accent-500",
   },
   {
     label: "Net profit",
     value: inr(totals.netProfit, { paise: false }),
     sub: `${pct(totals.netProfit, totals.salesYtd)} of sales`,
-    border: "border-l-leaf-500",
+    border: "border-l-accent-500",
     badge: "on track",
   },
 ];
@@ -77,8 +77,8 @@ export function KpiGrid({ count = 8, className }: { count?: number; className?: 
           <p className="mt-1 truncate text-[10.5px] text-ink-500">{k.sub}</p>
           {k.delta && <DeltaChip value={k.delta} className="mt-1.5" />}
           {k.badge && (
-            <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-leaf-50 px-2 py-0.5 text-[10px] font-semibold text-leaf-700">
-              <span className="size-1.5 rounded-full bg-leaf-500" /> {k.badge}
+            <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-700">
+              <span className="size-1.5 rounded-full bg-brand-500" /> {k.badge}
             </span>
           )}
         </div>
@@ -108,7 +108,7 @@ export function AppWindow({
       <div className="flex items-center gap-1.5 border-b border-line bg-white px-3 py-2">
         <span className="size-2 rounded-full bg-rose-300" />
         <span className="size-2 rounded-full bg-amber-300" />
-        <span className="size-2 rounded-full bg-leaf-300" />
+        <span className="size-2 rounded-full bg-accent-300" />
         <span className="ml-2 truncate text-[11px] text-ink-500">{title}</span>
         <SampleBadge className="ml-auto" />
       </div>
@@ -128,7 +128,7 @@ export function MonthBarsMini() {
         {v.map((x, i) => (
           <span
             key={m[i]}
-            className={cn("flex-1 rounded-t", x === max ? "bg-leaf-500" : "bg-brand-300")}
+            className={cn("flex-1 rounded-t", x === max ? "bg-accent-500" : "bg-brand-300")}
             style={{ height: `${(x / max) * 100}%` }}
           />
         ))}
@@ -147,12 +147,12 @@ export function MonthBarsMini() {
 export function InsightMini() {
   const growth = Math.round((monthlySales[monthlySales.length - 1] / monthlySales[0] - 1) * 100);
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-leaf-100 bg-white p-2.5">
-      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-leaf-600 text-[10px] text-white">
+    <div className="flex items-start gap-2 rounded-xl border border-accent-100 bg-white p-2.5">
+      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-accent-700 text-[10px] text-white">
         ✦
       </span>
       <p className="text-[11px] text-ink-700">
-        <span className="font-semibold text-ink-900">DeltaIQ insight:</span> sales are up {growth}% since April.
+        <span className="font-semibold text-ink-900">GroNiq AI insight:</span> sales are up {growth}% since April.
         November was your best month.
       </p>
     </div>
@@ -177,7 +177,7 @@ export function InvoiceListMini() {
             className={cn(
               "rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold",
               r.status === "Paid"
-                ? "bg-leaf-50 text-leaf-700"
+                ? "bg-brand-50 text-brand-700"
                 : r.status === "Overdue"
                   ? "bg-rose-50 text-rose-700"
                   : "bg-amber-50 text-amber-800",
@@ -256,7 +256,9 @@ export function GstMini() {
       {items.map((i) => (
         <li key={i.n} className="flex items-center justify-between rounded-lg bg-white px-2.5 py-2 text-[11px]">
           <span className="font-semibold text-ink-900">{i.n}</span>
-          <span className={cn("inline-flex items-center gap-1 font-medium", i.ok ? "text-leaf-700" : "text-amber-700")}>
+          <span
+            className={cn("inline-flex items-center gap-1 font-medium", i.ok ? "text-brand-700" : "text-amber-700")}
+          >
             {i.ok && <Check className="size-3" aria-hidden />} {i.s}
           </span>
         </li>
@@ -276,13 +278,13 @@ export function ApprovalsMini() {
             <span
               className={cn(
                 "grid size-5 shrink-0 place-items-center rounded-full text-[9px] font-bold",
-                i < 3 ? "bg-leaf-500 text-white" : "bg-brand-100 text-brand-700",
+                i < 3 ? "bg-brand-600 text-white" : "bg-brand-100 text-brand-700",
               )}
             >
               {i < 3 ? <Check className="size-3" aria-hidden /> : i + 1}
             </span>
             {i < levels.length - 1 && (
-              <span className={cn("h-0.5 flex-1 rounded", i < 2 ? "bg-leaf-400" : "bg-line")} />
+              <span className={cn("h-0.5 flex-1 rounded", i < 2 ? "bg-brand-400" : "bg-line")} />
             )}
           </li>
         ))}

@@ -19,7 +19,7 @@ export const companyMenu = [
   { label: "About Delta Infosoft", href: "/about" },
   { label: "Customers", href: "/customers" },
   { label: "Integrations", href: "/integrations" },
-  { label: "Switch to iAccount", href: "/switch-to-iaccount" },
+  { label: "Switch to GroNiq", href: "/switch-to-groniq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -30,7 +30,7 @@ export const footerColumns = [
       { label: "Free demo", href: "/free-demo" },
       { label: "Watch the films", href: "/watch" },
       { label: "All features", href: "/features" },
-      { label: "DeltaIQ AI", href: "/ai" },
+      { label: "GroNiq AI", href: "/ai" },
       { label: "GST & TDS", href: "/gst-tds" },
       { label: "Integrations", href: "/integrations" },
       { label: "Pricing", href: "/pricing" },
@@ -46,7 +46,7 @@ export const footerColumns = [
       { label: "Home", href: "/" },
       { label: "About us", href: "/about" },
       { label: "Customers", href: "/customers" },
-      { label: "Switch to iAccount", href: "/switch-to-iaccount" },
+      { label: "Switch to GroNiq", href: "/switch-to-groniq" },
       { label: "Book a demo", href: "/demo" },
       { label: "Contact", href: "/contact" },
     ],

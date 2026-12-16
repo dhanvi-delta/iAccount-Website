@@ -8,7 +8,7 @@ import { allConversations, roleQuestions } from "@/content/deltaiq";
 import { cn } from "@/lib/cn";
 
 /**
- * A question library by role. Picking a question makes DeltaIQ type it and
+ * A question library by role. Picking a question makes GroNiq AI type it and
  * answer, on sample data.
  */
 export function AskLibrary({ initialRole = 0 }: { initialRole?: number }) {
@@ -35,7 +35,7 @@ export function AskLibrary({ initialRole = 0 }: { initialRole?: number }) {
               onClick={() => setRole(i)}
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                i === role ? "bg-mint-400 text-night-950" : "border border-white/15 text-brand-100 hover:bg-white/10",
+                i === role ? "bg-sun-400 text-night-950" : "border border-white/15 text-brand-100 hover:bg-white/10",
               )}
             >
               {r.role}
@@ -54,7 +54,7 @@ export function AskLibrary({ initialRole = 0 }: { initialRole?: number }) {
                   onClick={() => ask(id)}
                   className={cn(
                     "fold group flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors",
-                    on ? "border-mint-400/60 bg-mint-400/10" : "border-white/10 bg-white/[0.04] hover:border-white/25",
+                    on ? "border-sun-400/60 bg-sun-400/10" : "border-white/10 bg-white/[0.04] hover:border-white/25",
                   )}
                 >
                   <Coin size="sm">{i + 1}</Coin>
@@ -69,12 +69,12 @@ export function AskLibrary({ initialRole = 0 }: { initialRole?: number }) {
                     className={cn(
                       "grid size-8 shrink-0 place-items-center rounded-full transition-colors",
                       on
-                        ? "bg-mint-400 text-night-950"
-                        : "bg-white/10 text-white group-hover:bg-mint-400 group-hover:text-night-950",
+                        ? "bg-sun-400 text-night-950"
+                        : "bg-white/10 text-white group-hover:bg-sun-400 group-hover:text-night-950",
                     )}
                   >
                     <Play className="size-3.5" aria-hidden />
-                    <span className="sr-only">Ask DeltaIQ</span>
+                    <span className="sr-only">Ask GroNiq AI</span>
                   </span>
                 </button>
               </li>
@@ -82,7 +82,7 @@ export function AskLibrary({ initialRole = 0 }: { initialRole?: number }) {
           })}
         </ul>
         <p className="mt-5 text-xs text-brand-100/60">
-          Dummy data. In iAccount, DeltaIQ answers from your own books, within each person&apos;s rights.
+          Dummy data. In GroNiq, GroNiq AI answers from your own books, within each person&apos;s rights.
         </p>
       </div>
       <DeltaIQChat ref={chat} variant="page" initialId={current.ids[0]} />

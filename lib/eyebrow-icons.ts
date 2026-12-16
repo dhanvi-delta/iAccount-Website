@@ -70,10 +70,10 @@ const EYEBROW_ICONS: Record<string, LucideIcon> = {
   "gstr-2b": FileCheck2,
   "output gst, automatically": Calculator,
   // AI
-  "delta iaccount + ai": Sparkles,
-  "iaccount + ai": BrainCircuit,
-  "deltaiq · the ai inside delta iaccount": Sparkles,
-  "meet deltaiq": Sparkles,
+  "groniq · accounts + ai": Sparkles,
+  "groniq + ai": BrainCircuit,
+  "groniq ai · the ai inside groniq": Sparkles,
+  "meet groniq ai": Sparkles,
   "what you can ask": MessageCircleQuestion,
   "question library": LibraryBig,
   "trust first": ShieldCheck,
@@ -89,11 +89,11 @@ const EYEBROW_ICONS: Record<string, LucideIcon> = {
   watch: Clapperboard,
   "plan finder": Compass,
   pricing: IndianRupee,
-  // Moving to iAccount
-  "switch to iaccount": ArrowRightLeft,
+  // Moving to GroNiq
+  "switch to groniq": ArrowRightLeft,
   "the move": Rocket,
   "how we get you live": Rocket,
-  "with iaccount": CircleCheckBig,
+  "with groniq": CircleCheckBig,
   "sound familiar?": TriangleAlert,
   // Proof and company
   results: TrendingUp,

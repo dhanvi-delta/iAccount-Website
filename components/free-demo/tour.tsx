@@ -28,8 +28,8 @@ export const tourSteps: TourStep[] = [
   {
     target: "insight",
     view: "dashboard",
-    title: "DeltaIQ points things out",
-    text: "Insights come from the same books. Click to ask DeltaIQ your own question.",
+    title: "GroNiq AI points things out",
+    text: "Insights come from the same books. Click to ask GroNiq AI your own question.",
   },
   {
     target: "nav-invoices",
@@ -39,7 +39,7 @@ export const tourSteps: TourStep[] = [
   {
     target: "ask",
     title: "Ask in plain words",
-    text: "Press Alt+K or click here to ask DeltaIQ about sales, dues, GST or cash.",
+    text: "Press Alt+K or click here to ask GroNiq AI about sales, dues, GST or cash.",
   },
 ];
 
@@ -113,13 +113,13 @@ export function Tour({
       {rect ? (
         <div
           aria-hidden
-          className="pointer-events-none absolute rounded-2xl ring-2 ring-mint-400 after:absolute after:-inset-1 after:animate-pulse after:rounded-[1.1rem] after:ring-4 after:ring-mint-400/40"
+          className="pointer-events-none absolute rounded-2xl ring-2 ring-sun-400 after:absolute after:-inset-1 after:animate-pulse after:rounded-[1.1rem] after:ring-4 after:ring-sun-400/40"
           style={{
             top: rect.top - pad,
             left: rect.left - pad,
             width: rect.width + pad * 2,
             height: rect.height + pad * 2,
-            boxShadow: "0 0 0 9999px rgb(3 31 30 / 0.55)",
+            boxShadow: "0 0 0 9999px rgb(4 34 43 / 0.55)",
           }}
         />
       ) : (

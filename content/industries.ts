@@ -8,7 +8,7 @@ export type Industry = {
   intro: string;
   pains: string[];
   solves: { title: string; text: string }[];
-  /** id of a DeltaIQ sample conversation */
+  /** id of a GroNiq AI sample conversation */
   ask: string;
 };
 
@@ -45,7 +45,7 @@ export const industries: Industry[] = [
     icon: "Waves",
     line: "Dealer receivables, branches and vendors under control.",
     intro:
-      "Delta has worked with Gujarat's pump makers for over a decade. iAccount keeps dealer and branch accounts as clear as the shop floor.",
+      "Delta has worked with Gujarat's pump makers for over a decade. GroNiq keeps dealer and branch accounts as clear as the shop floor.",
     pains: [
       "Dealer outstanding spread across branches",
       "Vendor bills checked by hand against receipts",
@@ -57,7 +57,7 @@ export const industries: Industry[] = [
         title: "Vendor Portal",
         text: "Suppliers register, get scored at every approval level, then see their own orders and payments.",
       },
-      { title: "GSTR-2B match", text: "Upload the portal file and let iAccount match it to your purchase bills." },
+      { title: "GSTR-2B match", text: "Upload the portal file and let GroNiq match it to your purchase bills." },
       { title: "MSME payments", text: "Track what is due to MSME suppliers before it is late." },
     ],
     ask: "branches",
@@ -68,7 +68,7 @@ export const industries: Industry[] = [
     icon: "HardHat",
     line: "Retention ageing, security deposits and deductions against invoices, built in.",
     intro:
-      "Contractors live with retention money, security deposits and deductions on every bill. iAccount tracks them as first-class items, not spreadsheet notes.",
+      "Contractors live with retention money, security deposits and deductions on every bill. GroNiq tracks them as first-class items, not spreadsheet notes.",
     pains: [
       "Retention money nobody follows up",
       "Client deductions that leave invoices half-settled",
@@ -100,7 +100,7 @@ export const industries: Industry[] = [
       { title: "Keyboard-first billing", text: "F-keys and two-letter codes for every screen, so billing stays fast." },
       { title: "E-way status", text: "See which invoices over the limit still need e-way details." },
       { title: "Unapplied receipts", text: "The dashboard calls out money received but not set against bills." },
-      { title: "Ask DeltaIQ", text: "Ask ‘what is current outstanding?’ and get the list in seconds." },
+      { title: "Ask GroNiq AI", text: "Ask ‘what is current outstanding?’ and get the list in seconds." },
     ],
     ask: "owed",
   },
@@ -110,7 +110,7 @@ export const industries: Industry[] = [
     icon: "Snowflake",
     line: "Asset-heavy businesses with clean books and clear receivables.",
     intro:
-      "Cold storage and solar EPC businesses carry large assets and long customer cycles. iAccount keeps both visible.",
+      "Cold storage and solar EPC businesses carry large assets and long customer cycles. GroNiq keeps both visible.",
     pains: [
       "Large assets tracked outside the books",
       "Customer deposits and advances mixed with receivables",
@@ -130,7 +130,7 @@ export const industries: Industry[] = [
     icon: "GraduationCap",
     line: "Receipts, bank reconciliation and payroll for campuses.",
     intro:
-      "Schools and colleges handle thousands of receipts and a large payroll. iAccount keeps the accounts office calm.",
+      "Schools and colleges handle thousands of receipts and a large payroll. GroNiq keeps the accounts office calm.",
     pains: [
       "Thousands of cash and bank receipts every term",
       "Bank reconciliation that never quite closes",
@@ -139,7 +139,7 @@ export const industries: Industry[] = [
     solves: [
       { title: "Fast receipts", text: "Cash and bank receipts on F1 and F3." },
       { title: "Bank reconciliation", text: "Match your bank statement to your books in one report." },
-      { title: "MyTime payroll", text: "Delta MyTime handles attendance to payroll, alongside iAccount." },
+      { title: "MyTime payroll", text: "Delta MyTime handles attendance to payroll, alongside GroNiq." },
       { title: "Audit-ready", text: "Day book, registers and an audit log for every change." },
     ],
     ask: "bank",

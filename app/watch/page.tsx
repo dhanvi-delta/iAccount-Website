@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Watch: product film and tour guide",
   description:
-    "Watch Delta iAccount + AI in motion: a 50-second product film and a 45-second tour guide of the Free demo. Dummy data for an invented company.",
+    "Watch GroNiq in motion: a 50-second product film and a 45-second tour guide of the Free demo. Dummy data for an invented company.",
   path: "/watch",
 });
 
@@ -18,10 +18,10 @@ export default function WatchPage() {
         eyebrow="Watch"
         title={
           <>
-            iAccount + AI, <span className="text-gradient">in motion.</span>
+            GroNiq + AI, <span className="text-gradient">in motion.</span>
           </>
         }
-        lead="Two short films. The product film shows what iAccount does; the tour guide shows how to use the Free demo. Every figure is dummy data for an invented company."
+        lead="Two short films. The product film shows what GroNiq does; the tour guide shows how to use the Free demo. Every figure is dummy data for an invented company."
       />
       <section className="pb-12 md:pb-20">
         <Container>
@@ -29,11 +29,19 @@ export default function WatchPage() {
           <p className="mt-6 flex items-center gap-2 text-sm text-ink-600">
             <Download className="size-4 text-brand-600" aria-hidden />
             MP4 copies for WhatsApp, YouTube or a sales deck:{" "}
-            <a className="font-semibold text-brand-700 underline-offset-4 hover:underline" href="/videos/iaccount-product-film.mp4" download>
+            <a
+              className="font-semibold text-brand-700 underline-offset-4 hover:underline"
+              href="/videos/groniq-product-film.mp4"
+              download
+            >
               product film
             </a>
             ·
-            <a className="font-semibold text-brand-700 underline-offset-4 hover:underline" href="/videos/iaccount-tour-guide.mp4" download>
+            <a
+              className="font-semibold text-brand-700 underline-offset-4 hover:underline"
+              href="/videos/groniq-tour-guide.mp4"
+              download
+            >
               tour guide
             </a>
           </p>

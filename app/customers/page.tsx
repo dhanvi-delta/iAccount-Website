@@ -9,7 +9,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Customers & results",
   description:
-    "What changes when your accounts answer back: illustrative examples of Delta iAccount + DeltaIQ, built on dummy data for an invented company.",
+    "What changes when your accounts answer back: illustrative examples of GroNiq, built on dummy data for an invented company.",
   path: "/customers",
 });
 
@@ -55,7 +55,7 @@ export default function CustomersPage() {
                   >
                     <td className="px-6 py-4 font-semibold text-ink-900">{r.area}</td>
                     <td className="px-6 py-4 text-ink-600">{r.before}</td>
-                    <td className="px-6 py-4 font-medium text-leaf-700">{r.after}</td>
+                    <td className="px-6 py-4 font-medium text-brand-700">{r.after}</td>
                   </tr>
                 ))}
               </tbody>

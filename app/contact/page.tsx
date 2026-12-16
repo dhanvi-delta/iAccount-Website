@@ -18,7 +18,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Talk to the people who build iAccount."
+        title="Talk to the people who build GroNiq."
         lead="Sales, support or a quick question: reach our Ahmedabad team directly."
       />
       <section className="pb-20 sm:pb-28">

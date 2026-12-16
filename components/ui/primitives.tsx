@@ -22,7 +22,7 @@ export function Eyebrow({
 }) {
   // The icon is a static component picked from a fixed map, not created here.
   const glyph = createElement(icon ?? eyebrowIcon(children), {
-    className: cn("size-3.5 shrink-0", night ? "text-mint-400" : "text-leaf-600"),
+    className: cn("size-3.5 shrink-0", night ? "text-sun-400" : "text-accent-600"),
     "aria-hidden": true,
     strokeWidth: 2.25,
   });
@@ -30,7 +30,7 @@ export function Eyebrow({
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase",
-        night ? "border-mint-400/30 bg-mint-400/10 text-mint-300" : "border-brand-200 bg-brand-50 text-brand-700",
+        night ? "border-sun-400/30 bg-sun-400/10 text-sun-300" : "border-brand-200 bg-brand-50 text-brand-700",
         className,
       )}
     >
@@ -86,7 +86,7 @@ export function DeltaChip({ value, down, className }: { value: string; down?: bo
     <span
       className={cn(
         "tabular inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
-        down ? "bg-rose-50 text-rose-600" : "bg-leaf-50 text-leaf-700",
+        down ? "bg-rose-50 text-rose-600" : "bg-brand-50 text-brand-700",
         className,
       )}
     >

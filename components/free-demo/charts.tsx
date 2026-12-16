@@ -68,7 +68,7 @@ export function SalesExpenseChart({
                 width={bw}
                 height={y(0) - y(sales[i])}
                 rx={3}
-                fill={on ? "#0e7f7e" : "#a9e4e3"}
+                fill={on ? "#0b7d89" : "#a7e3e0"}
               />
               <rect
                 x={x + 1}
@@ -76,7 +76,7 @@ export function SalesExpenseChart({
                 width={bw}
                 height={y(0) - y(expenses[i])}
                 rx={3}
-                fill={on ? "#67ad4c" : "#c2e2ad"}
+                fill={on ? "#f8b030" : "#ffdc94"}
               />
               <text
                 x={x}
@@ -99,7 +99,7 @@ export function SalesExpenseChart({
         >
           <p className="font-semibold text-ink-900">{labels[hover]} 2026</p>
           <p className="tabular text-brand-700">Sales ₹{sales[hover]} L</p>
-          <p className="tabular text-leaf-700">Expenses ₹{expenses[hover]} L</p>
+          <p className="tabular text-accent-700">Expenses ₹{expenses[hover]} L</p>
           <p className="tabular text-ink-700">Profit ₹{(sales[hover] - expenses[hover]).toFixed(1)} L</p>
         </div>
       )}
@@ -128,15 +128,15 @@ export function CashLine({ labels, values }: { labels: readonly string[]; values
     >
       <defs>
         <linearGradient id="cash-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1aabab" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#1aabab" stopOpacity="0" />
+          <stop offset="0" stopColor="#18a8a8" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#18a8a8" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#cash-g)" />
-      <path d={line} fill="none" stroke="#0e7f7e" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={line} fill="none" stroke="#0b7d89" strokeWidth="2.5" strokeLinejoin="round" />
       {pts.map((p, i) => (
         <g key={labels[i]}>
-          <circle cx={p[0]} cy={p[1]} r={3.5} fill="#fff" stroke="#0e7f7e" strokeWidth="2" />
+          <circle cx={p[0]} cy={p[1]} r={3.5} fill="#fff" stroke="#0b7d89" strokeWidth="2" />
           <text x={p[0]} y={H - 2} textAnchor="middle" fontSize="10" fill="#6b7280">
             {labels[i]}
           </text>

@@ -41,7 +41,7 @@ export function LedgerPosting() {
                     className={cn(
                       "grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold",
                       i < step
-                        ? "bg-leaf-600 text-white"
+                        ? "bg-accent-600 text-white"
                         : i === step
                           ? "bg-brand-600 text-white"
                           : "bg-line text-ink-600",
@@ -128,7 +128,7 @@ function Invoice() {
         </div>
         <div className="rounded-xl bg-surface p-3">
           <p className="text-[11px] font-semibold tracking-wide text-ink-500 uppercase">E-way bill</p>
-          <p className="mt-1 inline-flex items-center gap-1 font-semibold text-leaf-700">
+          <p className="mt-1 inline-flex items-center gap-1 font-semibold text-brand-700">
             <Check className="size-4" aria-hidden /> Details added
           </p>
           <p className="text-xs text-ink-500">Linked: SO → Dispatch → Invoice</p>
@@ -191,7 +191,7 @@ function Journal() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="mt-4 inline-flex items-center gap-2 rounded-full bg-leaf-50 px-3 py-1.5 text-sm font-semibold text-leaf-700"
+        className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700"
       >
         <Check className="size-4" aria-hidden /> Debit = Credit
       </m.p>
@@ -259,7 +259,7 @@ function Reports() {
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.7 }}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-night-900 px-4 py-2 text-sm font-semibold text-mint-300"
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-night-900 px-4 py-2 text-sm font-semibold text-sun-300"
       >
         <Check className="size-4" aria-hidden /> Tallied to the paisa
       </m.p>

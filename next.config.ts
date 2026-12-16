@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     // Tailwind CSS is small (~13 KB gzipped): inlining removes the render-blocking request.
     inlineCss: true,
   },
+  // The product was renamed from iAccount to GroNiq: keep old links working.
+  async redirects() {
+    return [{ source: "/switch-to-iaccount", destination: "/switch-to-groniq", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -46,7 +46,7 @@ function pos(i: number, n: number, r: number, offset = -90) {
 
 export function EcosystemOrbit() {
   const [active, setActive] = useState<{ name: string; text: string }>({
-    name: "iAccount",
+    name: "GroNiq",
     text: "Your books at the centre. Every Delta module shares the same items, parties and ledgers, so data is entered once and lands in the accounts.",
   });
   const reduce = useReducedMotion();
@@ -56,7 +56,7 @@ export function EcosystemOrbit() {
       {/* Orbit (md and up) */}
       <div className="relative mx-auto hidden aspect-square w-full max-w-[38rem] md:block">
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
-          <circle cx="50" cy="50" r="31" fill="none" stroke="#a9e4e3" strokeWidth="0.25" />
+          <circle cx="50" cy="50" r="31" fill="none" stroke="#a7e3e0" strokeWidth="0.25" />
           <circle cx="50" cy="50" r="46" fill="none" stroke="#e5e7eb" strokeWidth="0.25" strokeDasharray="1 1.5" />
           {modules.map((m, i) => {
             const p = pos(i, modules.length, 31);
@@ -67,7 +67,7 @@ export function EcosystemOrbit() {
                 y1={p.y}
                 x2="50"
                 y2="50"
-                stroke="#1aabab"
+                stroke="#18a8a8"
                 strokeWidth="0.35"
                 strokeDasharray="1.2 2.8"
                 className={reduce ? undefined : "animate-flow"}
@@ -81,11 +81,11 @@ export function EcosystemOrbit() {
           type="button"
           onClick={() =>
             setActive({
-              name: "iAccount",
+              name: "GroNiq",
               text: "Your books at the centre. Every Delta module shares the same items, parties and ledgers, so data is entered once and lands in the accounts.",
             })
           }
-          className="absolute top-1/2 left-1/2 z-10 grid size-36 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_0_0_10px_rgb(212_242_241/0.6),0_20px_50px_-20px_rgb(14_127_126/0.6)]"
+          className="absolute top-1/2 left-1/2 z-10 grid size-36 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_0_0_10px_rgb(211_241_239/0.6),0_20px_50px_-20px_rgb(11_125_137/0.6)]"
         >
           <span className="flex flex-col items-center">
             <Mark className="h-14 w-auto" sizes="56px" />
@@ -148,7 +148,7 @@ export function EcosystemOrbit() {
         <p className="text-[11px] font-semibold tracking-[0.16em] text-ink-500 uppercase">
           {partners.some((p) => p.name === active.name)
             ? "Partner"
-            : active.name === "iAccount"
+            : active.name === "GroNiq"
               ? "The centre"
               : "Delta module"}
         </p>
@@ -235,8 +235,8 @@ export function FlowIntoBooks() {
         ])}
         {col("Sales", [{ t: "Sales Order" }, { t: "Dispatch Slip", s: "↑ stock out" }, { t: "Sales Invoice" }])}
       </div>
-      <div className="mt-6 flex items-center gap-3 rounded-2xl bg-mint-400/15 px-4 py-3">
-        <span className="size-3 rounded-full bg-mint-400 shadow-[0_0_0_5px_rgb(143_203_110/0.25)]" />
+      <div className="mt-6 flex items-center gap-3 rounded-2xl bg-sun-400/15 px-4 py-3">
+        <span className="size-3 rounded-full bg-sun-400 shadow-[0_0_0_5px_rgb(251_193_77/0.25)]" />
         <span>
           <span className="block text-sm font-semibold text-white">Accounts</span>
           <span className="block text-xs text-brand-100/70">Ledgers, registers and financial reports</span>

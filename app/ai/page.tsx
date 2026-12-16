@@ -14,9 +14,9 @@ import { aiFaqs } from "@/content/faqs";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "DeltaIQ: AI assistant for your accounts",
+  title: "GroNiq AI: AI assistant for your accounts",
   description:
-    "DeltaIQ is the AI built into Delta iAccount. Ask your books in plain words, by text or voice, and get figures, charts and a link to the source report. Read-only and within each user's rights.",
+    "GroNiq AI is the AI built into GroNiq. Ask your books in plain words, by text or voice, and get figures, charts and a link to the source report. Read-only and within each user's rights.",
   path: "/ai",
 });
 
@@ -26,20 +26,20 @@ export default function AiPage() {
       <section className="dot-grid relative overflow-hidden bg-night-900 text-white">
         <div
           aria-hidden
-          className="absolute -top-40 left-1/4 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.32),transparent)]"
+          className="absolute -top-40 left-1/4 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.32),transparent)]"
         />
         <div
           aria-hidden
-          className="absolute right-0 bottom-0 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.2),transparent)]"
+          className="absolute right-0 bottom-0 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(251_193_77/0.2),transparent)]"
         />
         <Container className="relative grid grid-cols-1 items-center gap-12 py-10 md:py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
           <div>
-            <Eyebrow night>DeltaIQ · the AI inside Delta iAccount</Eyebrow>
+            <Eyebrow night>GroNiq AI · the AI inside GroNiq</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.04] font-bold tracking-tight text-balance sm:text-6xl">
               Accounting that <span className="text-gradient-night">answers back.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100/80">
-              Ask your books a question the way you&apos;d ask your accountant. DeltaIQ reads the same reports you can
+              Ask your books a question the way you&apos;d ask your accountant. GroNiq AI reads the same reports you can
               open and replies with the figure, a chart, a table and a link to the source.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -66,14 +66,14 @@ export default function AiPage() {
           <SectionHeading
             eyebrow="Trust first"
             title="An AI your auditor would approve of."
-            lead="DeltaIQ was built for finance teams, where a wrong number is worse than no number. Four rules shape every answer."
+            lead="GroNiq AI was built for finance teams, where a wrong number is worse than no number. Four rules shape every answer."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Lock,
                 t: "It only reads",
-                d: "DeltaIQ never enters, edits or deletes anything. Posting and approving stay with your people.",
+                d: "GroNiq AI never enters, edits or deletes anything. Posting and approving stay with your people.",
               },
               {
                 icon: ShieldCheck,
@@ -92,7 +92,7 @@ export default function AiPage() {
               },
             ].map(({ icon: Icon, t, d }) => (
               <div key={t} className="fold rounded-3xl border border-line bg-white p-6">
-                <span className="grid size-11 place-items-center rounded-2xl bg-leaf-50 text-leaf-700">
+                <span className="grid size-11 place-items-center rounded-2xl bg-accent-50 text-accent-700">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <p className="mt-4 text-lg font-semibold text-ink-900">{t}</p>
@@ -112,12 +112,12 @@ export default function AiPage() {
               {
                 icon: Mic,
                 t: "You ask",
-                d: "Type, or tap the mic and speak. Alt+K opens DeltaIQ on any iAccount screen.",
+                d: "Type, or tap the mic and speak. Alt+K opens GroNiq AI on any GroNiq screen.",
               },
               {
                 icon: Sparkles,
                 t: "It picks the report",
-                d: "DeltaIQ works out which report answers the question: Ledger Ageing, P&L, Sales Register and more.",
+                d: "GroNiq AI works out which report answers the question: Ledger Ageing, P&L, Sales Register and more.",
               },
               {
                 icon: ShieldCheck,
@@ -150,10 +150,10 @@ export default function AiPage() {
             eyebrow="What you can ask"
             title={
               <>
-                If your books know it, <span className="text-gradient">DeltaIQ can tell you.</span>
+                If your books know it, <span className="text-gradient">GroNiq AI can tell you.</span>
               </>
             }
-            lead="Ask about money owed, payables, sales, purchases, cash, profit, GST, branches and stock. Every answer comes from iAccount's own reports."
+            lead="Ask about money owed, payables, sales, purchases, cash, profit, GST, branches and stock. Every answer comes from GroNiq's own reports."
           />
           <div className="mt-10">
             <AiTopics />
@@ -187,10 +187,10 @@ export default function AiPage() {
             eyebrow="Plan finder"
             title={
               <>
-                What would DeltaIQ do <span className="text-gradient">for your business?</span>
+                What would GroNiq AI do <span className="text-gradient">for your business?</span>
               </>
             }
-            lead="Answer four quick questions to see your iAccount setup and the questions DeltaIQ would answer for you, then book a demo built around it."
+            lead="Answer four quick questions to see your GroNiq setup and the questions GroNiq AI would answer for you, then book a demo built around it."
           />
           <div className="mt-10">
             <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
@@ -198,11 +198,11 @@ export default function AiPage() {
         </Container>
       </section>
 
-      <FaqSection title="About DeltaIQ" groups={[{ label: "DeltaIQ AI", faqs: aiFaqs }]} />
+      <FaqSection title="About GroNiq AI" groups={[{ label: "GroNiq AI", faqs: aiFaqs }]} />
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "DeltaIQ AI", path: "/ai" },
+          { name: "GroNiq AI", path: "/ai" },
         ])}
       />
 

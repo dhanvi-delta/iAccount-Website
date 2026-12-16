@@ -18,7 +18,7 @@ type MenuId = "product" | "industries" | "company" | null;
 const SECTION: Record<Exclude<MenuId, null>, (path: string) => boolean> = {
   product: (p) => ["/features", "/integrations", "/free-demo", "/watch"].some((x) => p.startsWith(x)),
   industries: (p) => p.startsWith("/industries"),
-  company: (p) => ["/about", "/customers", "/switch-to-iaccount", "/contact", "/demo"].some((x) => p.startsWith(x)),
+  company: (p) => ["/about", "/customers", "/switch-to-groniq", "/contact", "/demo"].some((x) => p.startsWith(x)),
 };
 
 export function Header() {
@@ -76,7 +76,7 @@ export function Header() {
       )}
     >
       <nav ref={navRef} aria-label="Main" className="flex h-16 w-full items-center gap-6 px-4 sm:px-6 lg:h-18">
-        <Link href="/" className="shrink-0" aria-label="Delta iAccount +AI, home" onClick={() => setMenu(null)}>
+        <Link href="/" className="shrink-0" aria-label="GroNiq, home" onClick={() => setMenu(null)}>
           <Logo />
         </Link>
 
@@ -97,8 +97,8 @@ export function Header() {
           />
           <li>
             <NavLink href="/ai" active={pathname.startsWith("/ai")}>
-              <Sparkles className="size-3.5 text-leaf-600" aria-hidden />
-              DeltaIQ AI
+              <Sparkles className="size-3.5 text-accent-600" aria-hidden />
+              GroNiq AI
             </NavLink>
           </li>
           <DropTrigger
@@ -233,7 +233,7 @@ export function Header() {
               <div className="mt-2 space-y-1 border-t border-line pt-4">
                 {[
                   { label: "Free demo", href: "/free-demo" },
-                  { label: "DeltaIQ AI", href: "/ai" },
+                  { label: "GroNiq AI", href: "/ai" },
                   { label: "GST & TDS", href: "/gst-tds" },
                   { label: "Pricing", href: "/pricing" },
                 ].map((l) => (
@@ -343,15 +343,15 @@ function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
         className="dot-grid relative m-3 flex flex-col justify-end overflow-hidden rounded-2xl bg-night-900 p-6 text-white"
       >
         <span
-          className="absolute -top-10 -right-10 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(143_203_110/0.35),transparent)]"
+          className="absolute -top-10 -right-10 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(251_193_77/0.35),transparent)]"
           aria-hidden
         />
-        <Sparkles className="size-6 text-mint-400" aria-hidden />
-        <span className="mt-4 text-lg font-semibold">Meet DeltaIQ</span>
+        <Sparkles className="size-6 text-sun-400" aria-hidden />
+        <span className="mt-4 text-lg font-semibold">Meet GroNiq AI</span>
         <span className="mt-1 text-sm text-brand-100/80">
           Ask your books anything. Get the answer, the chart and the report it came from.
         </span>
-        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-mint-300">
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sun-300">
           See how it works <ArrowRight className="size-4" aria-hidden />
         </span>
       </Link>
@@ -401,7 +401,7 @@ function CompanyPanel({ onNavigate }: { onNavigate: () => void }) {
       <div className="rounded-2xl bg-brand-50 p-5">
         <p className="text-sm font-semibold text-brand-800">Built in Ahmedabad since {site.founded}</p>
         <p className="mt-1 text-sm text-ink-600">
-          iAccount is made, implemented and supported by the same Delta Infosoft engineering team. Training in English,
+          GroNiq is made, implemented and supported by the same Delta Infosoft engineering team. Training in English,
           Hindi and Gujarati.
         </p>
         <a href={site.phoneHref} className="mt-3 inline-block text-sm font-semibold text-brand-700">

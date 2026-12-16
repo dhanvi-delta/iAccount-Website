@@ -20,8 +20,8 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 /**
- * "Find your iAccount setup": four quick questions give a personal plan,
- * the modules to switch on, how Delta moves the data, and questions DeltaIQ
+ * "Find your GroNiq setup": four quick questions give a personal plan,
+ * the modules to switch on, how Delta moves the data, and questions GroNiq AI
  * would answer. The visitor can then ask for a demo built around it.
  */
 
@@ -52,7 +52,7 @@ const MODULES: Record<Goal, { name: string; why: string }> = {
     name: "Delta Inventory + Gate",
     why: "Goods in, stock and purchase bills agree before they reach the ledger.",
   },
-  ai: { name: "DeltaIQ AI", why: "Ask in English, Hindi or Gujarati and get the figure with its source report." },
+  ai: { name: "GroNiq AI", why: "Ask in English, Hindi or Gujarati and get the figure with its source report." },
 };
 
 const QUESTIONS: Record<Goal, string> = {
@@ -122,7 +122,7 @@ export function PlanFinder() {
   ]
     .filter(Boolean)
     .join(" · ");
-  const whatsapp = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello Delta Infosoft, I'd like a demo of iAccount. ${summary}`)}`;
+  const whatsapp = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello Delta Infosoft, I'd like a demo of GroNiq. ${summary}`)}`;
 
   const toggleGoal = (g: Goal) => setGoals((xs) => (xs.includes(g) ? xs.filter((x) => x !== g) : [...xs, g]));
   const reset = () => {
@@ -150,7 +150,7 @@ export function PlanFinder() {
         </div>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface" aria-hidden>
           <div
-            className="h-full rounded-full bg-linear-to-r from-brand-500 to-leaf-500 transition-all duration-500"
+            className="h-full rounded-full bg-linear-to-r from-brand-500 to-accent-500 transition-all duration-500"
             style={{ width: `${(answered / 4) * 100}%` }}
           />
         </div>
@@ -193,11 +193,11 @@ export function PlanFinder() {
             <ol className="mt-2.5 space-y-2 text-sm text-ink-600">
               {[
                 "We call you to fix a time that suits you.",
-                "You see iAccount and DeltaIQ on a business like yours.",
+                "You see GroNiq and its AI on a business like yours.",
                 "You get a clear quote for only the modules you need.",
               ].map((x, i) => (
                 <li key={x} className="flex gap-2.5">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-leaf-100 text-[11px] font-bold text-leaf-800">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-accent-100 text-[11px] font-bold text-accent-800">
                     {i + 1}
                   </span>
                   {x}
@@ -212,14 +212,14 @@ export function PlanFinder() {
       <div
         className="relative overflow-hidden rounded-3xl bg-night-900 p-5 text-white sm:p-7"
         aria-live="polite"
-        aria-label="Your recommended iAccount setup"
+        aria-label="Your recommended GroNiq setup"
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.35),transparent)]"
+          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.35),transparent)]"
         />
-        <p className="relative text-xs font-semibold tracking-[0.16em] text-mint-300 uppercase">
-          {done ? "Your iAccount setup" : "Your setup so far"}
+        <p className="relative text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">
+          {done ? "Your GroNiq setup" : "Your setup so far"}
         </p>
         <div className="relative mt-3 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -237,7 +237,7 @@ export function PlanFinder() {
           {modules.map((mod) => (
             <li key={mod.name} className="rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <Check className="size-4 shrink-0 text-mint-400" aria-hidden /> {mod.name}
+                <Check className="size-4 shrink-0 text-sun-400" aria-hidden /> {mod.name}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-brand-100/70">{mod.why}</p>
             </li>
@@ -246,14 +246,14 @@ export function PlanFinder() {
 
         {current && (
           <p className="relative mt-4 flex gap-2 rounded-2xl bg-white/[0.06] p-3 text-sm text-brand-100/85 ring-1 ring-white/10">
-            <BadgeCheck className="mt-0.5 size-4 shrink-0 text-mint-400" aria-hidden />
+            <BadgeCheck className="mt-0.5 size-4 shrink-0 text-sun-400" aria-hidden />
             {MOVE[current]}
           </p>
         )}
 
         <div className="relative mt-5">
-          <p className="text-xs font-semibold tracking-[0.14em] text-mint-300 uppercase">
-            Ask DeltaIQ what it would tell you
+          <p className="text-xs font-semibold tracking-[0.14em] text-sun-300 uppercase">
+            Ask GroNiq AI what it would tell you
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {questions.map((q) => (
@@ -263,7 +263,7 @@ export function PlanFinder() {
                 onClick={() => open(q)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-left text-xs font-medium text-white hover:bg-white/10"
               >
-                <Sparkles className="size-3.5 text-mint-400" aria-hidden /> {q}
+                <Sparkles className="size-3.5 text-sun-400" aria-hidden /> {q}
               </button>
             ))}
           </div>
@@ -274,7 +274,7 @@ export function PlanFinder() {
         <div className="relative mt-6 rounded-2xl bg-white p-4 text-ink-900 sm:p-5">
           {state.ok ? (
             <div role="status" className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-leaf-600" aria-hidden />
+              <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden />
               <div>
                 <p className="font-semibold">Request received</p>
                 <p className="mt-0.5 text-sm text-ink-600">
@@ -318,7 +318,7 @@ export function PlanFinder() {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-linear-to-r from-brand-600 to-leaf-600 px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-70"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-linear-to-r from-brand-600 to-ocean-600 px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-70"
                 >
                   {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
                   Book my demo <ArrowRight className="size-4" aria-hidden />
@@ -327,7 +327,7 @@ export function PlanFinder() {
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-700 hover:text-leaf-800"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
                 >
                   <MessageCircle className="size-4" aria-hidden /> or send it on WhatsApp
                 </a>
@@ -373,7 +373,7 @@ function Chip({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors",
         on
-          ? "border-brand-500 bg-brand-50 text-brand-800 shadow-[0_0_0_3px_rgb(26_171_171/0.12)]"
+          ? "border-brand-500 bg-brand-50 text-brand-800 shadow-[0_0_0_3px_rgb(24_168_168/0.12)]"
           : "border-line bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700",
       )}
     >

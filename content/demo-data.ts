@@ -1,7 +1,7 @@
 /**
  * DUMMY DATA for the website demos and the Free demo dashboard.
  * Every company, person and figure here is invented. Nothing is taken from a
- * real customer or from any real iAccount installation.
+ * real customer or from any real GroNiq installation.
  * All figures are internally consistent (totals add up), so every demo agrees.
  */
 

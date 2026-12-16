@@ -8,10 +8,10 @@ import type { Faq } from "@/content/faqs";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Switch to iAccount from Tally, Excel or old software",
+  title: "Switch to GroNiq from Tally, Excel or old software",
   description:
-    "Move to iAccount with Delta's team: masters, ledgers, opening balances and open bills migrated, F-key shortcuts your accountants know, and training in English, Hindi or Gujarati.",
-  path: "/switch-to-iaccount",
+    "Move to GroNiq with Delta's team: masters, ledgers, opening balances and open bills migrated, F-key shortcuts your accountants know, and training in English, Hindi or Gujarati.",
+  path: "/switch-to-groniq",
 });
 
 const faqs: Faq[] = [
@@ -37,7 +37,7 @@ export default function SwitchPage() {
   return (
     <>
       <PageHero
-        eyebrow="Switch to iAccount"
+        eyebrow="Switch to GroNiq"
         title={
           <>
             Keep the speed you know. <span className="text-gradient">Gain the answers you don&apos;t have.</span>
@@ -55,7 +55,7 @@ export default function SwitchPage() {
                 "F-keys for the everyday vouchers",
                 "Double-entry books your auditor understands",
                 "Ledgers, groups and the reports you rely on",
-                "Your own staff, now trained on iAccount",
+                "Your own staff, now trained on GroNiq",
               ].map((x) => (
                 <li key={x} className="flex gap-3 text-ink-700">
                   <Check className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden /> {x}
@@ -64,17 +64,17 @@ export default function SwitchPage() {
             </ul>
           </div>
           <div className="rounded-3xl bg-night-900 p-7 text-white">
-            <p className="text-sm font-semibold tracking-wide text-mint-300 uppercase">What gets better</p>
+            <p className="text-sm font-semibold tracking-wide text-sun-300 uppercase">What gets better</p>
             <ul className="mt-5 space-y-3">
               {[
-                "DeltaIQ: ask your books, get answers with proof",
+                "GroNiq AI: ask your books, get answers with proof",
                 "A live dashboard with “Needs attention” checks",
                 "GSTR-2B matching against purchase bills",
                 "4-level payment approvals and a full audit log",
                 "One system with Inventory, Gate, CRM and more",
               ].map((x) => (
                 <li key={x} className="flex gap-3 text-brand-100">
-                  <ArrowRight className="mt-0.5 size-5 shrink-0 text-mint-400" aria-hidden /> {x}
+                  <ArrowRight className="mt-0.5 size-5 shrink-0 text-sun-400" aria-hidden /> {x}
                 </li>
               ))}
             </ul>
@@ -106,14 +106,14 @@ export default function SwitchPage() {
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Switch to iAccount", path: "/switch-to-iaccount" },
+          { name: "Switch to GroNiq", path: "/switch-to-groniq" },
         ])}
       />
 
       <CtaBand
         source="switch"
         title="Plan your move with our team."
-        lead="Tell us what you use today. We'll show iAccount with your kind of data and plan the migration with you."
+        lead="Tell us what you use today. We'll show GroNiq with your kind of data and plan the migration with you."
       />
     </>
   );

@@ -42,14 +42,14 @@ export default function AboutPage() {
           <div className="space-y-5 text-lg leading-relaxed text-ink-600">
             <p>
               Our flagship, Delta iERP, brings production, inventory, purchase, sales, accounts and HR into one system.
-              iAccount is its accounting heart, and works just as well on its own.
+              GroNiq is its accounting heart, and works just as well on its own.
             </p>
             <p>
               We customise forms, approvals and reports around how your teams already work, and we support you directly,
               from the same team that writes the code. Training happens in English, Hindi and Gujarati.
             </p>
             <p>
-              With DeltaIQ, we&apos;re bringing AI into the books carefully: read-only, within each person&apos;s
+              With GroNiq AI, we&apos;re bringing AI into the books carefully: read-only, within each person&apos;s
               rights, and always showing where an answer came from.
             </p>
           </div>

@@ -9,7 +9,10 @@ let aiOff = false;
  */
 export async function resolveAnswer(question: string): Promise<IQAnswer> {
   // The engine and the dummy books load only when someone asks a question.
-  const local = async (): Promise<IQAnswer> => ({ ...(await import("./answer")).answerQuestion(question), via: "local" });
+  const local = async (): Promise<IQAnswer> => ({
+    ...(await import("./answer")).answerQuestion(question),
+    via: "local",
+  });
   if (aiOff) return local();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 9000);

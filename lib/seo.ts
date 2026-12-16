@@ -12,7 +12,7 @@ export function pageMeta({ title, description, path }: { title: string; descript
       description,
       url: path,
       type: "website",
-      siteName: "Delta iAccount",
+      siteName: "GroNiq",
       locale: "en_IN",
     },
     twitter: { card: "summary_large_image", title, description },
@@ -42,13 +42,13 @@ export const organizationLd = {
 export const softwareLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Delta iAccount",
+  name: "GroNiq",
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Accounting software",
   operatingSystem: "Web browser",
   description: site.description,
   url: site.url,
-  image: new URL("/brand/iaccount-app-icon.png", site.url).toString(),
+  image: new URL("/brand/groniq-app-icon.png", site.url).toString(),
   publisher: { "@type": "Organization", name: site.company },
 };
 

@@ -35,7 +35,7 @@ import { NewInvoiceDialog } from "./new-invoice";
 import { Tour, tourSteps } from "./tour";
 import { BankingView, DashboardView, GstView, InvoicesView, PayablesView, ReceivablesView, ReportsView } from "./views";
 
-export const START_TOUR_EVENT = "iaccount:start-tour";
+export const START_TOUR_EVENT = "groniq:start-tour";
 
 const nav: { id: View; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -48,7 +48,7 @@ const nav: { id: View; label: string; icon: React.ComponentType<{ className?: st
 ];
 
 /**
- * The Free demo: a clickable iAccount dashboard on dummy data. Everything runs
+ * The Free demo: a clickable GroNiq dashboard on dummy data. Everything runs
  * in the browser; nothing is saved or sent.
  */
 export function DemoApp() {
@@ -130,7 +130,7 @@ export function DemoApp() {
         </span>
       </div>
 
-      <div className="overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_40px_90px_-50px_rgb(3_31_30/0.55)]">
+      <div className="overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_40px_90px_-50px_rgb(4_34_43/0.55)]">
         {/* App top bar */}
         <div className="flex flex-wrap items-center gap-3 border-b border-line bg-white px-4 py-3">
           <span className="flex items-center gap-2">
@@ -188,9 +188,9 @@ export function DemoApp() {
             type="button"
             data-tour="ask"
             onClick={() => openIQ()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-leaf-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-leaf-800"
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent-400 px-3 py-1.5 text-xs font-semibold text-night-950 hover:bg-accent-300"
           >
-            <Sparkles className="size-3.5" aria-hidden /> Ask DeltaIQ
+            <Sparkles className="size-3.5" aria-hidden /> Ask GroNiq AI
           </button>
           <span
             aria-label="Demo user"
@@ -243,7 +243,7 @@ export function DemoApp() {
                       <Icon className={cn("size-4", view === n.id ? "text-brand-600" : "text-ink-500")} />
                       {n.label}
                       {n.id === "invoices" && added.length > 0 && (
-                        <span className="ml-auto rounded-full bg-leaf-600 px-1.5 text-[10px] font-bold text-white">
+                        <span className="ml-auto rounded-full bg-accent-700 px-1.5 text-[10px] font-bold text-white">
                           +{added.length}
                         </span>
                       )}
@@ -253,13 +253,13 @@ export function DemoApp() {
               })}
             </ul>
             <div className="mt-6 rounded-2xl bg-night-900 p-4 text-white">
-              <Sparkles className="size-5 text-mint-400" aria-hidden />
-              <p className="mt-2 text-sm font-semibold">DeltaIQ</p>
+              <Sparkles className="size-5 text-sun-400" aria-hidden />
+              <p className="mt-2 text-sm font-semibold">GroNiq AI</p>
               <p className="mt-1 text-xs text-brand-100/80">Ask about dues, sales, GST or cash in plain words.</p>
               <button
                 type="button"
                 onClick={() => openIQ()}
-                className="mt-3 rounded-full bg-mint-400 px-3 py-1.5 text-xs font-semibold text-night-950"
+                className="mt-3 rounded-full bg-sun-400 px-3 py-1.5 text-xs font-semibold text-night-950"
               >
                 Ask now · Alt+K
               </button>
@@ -293,7 +293,7 @@ export function DemoApp() {
             className="fixed inset-x-3 bottom-24 z-50 mx-auto max-w-lg rounded-2xl bg-night-900 p-4 text-white shadow-2xl sm:bottom-6"
           >
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-mint-400" aria-hidden />
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-sun-400" aria-hidden />
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-semibold">
                   {toast.no} posted to {toast.customer}
@@ -308,7 +308,7 @@ export function DemoApp() {
                 <button
                   type="button"
                   onClick={() => setView("gst")}
-                  className="mt-2 text-xs font-semibold text-mint-300 underline"
+                  className="mt-2 text-xs font-semibold text-sun-300 underline"
                 >
                   See it in GST
                 </button>
@@ -356,11 +356,11 @@ function TourEnd({ onClose }: { onClose: () => void }) {
     {
       href: "/demo",
       t: "Book a live demo",
-      d: "See iAccount on a business like yours, in English, Hindi or Gujarati.",
+      d: "See GroNiq on a business like yours, in English, Hindi or Gujarati.",
       primary: true,
     },
     { href: "/pricing", t: "See pricing", d: "Pay for the users, companies and modules you need." },
-    { href: "/ai", t: "Meet DeltaIQ", d: "How the AI reads your books, and why it never changes them." },
+    { href: "/ai", t: "Meet GroNiq AI", d: "How the AI reads your books, and why it never changes them." },
   ];
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-night-950/55 p-4" onMouseDown={onClose}>
@@ -373,7 +373,7 @@ function TourEnd({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf-700 uppercase">Tour complete</p>
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-accent-700 uppercase">Tour complete</p>
             <p className="mt-1 text-2xl font-bold tracking-tight text-ink-900">That&apos;s the basics. What next?</p>
           </div>
           <button

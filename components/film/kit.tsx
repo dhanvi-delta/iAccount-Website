@@ -53,13 +53,16 @@ export function AppWindow({
 }) {
   return (
     <div
-      className={cn("absolute overflow-hidden rounded-2xl bg-white shadow-[0_40px_90px_-30px_rgb(0_0_0/0.55)] ring-1 ring-black/5", className)}
+      className={cn(
+        "absolute overflow-hidden rounded-2xl bg-white shadow-[0_40px_90px_-30px_rgb(0_0_0/0.55)] ring-1 ring-black/5",
+        className,
+      )}
       style={style}
     >
       <div className="flex h-10 items-center gap-2 border-b border-line bg-surface px-4">
         <span className="size-3 rounded-full bg-rose-400" />
         <span className="size-3 rounded-full bg-amber-400" />
-        <span className="size-3 rounded-full bg-leaf-400" />
+        <span className="size-3 rounded-full bg-accent-400" />
         <span className="ml-3 text-[13px] font-medium text-ink-600">{title}</span>
         <span className="ml-auto">{right}</span>
       </div>
@@ -95,7 +98,7 @@ export function Cursor({ p, keys, clicks = [] }: { p: number; keys: Key[]; click
     <div className="pointer-events-none absolute z-50" style={{ left: x, top: y }}>
       {click !== undefined && (
         <span
-          className="absolute -top-6 -left-6 size-12 rounded-full border-2 border-mint-400"
+          className="absolute -top-6 -left-6 size-12 rounded-full border-2 border-sun-400"
           style={{ opacity: 1 - r, transform: `scale(${0.4 + r})` }}
         />
       )}
@@ -106,7 +109,13 @@ export function Cursor({ p, keys, clicks = [] }: { p: number; keys: Key[]; click
         className="drop-shadow-[0_4px_6px_rgb(0_0_0/0.35)]"
         style={{ transform: `scale(${pressed ? 0.85 : 1})`, transformOrigin: "0 0" }}
       >
-        <path d="M2 2 L2 24 L8 18.5 L12.5 28 L16.5 26.2 L12 17 L20 17 Z" fill="#fff" stroke="#062d2c" strokeWidth="2" strokeLinejoin="round" />
+        <path
+          d="M2 2 L2 24 L8 18.5 L12.5 28 L16.5 26.2 L12 17 L20 17 Z"
+          fill="#fff"
+          stroke="#062f3a"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
       </svg>
     </div>
   );
@@ -122,7 +131,9 @@ export function Toast({ x, text, className }: { x: number; text: string; classNa
       )}
       style={rise(x, 20)}
     >
-      <span className="grid size-5 place-items-center rounded-full bg-mint-400 text-[11px] font-bold text-night-950">✓</span>
+      <span className="grid size-5 place-items-center rounded-full bg-sun-400 text-[11px] font-bold text-night-950">
+        ✓
+      </span>
       {text}
     </div>
   );
@@ -132,7 +143,7 @@ export function Toast({ x, text, className }: { x: number; text: string; classNa
 export function StepBadge({ n, x }: { n: number; x: number }) {
   return (
     <span
-      className="absolute top-1.5 left-6 z-50 grid size-14 place-items-center rounded-full bg-linear-to-br from-brand-400 to-leaf-500 text-[26px] font-bold text-white shadow-[0_12px_30px_-8px_rgb(26_171_171/0.8)] ring-4 ring-white/80"
+      className="absolute top-1.5 left-6 z-50 grid size-14 place-items-center rounded-full bg-linear-to-br from-brand-400 to-ocean-500 text-[26px] font-bold text-white shadow-[0_12px_30px_-8px_rgb(24_168_168/0.8)] ring-4 ring-white/80"
       style={pop(x)}
     >
       {n}
@@ -147,7 +158,7 @@ export function Dots({ p }: { p: number }) {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="size-2 rounded-full bg-leaf-500"
+          className="size-2 rounded-full bg-accent-500"
           style={{ opacity: 0.3 + 0.7 * Math.abs(Math.sin((p * 14 + i * 0.6) % Math.PI)) }}
         />
       ))}

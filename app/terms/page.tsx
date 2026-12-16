@@ -15,13 +15,13 @@ export default function TermsPage() {
         </p>
         <h2>This website</h2>
         <p>
-          This website describes iAccount, software by {site.company}. Content is for information and may change without
+          This website describes GroNiq, software by {site.company}. Content is for information and may change without
           notice.
         </p>
         <h2>Dummy data</h2>
         <p>
-          All figures, companies and people shown in product screens and the DeltaIQ demo on this website are fictional
-          sample data.
+          All figures, companies and people shown in product screens and the GroNiq AI demo on this website are
+          fictional sample data.
         </p>
         <h2>Contact</h2>
         <p>

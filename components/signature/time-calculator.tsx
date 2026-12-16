@@ -99,7 +99,7 @@ function Slider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full accent-brand-600"
-        style={{ background: `linear-gradient(to right, #0e7f7e ${pct}%, #e5e7eb ${pct}%)` }}
+        style={{ background: `linear-gradient(to right, #0b7d89 ${pct}%, #e5e7eb ${pct}%)` }}
       />
     </div>
   );
@@ -109,7 +109,7 @@ function Out({ label, value, wide }: { label: string; value: string; wide?: bool
   return (
     <div className={wide ? "col-span-2 border-t border-white/10 pt-4" : ""}>
       <p className="text-xs text-brand-100/70">{label}</p>
-      <p className={wide ? "tabular mt-1 text-4xl font-bold text-mint-300" : "tabular mt-1 text-2xl font-bold"}>
+      <p className={wide ? "tabular mt-1 text-4xl font-bold text-sun-300" : "tabular mt-1 text-2xl font-bold"}>
         {value}
       </p>
     </div>

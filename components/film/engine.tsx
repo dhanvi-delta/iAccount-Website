@@ -177,7 +177,14 @@ export function Film({
     // Portalled: sections use content-visibility, which would trap a fixed overlay.
     return createPortal(
       <div className="fixed inset-0 z-[9999] bg-black">
-        <div style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${window.innerWidth / STAGE_W})`, transformOrigin: "0 0" }}>
+        <div
+          style={{
+            width: STAGE_W,
+            height: STAGE_H,
+            transform: `scale(${window.innerWidth / STAGE_W})`,
+            transformOrigin: "0 0",
+          }}
+        >
           <Stage scene={scene} p={p} index={i} count={scenes.length} dark={dark} />
         </div>
       </div>,
@@ -188,7 +195,7 @@ export function Film({
   return (
     <figure
       className={cn(
-        "group/film relative overflow-hidden rounded-[1.25rem] bg-night-950 shadow-[0_40px_120px_-40px_rgb(3_31_30/0.7)] ring-1 ring-white/10 [&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:rounded-none",
+        "group/film relative overflow-hidden rounded-[1.25rem] bg-night-950 shadow-[0_40px_120px_-40px_rgb(4_34_43/0.7)] ring-1 ring-white/10 [&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:rounded-none",
         className,
       )}
       aria-label={title}
@@ -215,7 +222,11 @@ export function Film({
         />
         {!playing && (
           <span className="pointer-events-none absolute top-1/2 left-1/2 z-10 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-700 shadow-xl sm:size-20">
-            {t >= total - 50 ? <RotateCcw className="size-7" aria-hidden /> : <Play className="ml-1 size-7 fill-current" aria-hidden />}
+            {t >= total - 50 ? (
+              <RotateCcw className="size-7" aria-hidden />
+            ) : (
+              <Play className="ml-1 size-7 fill-current" aria-hidden />
+            )}
           </span>
         )}
       </div>
@@ -228,7 +239,11 @@ export function Film({
           className="grid size-8 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20"
           aria-label={playing ? "Pause" : "Play"}
         >
-          {playing ? <Pause className="size-4 fill-current" aria-hidden /> : <Play className="ml-0.5 size-4 fill-current" aria-hidden />}
+          {playing ? (
+            <Pause className="size-4 fill-current" aria-hidden />
+          ) : (
+            <Play className="ml-0.5 size-4 fill-current" aria-hidden />
+          )}
         </button>
         <div className="flex min-w-0 flex-1 items-center gap-1" role="group" aria-label="Chapters">
           {scenes.map((s, k) => {
@@ -244,7 +259,7 @@ export function Film({
                 aria-current={k === i ? "step" : undefined}
               >
                 <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/15 transition-all group-hover/ch:h-1.5">
-                  <span className="block h-full rounded-full bg-mint-400" style={{ width: `${fill * 100}%` }} />
+                  <span className="block h-full rounded-full bg-sun-400" style={{ width: `${fill * 100}%` }} />
                 </span>
                 <span className="pointer-events-none absolute bottom-full left-1/2 mb-1 hidden -translate-x-1/2 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-ink-900 group-hover/ch:block">
                   {s.chapter}
@@ -271,9 +286,21 @@ export function Film({
 }
 
 /** The 1280 × 720 stage: backdrop, the scene, the caption and the dummy-data badge. */
-function Stage({ scene, p, index, count, dark }: { scene: Scene; p: number; index: number; count: number; dark: boolean }) {
-  const fadeIn = Math.min(1, p * scene.duration / 350);
-  const fadeOut = Math.min(1, (1 - p) * scene.duration / 350);
+function Stage({
+  scene,
+  p,
+  index,
+  count,
+  dark,
+}: {
+  scene: Scene;
+  p: number;
+  index: number;
+  count: number;
+  dark: boolean;
+}) {
+  const fadeIn = Math.min(1, (p * scene.duration) / 350);
+  const fadeOut = Math.min(1, ((1 - p) * scene.duration) / 350);
   const capIn = Math.min(1, Math.max(0, (p * scene.duration - 300) / 400));
   return (
     <div className={cn("relative h-full w-full overflow-hidden font-sans", dark ? "bg-night-950" : "bg-surface")}>
@@ -282,8 +309,8 @@ function Stage({ scene, p, index, count, dark }: { scene: Scene; p: number; inde
         className="absolute inset-0"
         style={{
           background: dark
-            ? "radial-gradient(60% 70% at 15% 10%, rgb(26 171 171 / 0.28), transparent 60%), radial-gradient(50% 60% at 90% 90%, rgb(103 173 76 / 0.22), transparent 60%), linear-gradient(160deg, #052a29, #031f1e)"
-            : "radial-gradient(60% 70% at 15% 10%, rgb(82 192 194 / 0.25), transparent 60%), radial-gradient(50% 60% at 90% 90%, rgb(103 173 76 / 0.18), transparent 60%), #f4faf9",
+            ? "radial-gradient(60% 70% at 15% 10%, rgb(24 168 168 / 0.28), transparent 60%), radial-gradient(50% 60% at 90% 90%, rgb(248 176 48 / 0.22), transparent 60%), linear-gradient(160deg, #062e36, #04222b)"
+            : "radial-gradient(60% 70% at 15% 10%, rgb(61 186 184 / 0.25), transparent 60%), radial-gradient(50% 60% at 90% 90%, rgb(248 176 48 / 0.18), transparent 60%), #f4faf9",
         }}
       />
       <div
@@ -298,7 +325,7 @@ function Stage({ scene, p, index, count, dark }: { scene: Scene; p: number; inde
           className="absolute bottom-6 left-8 flex max-w-[860px] items-center gap-3 rounded-2xl bg-night-950/85 px-4 py-2.5 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur"
           style={{ opacity: capIn * fadeOut, transform: `translateY(${(1 - capIn) * 12}px)` }}
         >
-          <span className="rounded-full bg-mint-400 px-2.5 py-0.5 text-[13px] font-bold text-night-950">
+          <span className="rounded-full bg-sun-400 px-2.5 py-0.5 text-[13px] font-bold text-night-950">
             {index}/{count - 2}
           </span>
           <span className="text-[17px] font-semibold">{scene.chapter}</span>

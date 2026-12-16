@@ -1,7 +1,7 @@
 /**
- * Scripted DeltaIQ conversations for the website demos.
+ * Scripted GroNiq AI conversations for the website demos.
  * All figures come from content/demo-data.ts: dummy data for an invented
- * company. The real DeltaIQ answers from the customer's own live books.
+ * company. The real GroNiq AI answers from the customer's own live books.
  */
 import {
   bankAccounts,

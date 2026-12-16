@@ -13,8 +13,8 @@ const EXAMPLES = [
   "Which month had the best profit?",
 ];
 
-/** The hero's ask bar: type a question and DeltaIQ answers it from the dummy books. */
-export function HeroAsk() {
+/** The hero's ask bar: type a question and GroNiq AI answers it from the dummy books. */
+export function HeroAsk({ align = "center" }: { align?: "center" | "left" }) {
   const { open } = useDeltaIQ();
   const [value, setValue] = useState("");
   const [ex, setEx] = useState(0);
@@ -49,17 +49,17 @@ export function HeroAsk() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className={align === "left" ? "w-full max-w-xl" : "mx-auto w-full max-w-2xl"}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           ask(value || EXAMPLES[ex]);
         }}
-        className="relative flex items-center gap-2 rounded-2xl border border-white/15 bg-white p-2 pl-4 shadow-[0_20px_60px_-15px_rgb(26_171_171/0.55)] ring-4 ring-brand-400/15"
+        className="relative flex items-center gap-2 rounded-2xl border border-white/15 bg-white p-2 pl-4 shadow-[0_20px_60px_-15px_rgb(24_168_168/0.55)] ring-4 ring-brand-400/15"
       >
-        <Sparkles className="size-5 shrink-0 text-leaf-600" aria-hidden />
+        <Sparkles className="size-5 shrink-0 text-accent-500" aria-hidden />
         <label htmlFor="hero-ask" className="sr-only">
-          Ask DeltaIQ about the demo company&apos;s books
+          Ask GroNiq AI about the demo company&apos;s books
         </label>
         <input
           id="hero-ask"
@@ -74,14 +74,14 @@ export function HeroAsk() {
         />
         <button
           type="submit"
-          aria-label="Ask DeltaIQ"
-          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-leaf-600 px-4 text-sm font-semibold text-white transition hover:bg-leaf-700"
+          aria-label="Ask GroNiq AI"
+          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-accent-400 px-4 text-sm font-semibold text-night-950 transition hover:bg-accent-300"
         >
-          <span className="hidden sm:inline">Ask DeltaIQ</span>
+          <span className="hidden sm:inline">Ask GroNiq AI</span>
           <ArrowUp className="size-4" aria-hidden />
         </button>
       </form>
-      <p className="mt-3 text-center text-xs text-brand-100/70">
+      <p className={`mt-3 text-xs text-brand-100/70 ${align === "left" ? "text-left" : "text-center"}`}>
         Try it now. Answers are calculated from the books of a demo company with dummy data. English, Hindi or Gujarati.
       </p>
     </div>

@@ -23,11 +23,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Delta iAccount + AI | GST Accounting Software with an AI Assistant",
-    template: "%s | Delta iAccount + AI",
+    default: "GroNiq | Accounts + AI: GST accounting software with AI built in",
+    template: "%s | GroNiq",
   },
   description: site.description,
-  applicationName: "iAccount",
+  applicationName: "GroNiq",
   keywords: [
     "accounting software India",
     "GST accounting software",
@@ -35,19 +35,19 @@ export const metadata: Metadata = {
     "GSTR-2B reconciliation",
     "accounting software for manufacturers",
     "Delta Infosoft",
-    "iAccount",
-    "DeltaIQ",
+    "GroNiq",
+    "GroNiq AI",
   ],
   openGraph: {
     type: "website",
-    siteName: "Delta iAccount",
+    siteName: "GroNiq",
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1aabab",
+  themeColor: "#0b7d89",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

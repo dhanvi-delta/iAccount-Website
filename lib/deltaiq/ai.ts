@@ -3,7 +3,16 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { demoCompany, months } from "@/content/demo-data";
-import { bankNames, customerNames, EXPENSE_HEADS, emptyQuery, INTENTS, invoiceNumbers, supplierNames, type IQQuery } from "./query";
+import {
+  bankNames,
+  customerNames,
+  EXPENSE_HEADS,
+  emptyQuery,
+  INTENTS,
+  invoiceNumbers,
+  supplierNames,
+  type IQQuery,
+} from "./query";
 
 /**
  * Optional: Claude reads the question and fills an IQQuery. The figures are
@@ -72,7 +81,10 @@ const zQuery = z.object({
   branch: z.enum(demoCompany.branches).nullable(),
   customer: z.string().nullable(),
   supplier: z.string().nullable(),
-  invoice: z.string().regex(/^INV-\d{3,5}$/).nullable(),
+  invoice: z
+    .string()
+    .regex(/^INV-\d{3,5}$/)
+    .nullable(),
   bank: z.enum(["ICICI", "BoB", "Cash"]).nullable(),
   tax: z.enum(["CGST", "SGST", "IGST"]).nullable(),
   status: z.enum(["Paid", "Unpaid", "Overdue"]).nullable(),
@@ -87,7 +99,8 @@ export function toQuery(json: unknown): IQQuery | null {
   const r = zQuery.safeParse(json);
   if (!r.success) return null;
   const q = { ...emptyQuery(), ...r.data };
-  const sortM = (ms: string[]) => [...new Set(ms)].sort((a, b) => MONTHS.indexOf(a) - MONTHS.indexOf(b)) as IQQuery["months"];
+  const sortM = (ms: string[]) =>
+    [...new Set(ms)].sort((a, b) => MONTHS.indexOf(a) - MONTHS.indexOf(b)) as IQQuery["months"];
   q.months = sortM(q.months);
   q.compareA = sortM(q.compareA);
   q.compareB = sortM(q.compareB);

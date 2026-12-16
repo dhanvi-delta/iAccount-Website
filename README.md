@@ -1,6 +1,6 @@
-# Delta iAccount + AI: marketing website
+# GroNiq: marketing website
 
-Marketing site for **Delta iAccount**, Delta Infosoft's GST-ready accounting software, and **DeltaIQ**, the AI assistant built into it.
+Marketing site for **GroNiq**, Delta Infosoft's GST-ready accounting software, and **GroNiq AI**, the AI assistant built into it.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4 and `motion`.
 
@@ -17,46 +17,45 @@ npm run lint
 
 | Path | What |
 |---|---|
-| `content/` | **All copy and facts.** `site.ts` (company facts, contact, offices, stats, illustrative stories), `features.ts`, `industries.ts`, `faqs.ts`, `deltaiq.ts` (the DeltaIQ question library), `nav.ts`. Edit text here, not in components. |
+| `content/` | **All copy and facts.** `site.ts` (company facts, contact, offices, stats, illustrative stories), `features.ts`, `industries.ts`, `faqs.ts`, `deltaiq.ts` (the GroNiq AI question library), `nav.ts`. Edit text here, not in components. |
 | `content/demo-data.ts` | **Dummy data** for the invented "Kesar Demo Industries": customers, suppliers, banks, monthly figures, GST, invoices. Every demo and the Free demo read from it, and the totals add up. Nothing here comes from a real company or from the iERP demo app. |
-| `app/free-demo/`, `components/free-demo/` | The **Free demo**: a clickable iAccount dashboard (dashboard, invoices, receivables, payables, cash & bank, GST, reports), period/branch filters, a GST invoice form (CGST+SGST or IGST), a guided tour and DeltaIQ. Runs in the browser; nothing is saved. |
-| `app/` | Pages: `/`, `/ai`, `/features`, `/gst-tds`, `/industries` (+ 6 industry pages), `/integrations`, `/switch-to-iaccount`, `/pricing`, `/customers`, `/demo`, `/about`, `/contact`, `/privacy`, `/terms`, the 404 page, `sitemap.xml`, `robots.txt`, OG image and icon. |
-| `lib/deltaiq/` | **DeltaIQ answer engine.** `query.ts` turns a question (English, Hindi or Gujarati, script or romanised) into a structured query: topic, months, comparison, branch, customer, supplier, invoice, bank, tax. `answer.ts` works out every figure from `content/demo-data.ts`, so answers are exact and never guessed. `ai.ts` + `app/api/deltaiq/route.ts` optionally let Claude read the question (structured output into the same query shape); the numbers still come from `answer.ts`. |
+| `app/free-demo/`, `components/free-demo/` | The **Free demo**: a clickable GroNiq dashboard (dashboard, invoices, receivables, payables, cash & bank, GST, reports), period/branch filters, a GST invoice form (CGST+SGST or IGST), a guided tour and GroNiq AI. Runs in the browser; nothing is saved. |
+| `app/` | Pages: `/`, `/ai`, `/features`, `/gst-tds`, `/industries` (+ 6 industry pages), `/integrations`, `/switch-to-groniq`, `/pricing`, `/customers`, `/demo`, `/about`, `/contact`, `/privacy`, `/terms`, the 404 page, `sitemap.xml`, `robots.txt`, OG image and icon. |
+| `lib/deltaiq/` | **GroNiq AI answer engine.** `query.ts` turns a question (English, Hindi or Gujarati, script or romanised) into a structured query: topic, months, comparison, branch, customer, supplier, invoice, bank, tax. `answer.ts` works out every figure from `content/demo-data.ts`, so answers are exact and never guessed. `ai.ts` + `app/api/deltaiq/route.ts` optionally let Claude read the question (structured output into the same query shape); the numbers still come from `answer.ts`. |
 | `components/film/` | **Motion-graphic films.** `engine.tsx` (a frame-exact player: chapters, captions, full screen, export mode), `product-film.tsx` (Record, Comply, Understand, Ask, Control) and `tour-film.tsx` (a six-step tour guide of the Free demo, using the Free demo's own figures). Shown in the home hero, on `/free-demo` and on `/watch`. |
 | `public/videos/` | MP4 exports of both films (1080p) for WhatsApp, YouTube or sales decks. Re-export after changing a film (see below). |
 | `app/actions/lead.ts` | Demo request form handler (validation, honeypot, rate limit). |
 | `lib/leads.ts` | Where leads go. Set `LEAD_WEBHOOK_URL` to forward each request as JSON (Zoho CRM, Delta iCRM, any webhook). |
-| `components/signature/` | The interactive pieces: DeltaIQ chat, question library, plan finder (lead form), keyboard playground, auto-posting ledger, GSTR-2B match, approval relay, profit bridge, ecosystem orbit, time calculator, bahi-khata timeline. |
-| `components/product-ui/` | Coded copies of iAccount screens (sample data). |
-| `app/globals.css` | Brand tokens (Delta teal, night-teal "Intelligence mode", mint), utilities. |
+| `components/signature/` | The interactive pieces: GroNiq AI chat, question library, plan finder (lead form), keyboard playground, auto-posting ledger, GSTR-2B match, approval relay, profit bridge, ecosystem orbit, time calculator, bahi-khata timeline. |
+| `components/product-ui/` | Coded copies of GroNiq screens (sample data). |
+| `app/globals.css` | Brand tokens (GroNiq teal `brand`, blue `ocean`, orange `accent`, amber `sun`, night "Intelligence mode"), utilities and animations. |
 
 ## Environment variables
 
 | Name | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Production URL for canonical links, sitemap and OG tags. Defaults to `https://iaccount.deltainfosoft.com` (to be confirmed). |
+| `NEXT_PUBLIC_SITE_URL` | Production URL for canonical links, sitemap and OG tags. Defaults to `https://groniq.ai`. |
 | `LEAD_WEBHOOK_URL` | Optional. Demo requests are POSTed here as JSON. Without it, requests are only logged on the server. |
-| `ANTHROPIC_API_KEY` | Optional. When set, Claude reads each typed DeltaIQ question (better with unusual wording). Without it the built-in parser answers. Figures are calculated by `lib/deltaiq/answer.ts` either way. 20 questions per visitor per 10 minutes. |
+| `ANTHROPIC_API_KEY` | Optional. When set, Claude reads each typed GroNiq AI question (better with unusual wording). Without it the built-in parser answers. Figures are calculated by `lib/deltaiq/answer.ts` either way. 20 questions per visitor per 10 minutes. |
 | `DELTAIQ_AI` | Set to `off` to keep the built-in parser even when a key is set. |
 | `DELTAIQ_MODEL` | Optional model override for the AI reader. Defaults to `claude-opus-5-5`. |
 
 ## Design notes
 
-- **Brand:** colours taken from the iAccount logo: aqua `#52C0C2` (notes), teal `#1AABAB` (coins and "iAccount"), leaf green `#67AD4C` / `#4E9634` (folded note tips) and grey `#808080` ("Delta"). Inter for headings and body text. Logo files are in `public/brand/`.
-- **Creative concept, "Money in Motion"** (from the iAccount mark: notes fanning out, ₹ and $ coins, and a person at the centre):
-  - the mark flies out behind the DeltaIQ chat on `/ai`;
-  - "insight coins" (`components/ui/coin.tsx`) carry small findings and number the steps;
-  - the green folded tip of the notes is a tab on top of every key card (the `fold` utility in `globals.css`);
-  - the sweeping curve of the person runs through the page backgrounds (`components/sections/motion-background.tsx`);
-  - light sections for the product, a deep-teal "Intelligence mode" wherever DeltaIQ appears.
-- **iAccount + AI content:** "Books by iAccount. Answers by AI." equation, a role-based question library that plays answers in the DeltaIQ chat (`components/signature/ask-library.tsx`) and the "What you can ask" topic grid on `/ai`.
-- **Alt+K** opens the DeltaIQ demo on any page, just like in the product.
-- **Plan finder** (`components/signature/plan-finder.tsx`, on Home and `/ai`): four questions (business, size, current software, priorities) give a plan from `content/plans.ts`, the modules to switch on, how Delta moves the data and DeltaIQ questions to try, then a short demo form. Leads arrive with `source: plan-finder` and the answers in `message`.
+- **Brand: GroNiq (Accounts + AI), domain groniq.ai.** Colours come from the GroNiq logo (`public/brand/groniq-*`): teal `#18A8A8` and deep teal `#0B7D89` (the shield and wordmark, Tailwind `brand-*`), blue `#249CC0` (the top of the shield, `ocean-*`) and orange `#F8B030` (the check, `accent-*`; light amber on dark backgrounds is `sun-*`). Teal is for the accounts, orange for AI and highlights, so "Accounts + AI" shows in the colours too. Success states (Paid, Matched, upward changes) use teal; past due uses rose. Inter for headings and body text.
+- **Creative concept, "Grow with confidence"** (from the GroNiq mark: a shield for trust, a check for books that are right, a rising arrow for growth):
+  - the home hero draws the mark live (`components/sections/growth-shield.tsx`): the shield draws itself, the check ticks, the arrow sweeps up, and proof cards with dummy figures float around it; the headline ends with a drawn check ("Accounts kept right") and a growth arrow ("AI that helps you grow");
+  - the rising growth arrow runs through the page backgrounds (`components/sections/motion-background.tsx`);
+  - an orange tab, the check colour, sits on top of key cards (the `fold` utility in `globals.css`);
+  - light sections for the product, a deep blue-teal "Intelligence mode" wherever GroNiq AI appears.
+- **GroNiq + AI content:** "Books by GroNiq. Answers by AI." equation, a role-based question library that plays answers in the GroNiq AI chat (`components/signature/ask-library.tsx`) and the "What you can ask" topic grid on `/ai`.
+- **Alt+K** opens the GroNiq AI demo on any page, just like in the product.
+- **Plan finder** (`components/signature/plan-finder.tsx`, on Home and `/ai`): four questions (business, size, current software, priorities) give a plan from `content/plans.ts`, the modules to switch on, how Delta moves the data and GroNiq AI questions to try, then a short demo form. Leads arrive with `source: plan-finder` and the answers in `message`.
 - **Heading pills** ("eyebrows") show an icon that matches their words, from `lib/eyebrow-icons.ts`; industry pages use the industry's own icon. Add a line there when you add a new eyebrow.
 - **Navigation:** Home is the first tab; the current page or section is highlighted (`aria-current`).
 - **Page frame, matched to deltainfosoft.com:** `Container` (`components/ui/primitives.tsx`) is `max-w-7xl` (1280px) with `px-4 sm:px-6 lg:px-8`; the header and top bar run full width with `px-4 sm:px-6`, like Delta's. Sections use `py-12 md:py-20` (48px on phones, 80px from tablets up). Section titles are 48px semibold Inter, the home headline 84px bold, as on Delta's site.
-- **Home hero:** deep-teal, an 84px headline with a hand-drawn highlight, an "Ask DeltaIQ" bar that answers real questions from the dummy books (it opens the Alt+K drawer), and the product film below.
-- **DeltaIQ is exact:** typed questions go through `lib/deltaiq` and every number is calculated, so it agrees with the Free demo to the rupee. Out-of-scope questions (stock, payroll, forecasts) get an honest "not in these books"; requests to create or delete get "I only read".
+- **Home hero:** deep blue-teal, the GroNiq mark drawn live with floating proof cards, an "Ask GroNiq AI" bar that answers real questions from the dummy books (it opens the Alt+K drawer), and the product film below.
+- **GroNiq AI is exact:** typed questions go through `lib/deltaiq` and every number is calculated, so it agrees with the Free demo to the rupee. Out-of-scope questions (stock, payroll, forecasts) get an honest "not in these books"; requests to create or delete get "I only read".
 - **Films:** every frame is a pure function of time, which makes chapters, scrubbing and exact MP4 export possible. To re-export: `npm run build && npm start`, then open `/watch?render=1&film=product` (or `tour`) and capture frames with `window.__films.product.seek(ms)`; the script used is described in `docs/TODO-owner.md` item 23.
 - All figures in demos come from one dummy dataset for an invented company, "Kesar Demo Industries" (`content/demo-data.ts`), and are labelled as dummy data.
 - `<html>` and `<body>` carry `suppressHydrationWarning` because browser extensions (password managers, translators, Grammarly) add attributes to them before React loads, which shows up as an "Issue" in `next dev`.

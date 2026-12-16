@@ -17,22 +17,22 @@ import { Mark } from "@/components/ui/logo";
 import { Keycap } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
 
-/* ---------- Books by iAccount + AI = Answers ---------- */
+/* ---------- Books by GroNiq + AI = Answers ---------- */
 const parts = [
   {
     kicker: "The books",
-    name: "Delta iAccount",
+    name: "GroNiq",
     lines: ["GST-ready vouchers and invoices", "19 modules, 160+ reports", "Approvals, rights and audit log"],
     tilt: "lg:-rotate-3",
     art: <Mark className="h-14 w-auto" sizes="56px" />,
   },
   {
     kicker: "The AI",
-    name: "DeltaIQ",
+    name: "GroNiq AI",
     lines: ["Reads those same reports", "Typed or spoken questions", "Read-only, within your rights"],
     tilt: "lg:translate-y-4",
     art: (
-      <span className="grid size-14 place-items-center rounded-2xl bg-leaf-600 text-white shadow-lg">
+      <span className="grid size-14 place-items-center rounded-2xl bg-accent-600 text-white shadow-lg">
         <Sparkles className="size-7" aria-hidden />
       </span>
     ),
@@ -58,9 +58,9 @@ export function AiEquation() {
           <li key={p.name} className="contents">
             <div
               className={cn(
-                "fold rounded-[2rem] border border-line bg-white p-7 shadow-[0_24px_60px_-34px_rgb(14_127_126/0.55)] transition-transform duration-500 hover:rotate-0",
+                "fold rounded-[2rem] border border-line bg-white p-7 shadow-[0_24px_60px_-34px_rgb(11_125_137/0.55)] transition-transform duration-500 hover:rotate-0",
                 p.tilt,
-                i === 1 && "border-leaf-200 bg-linear-to-b from-leaf-50 to-white",
+                i === 1 && "border-accent-200 bg-linear-to-b from-accent-50 to-white",
               )}
             >
               {p.art}
@@ -69,7 +69,7 @@ export function AiEquation() {
               <ul className="mt-4 space-y-2">
                 {p.lines.map((l) => (
                   <li key={l} className="flex gap-2 text-sm text-ink-700">
-                    <Check className="mt-0.5 size-4 shrink-0 text-leaf-600" aria-hidden /> {l}
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden /> {l}
                   </li>
                 ))}
               </ul>
@@ -83,7 +83,7 @@ export function AiEquation() {
         ))}
       </ol>
       <p className="mt-10 flex flex-wrap items-center justify-center gap-2 text-center text-ink-600">
-        No new software to learn. DeltaIQ lives inside iAccount: press
+        No new software to learn. GroNiq AI lives inside GroNiq: press
         <Keycap size="sm">Alt</Keycap>+<Keycap size="sm">K</Keycap> on any screen.
       </p>
     </div>

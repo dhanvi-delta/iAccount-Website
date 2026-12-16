@@ -17,15 +17,15 @@ export const metadata = pageMeta({
 
 const faqs: Faq[] = [
   {
-    q: "How does GSTR-2B reconciliation work in iAccount?",
-    a: "On the GST portal go to Returns → GSTR-2B, pick the month and download the JSON file. Upload it in iAccount and it is matched against your purchase bills, so you can see what matches, what differs and what is missing.",
+    q: "How does GSTR-2B reconciliation work in GroNiq?",
+    a: "On the GST portal go to Returns → GSTR-2B, pick the month and download the JSON file. Upload it in GroNiq and it is matched against your purchase bills, so you can see what matches, what differs and what is missing.",
   },
   {
     q: "Are GSTR-1 and GSTR-3B prepared from my books?",
-    a: "Yes. GSTR-1 and GSTR-3B are reports in iAccount built from your posted vouchers, so there is no separate data entry.",
+    a: "Yes. GSTR-1 and GSTR-3B are reports in GroNiq built from your posted vouchers, so there is no separate data entry.",
   },
   {
-    q: "Does iAccount handle e-way bills?",
+    q: "Does GroNiq handle e-way bills?",
     a: "Sales invoices carry e-way bill details, and the invoice list shows which invoices over the limit still need them.",
   },
   {
@@ -34,7 +34,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Can I track TDS?",
-    a: "Yes. iAccount has a TDS Report and a TDS on Earlier Bills report.",
+    a: "Yes. GroNiq has a TDS Report and a TDS on Earlier Bills report.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function GstPage() {
               {
                 icon: FileUp,
                 t: "GSTR-2B reconciliation",
-                d: "Upload the portal JSON; iAccount matches each supplier invoice with your purchase bills.",
+                d: "Upload the portal JSON; GroNiq matches each supplier invoice with your purchase bills.",
               },
               {
                 icon: Truck,
@@ -104,7 +104,7 @@ export default function GstPage() {
             <ol className="mt-8 space-y-4">
               {[
                 "Download GSTR-2B JSON from the GST portal",
-                "Upload it in iAccount",
+                "Upload it in GroNiq",
                 "Review Matched, Differs and Missing",
                 "Fix the bills, then file with confidence",
               ].map((s, i) => (

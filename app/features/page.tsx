@@ -23,7 +23,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Features: GST accounting, reports, approvals and AI",
   description:
-    "Every iAccount module: dashboard and insights, GST invoices and vouchers, GSTR-1/3B/2B, TDS, 160+ reports, 4-level approvals, fixed assets, multi-company and DeltaIQ AI.",
+    "Every GroNiq module: dashboard and insights, GST invoices and vouchers, GSTR-1/3B/2B, TDS, 160+ reports, 4-level approvals, fixed assets, multi-company and GroNiq AI.",
   path: "/features",
 });
 
@@ -37,7 +37,7 @@ const day = [
   { time: "15:00", t: "Clear approvals", d: "Payment requisitions move from Taxation to Account HOD to Treasury." },
   {
     time: "18:30",
-    t: "Owner asks DeltaIQ",
+    t: "Owner asks GroNiq AI",
     d: "“What is current outstanding?” Answered with a table and the report link.",
   },
 ];
@@ -75,7 +75,7 @@ export default function FeaturesPage() {
             The complete accounts office. <span className="text-gradient">One login.</span>
           </>
         }
-        lead="19 modules for Indian businesses, from the first voucher to the board-meeting dashboard, with DeltaIQ one keystroke away."
+        lead="19 modules for Indian businesses, from the first voucher to the board-meeting dashboard, with GroNiq AI one keystroke away."
       >
         <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2">
           {featureGroups.map((f) => (
@@ -91,11 +91,11 @@ export default function FeaturesPage() {
         </ul>
       </PageHero>
 
-      {/* A day with iAccount */}
+      {/* A day with GroNiq */}
       <section className="bg-surface py-10 md:py-16">
         <Container>
           <p className="text-center text-xs font-semibold tracking-[0.18em] text-ink-500 uppercase">
-            A day with iAccount
+            A day with GroNiq
           </p>
           <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-4">
             {day.map((d) => (
@@ -124,7 +124,7 @@ export default function FeaturesPage() {
                   <ul className="mt-6 space-y-3">
                     {f.bullets.map((b) => (
                       <li key={b} className="flex gap-3 text-[15px] text-ink-700">
-                        <Check className="mt-0.5 size-5 shrink-0 text-leaf-600" aria-hidden /> {b}
+                        <Check className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden /> {b}
                       </li>
                     ))}
                   </ul>
@@ -141,7 +141,7 @@ export default function FeaturesPage() {
                     </div>
                   )}
                 </div>
-                <AppWindow title={`iAccount · ${f.title}`} className={cn(i % 2 === 1 && "lg:order-1")} bodyClass="p-4">
+                <AppWindow title={`GroNiq · ${f.title}`} className={cn(i % 2 === 1 && "lg:order-1")} bodyClass="p-4">
                   <Visual id={f.id} />
                 </AppWindow>
               </Container>
@@ -160,7 +160,8 @@ export default function FeaturesPage() {
           </div>
           <p className="mt-10 text-center">
             <Link href="/ai" className="inline-flex items-center gap-1.5 font-semibold text-brand-700">
-              And when you want answers, not entries, there&apos;s DeltaIQ <ArrowRight className="size-4" aria-hidden />
+              And when you want answers, not entries, there&apos;s GroNiq AI{" "}
+              <ArrowRight className="size-4" aria-hidden />
             </Link>
           </p>
         </Container>

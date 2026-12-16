@@ -1,12 +1,21 @@
 /**
- * DeltaIQ, step 1: turn a question into a structured query.
+ * GroNiq AI, step 1: turn a question into a structured query.
  *
  * The local parser below understands English plus common Hindi and Gujarati
  * words (romanised or in script). When an Anthropic API key is set, Claude
  * fills the same IQQuery shape instead (app/api/deltaiq/route.ts). Either way
  * the figures are then worked out by lib/deltaiq/answer.ts, never guessed.
  */
-import { bankAccounts, demoCompany, months, recentInvoices, topCustomers, topSuppliers, topVendorsThisMonth, type Branch } from "@/content/demo-data";
+import {
+  bankAccounts,
+  demoCompany,
+  months,
+  recentInvoices,
+  topCustomers,
+  topSuppliers,
+  topVendorsThisMonth,
+  type Branch,
+} from "@/content/demo-data";
 
 export type Month = (typeof months)[number];
 
@@ -79,8 +88,12 @@ export const emptyQuery = (intent: Intent = "unknown"): IQQuery => ({
 });
 
 /** Every party name in the dummy books, for matching and for the AI prompt. */
-export const customerNames = [...new Set([...topCustomers.map((c) => c.name), ...recentInvoices.map((i) => i.customer)])];
-export const supplierNames = [...new Set([...topSuppliers.map((s) => s.name), ...topVendorsThisMonth.map((v) => v.name)])];
+export const customerNames = [
+  ...new Set([...topCustomers.map((c) => c.name), ...recentInvoices.map((i) => i.customer)]),
+];
+export const supplierNames = [
+  ...new Set([...topSuppliers.map((s) => s.name), ...topVendorsThisMonth.map((v) => v.name)]),
+];
 export const invoiceNumbers = recentInvoices.map((i) => i.no);
 export const bankNames = bankAccounts.map((b) => b.name);
 export const branches = demoCompany.branches;
@@ -159,7 +172,8 @@ const MONTH_ALIASES: [RegExp, Month | "Dec" | "Jan" | "Feb" | "Mar"][] = [
   [/\bmarch\b/, "Mar"],
 ];
 // "may" is also a verb, so only read it as a month next to month-like words.
-const MAY = /\b(in|for|of|during|since|from|to|till|until|vs|versus|and|than|month of)\s+may\b|\bmay\s+(sales|profit|expenses|month|vs|versus|and|to|till|cash|gst|figures|numbers)\b|^\s*may\s*$/;
+const MAY =
+  /\b(in|for|of|during|since|from|to|till|until|vs|versus|and|than|month of)\s+may\b|\bmay\s+(sales|profit|expenses|month|vs|versus|and|to|till|cash|gst|figures|numbers)\b|^\s*may\s*$/;
 
 const idx = (m: Month) => months.indexOf(m);
 const range = (a: Month, b: Month): Month[] => {
@@ -198,7 +212,8 @@ function monthMentions(t: string): Mention[] {
     const x = re.exec(t);
     if (x) push(x.index, ms);
   }
-  if (/\b(q4|fourth quarter|next month|next quarter)\b/.test(t)) push(t.search(/\b(q4|fourth quarter|next month|next quarter)\b/), [], "later");
+  if (/\b(q4|fourth quarter|next month|next quarter)\b/.test(t))
+    push(t.search(/\b(q4|fourth quarter|next month|next quarter)\b/), [], "later");
   return out.sort((a, b) => a.at - b.at);
 }
 
@@ -217,7 +232,10 @@ function readPeriods(t: string) {
     const b = known[i + 1];
     if (b && a.months.length === 1 && b.months.length === 1) {
       const between = t.slice(a.at, b.at).replace(/\b(compared|compare|relative|next) to\b/g, " ");
-      if (/\b(to|till|until|through|thru|se)\b|[-–]/.test(between) || (/\bbetween\b/.test(t.slice(0, a.at)) && !compare)) {
+      if (
+        /\b(to|till|until|through|thru|se)\b|[-–]/.test(between) ||
+        (/\bbetween\b/.test(t.slice(0, a.at)) && !compare)
+      ) {
         joined.push(range(a.months[0], b.months[0]));
         i++;
         continue;
@@ -230,12 +248,28 @@ function readPeriods(t: string) {
   }
 
   if (compare && joined.length >= 2) {
-    return { months: [...new Set([...joined[0], ...joined[1]])] as Month[], compareA: joined[0], compareB: joined[1], future };
+    return {
+      months: [...new Set([...joined[0], ...joined[1]])] as Month[],
+      compareA: joined[0],
+      compareB: joined[1],
+      future,
+    };
   }
   // "Nov vs Oct" where only one side was named: compare with the month before.
-  if (compare && joined.length === 1 && joined[0].length === 1 && joined[0][0] !== "Apr" && /\b(vs|versus|compared)\s+(last|previous|prior)\b/.test(t)) {
+  if (
+    compare &&
+    joined.length === 1 &&
+    joined[0].length === 1 &&
+    joined[0][0] !== "Apr" &&
+    /\b(vs|versus|compared)\s+(last|previous|prior)\b/.test(t)
+  ) {
     const m = joined[0][0];
-    return { months: [months[idx(m) - 1], m] as Month[], compareA: [m], compareB: [months[idx(m) - 1]] as Month[], future };
+    return {
+      months: [months[idx(m) - 1], m] as Month[],
+      compareA: [m],
+      compareB: [months[idx(m) - 1]] as Month[],
+      future,
+    };
   }
   const flat = [...new Set(joined.flat())].sort((a, b) => idx(a) - idx(b));
   return { months: flat, compareA: [] as Month[], compareB: [] as Month[], future };
@@ -245,7 +279,30 @@ function readPeriods(t: string) {
 /* Entities                                                             */
 /* ------------------------------------------------------------------ */
 
-const STOP = new Set(["and", "co", "the", "pvt", "ltd", "&", "corp", "projects", "foods", "traders", "builders", "fabricators", "electricals", "seeds", "motors", "cables", "packaging", "hardware", "logistics", "steel", "infra", "agro"]);
+const STOP = new Set([
+  "and",
+  "co",
+  "the",
+  "pvt",
+  "ltd",
+  "&",
+  "corp",
+  "projects",
+  "foods",
+  "traders",
+  "builders",
+  "fabricators",
+  "electricals",
+  "seeds",
+  "motors",
+  "cables",
+  "packaging",
+  "hardware",
+  "logistics",
+  "steel",
+  "infra",
+  "agro",
+]);
 
 /** Match a party by its distinctive first word(s), e.g. "aarav", "prime steel". */
 function findParty(t: string, names: string[]) {
@@ -268,30 +325,150 @@ const has = (t: string, re: RegExp) => re.test(t);
 /* ------------------------------------------------------------------ */
 
 const SIGNALS: Record<Exclude<Intent, "unknown">, RegExp[]> = {
-  receivables: [/\bowes? us\b|\bowed to us\b|\bowe us\b/, /\b(top|biggest|largest|main) (\d+ |three |five )?customers?\b|\bcustomers? (owe|list)\b/, /\breceivables?\b/, /\boutstanding\b/, /\bcollect(ion|ions)?\b/, /\bfollow(ing)? up\b|\bchase\b|\bremind\b/, /\bdebtors?\b/, /\bwho owes\b/, /\bcustomer balance\b/],
-  overdue: [/\boverdue\b/, /\bpast due\b|\bpast-due\b/, /\bageing\b|\baging\b/, /\blate pay(ers|ment)\b|\bdelayed\b/, /\b(60|90)\+? days\b/],
+  receivables: [
+    /\bowes? us\b|\bowed to us\b|\bowe us\b/,
+    /\b(top|biggest|largest|main) (\d+ |three |five )?customers?\b|\bcustomers? (owe|list)\b/,
+    /\breceivables?\b/,
+    /\boutstanding\b/,
+    /\bcollect(ion|ions)?\b/,
+    /\bfollow(ing)? up\b|\bchase\b|\bremind\b/,
+    /\bdebtors?\b/,
+    /\bwho owes\b/,
+    /\bcustomer balance\b/,
+  ],
+  overdue: [
+    /\boverdue\b/,
+    /\bpast due\b|\bpast-due\b/,
+    /\bageing\b|\baging\b/,
+    /\blate pay(ers|ment)\b|\bdelayed\b/,
+    /\b(60|90)\+? days\b/,
+  ],
   sales: [/\bsales?\b/, /\brevenue\b/, /\bturnover\b/, /\bbilling\b/, /\bsold\b/, /\bselling\b/],
-  expenses: [/\bexpenses?\b/, /\bcosts?\b/, /\bspen[dt]\b|\bspending\b/, /\bmaterials?\b|\blabou?r\b|\bsalar(y|ies)\b|\brent\b|\bpower\b|\belectricity\b|\bfreight\b|\btransport\b|\bwages\b/],
-  profit: [/\bprofit(s|ability)?\b/, /\bmargins?\b/, /\bp ?& ?l\b|\bp and l\b|\bpnl\b/, /\bearn(ed|ing|ings)?\b/, /\bloss\b/, /\bbottom line\b/],
-  cash_bank: [/\bbank\b/, /\bcash\b/, /\bbalance\b/, /\bmoney\b/, /\bfunds?\b/, /\bliquidity\b/, /\bicici\b|\bbaroda\b|\bbob\b/],
-  cash_flow: [/\bcash ?flow\b/, /\binflows?\b|\boutflows?\b/, /\bcash (moved|movement|trend|position)\b/, /\bburn\b/, /\bmonth-?end balance\b/],
-  bank_transactions: [/\btransactions?\b/, /\breceipts?\b/, /\b(recent|latest|last) (payments?|entries)\b/, /\bpayments? (received|made)\b/, /\bstatement\b/, /\bneft\b|\bupi\b|\bcheque\b|\brtgs\b/],
-  payables: [/\bpayables?\b/, /\bwe owe\b|\bdo we owe\b|\bowe (to )?(suppliers|vendors)\b/, /\bcreditors?\b/, /\b(bills?|suppliers?|vendors?) (to pay|due)\b/, /\bpay (to )?(suppliers|vendors)\b/, /\bdue (this|next) week\b/, /\bpayable\b/],
-  purchases: [/\bpurchases?\b|\bpurchased\b/, /\bbought\b|\bbuy(ing)?\b/, /\bvendors?\b/, /\bsuppliers?\b/, /\bprocure(ment)?\b/],
-  gst: [/\bgst\b/, /\bgstr ?-?3b\b|\b3b\b/, /\bgstr ?-?1\b/, /\binput (tax )?credit\b|\bitc\b/, /\boutput tax\b/, /\bcgst\b|\bsgst\b|\bigst\b/, /\btax (to pay|payable|liability|due)\b/, /\bbharna\b|\bbharvanu\b/],
-  gstr2b: [/\b2b\b|\bgstr ?-?2b\b/, /\breconcil/, /\bmismatch(es)?\b|\bmatch(ing|ed)?\b/, /\bmissing (bills|invoices)\b/],
-  invoices: [/\binvoices?\b/, /\binv ?-?\d{3,4}\b/, /\bbills? (raised|issued)\b/, /\b(unpaid|pending|paid) (bills|invoices)\b/, /\be-?way\b/],
-  company: [/\bcompany\b/, /\bbranch(es)?\b/, /\bfinancial year\b|\bfy\b/, /\bas on\b|\bdata date\b|\bwhich date\b/, /\babout (this|the) (demo|company|data)\b/, /\bgstin\b|\bstate\b/],
-  help: [/\bhelp\b/, /\bwhat can (you|i)\b/, /\bwhat do you (know|do)\b/, /^\s*(hi|hello|hey|namaste|namaskar|kem cho|good (morning|afternoon|evening))\b/, /\bwho are you\b/, /\bhow (do|does) (this|it|deltaiq) work\b/],
+  expenses: [
+    /\bexpenses?\b/,
+    /\bcosts?\b/,
+    /\bspen[dt]\b|\bspending\b/,
+    /\bmaterials?\b|\blabou?r\b|\bsalar(y|ies)\b|\brent\b|\bpower\b|\belectricity\b|\bfreight\b|\btransport\b|\bwages\b/,
+  ],
+  profit: [
+    /\bprofit(s|ability)?\b/,
+    /\bmargins?\b/,
+    /\bp ?& ?l\b|\bp and l\b|\bpnl\b/,
+    /\bearn(ed|ing|ings)?\b/,
+    /\bloss\b/,
+    /\bbottom line\b/,
+  ],
+  cash_bank: [
+    /\bbank\b/,
+    /\bcash\b/,
+    /\bbalance\b/,
+    /\bmoney\b/,
+    /\bfunds?\b/,
+    /\bliquidity\b/,
+    /\bicici\b|\bbaroda\b|\bbob\b/,
+  ],
+  cash_flow: [
+    /\bcash ?flow\b/,
+    /\binflows?\b|\boutflows?\b/,
+    /\bcash (moved|movement|trend|position)\b/,
+    /\bburn\b/,
+    /\bmonth-?end balance\b/,
+  ],
+  bank_transactions: [
+    /\btransactions?\b/,
+    /\breceipts?\b/,
+    /\b(recent|latest|last) (payments?|entries)\b/,
+    /\bpayments? (received|made)\b/,
+    /\bstatement\b/,
+    /\bneft\b|\bupi\b|\bcheque\b|\brtgs\b/,
+  ],
+  payables: [
+    /\bpayables?\b/,
+    /\bwe owe\b|\bdo we owe\b|\bowe (to )?(suppliers|vendors)\b/,
+    /\bcreditors?\b/,
+    /\b(bills?|suppliers?|vendors?) (to pay|due)\b/,
+    /\bpay (to )?(suppliers|vendors)\b/,
+    /\bdue (this|next) week\b/,
+    /\bpayable\b/,
+  ],
+  purchases: [
+    /\bpurchases?\b|\bpurchased\b/,
+    /\bbought\b|\bbuy(ing)?\b/,
+    /\bvendors?\b/,
+    /\bsuppliers?\b/,
+    /\bprocure(ment)?\b/,
+  ],
+  gst: [
+    /\bgst\b/,
+    /\bgstr ?-?3b\b|\b3b\b/,
+    /\bgstr ?-?1\b/,
+    /\binput (tax )?credit\b|\bitc\b/,
+    /\boutput tax\b/,
+    /\bcgst\b|\bsgst\b|\bigst\b/,
+    /\btax (to pay|payable|liability|due)\b/,
+    /\bbharna\b|\bbharvanu\b/,
+  ],
+  gstr2b: [
+    /\b2b\b|\bgstr ?-?2b\b/,
+    /\breconcil/,
+    /\bmismatch(es)?\b|\bmatch(ing|ed)?\b/,
+    /\bmissing (bills|invoices)\b/,
+  ],
+  invoices: [
+    /\binvoices?\b/,
+    /\binv ?-?\d{3,4}\b/,
+    /\bbills? (raised|issued)\b/,
+    /\b(unpaid|pending|paid) (bills|invoices)\b/,
+    /\be-?way\b/,
+  ],
+  company: [
+    /\bcompany\b/,
+    /\bbranch(es)?\b/,
+    /\bfinancial year\b|\bfy\b/,
+    /\bas on\b|\bdata date\b|\bwhich date\b/,
+    /\babout (this|the) (demo|company|data)\b/,
+    /\bgstin\b|\bstate\b/,
+  ],
+  help: [
+    /\bhelp\b/,
+    /\bwhat can (you|i)\b/,
+    /\bwhat do you (know|do)\b/,
+    /^\s*(hi|hello|hey|namaste|namaskar|kem cho|good (morning|afternoon|evening))\b/,
+    /\bwho are you\b/,
+    /\bhow (do|does) (this|it|groniq|deltaiq) work\b/,
+  ],
   write_action: [],
-  forecast: [/\bforecast\b/, /\bpredict(ion)?\b/, /\bprojection\b|\bproject(ed)?\b/, /\bwill (we|i|it|sales|profit)\b/, /\bexpected?\b/, /\bnext (month|quarter|year)\b/],
-  out_of_scope: [/\bstock\b|\binventory\b|\bwarehouse\b|\bgodown\b/, /\bpayroll\b|\battendance\b|\bemployees?\b|\bstaff (list|count)\b/, /\bweather\b|\bcricket\b|\bnews\b/, /\bshare price\b|\bsensex\b|\bnifty\b|\bcrypto\b/, /\bloan\b|\bemi\b|\binterest rate\b/, /\bpassword\b|\blogin\b/],
+  forecast: [
+    /\bforecast\b/,
+    /\bpredict(ion)?\b/,
+    /\bprojection\b|\bproject(ed)?\b/,
+    /\bwill (we|i|it|sales|profit)\b/,
+    /\bexpected?\b/,
+    /\bnext (month|quarter|year)\b/,
+  ],
+  out_of_scope: [
+    /\bstock\b|\binventory\b|\bwarehouse\b|\bgodown\b/,
+    /\bpayroll\b|\battendance\b|\bemployees?\b|\bstaff (list|count)\b/,
+    /\bweather\b|\bcricket\b|\bnews\b/,
+    /\bshare price\b|\bsensex\b|\bnifty\b|\bcrypto\b/,
+    /\bloan\b|\bemi\b|\binterest rate\b/,
+    /\bpassword\b|\blogin\b/,
+  ],
 };
 
-const WEIGHT: Partial<Record<Intent, number>> = { cash_flow: 2, gstr2b: 1.6, overdue: 1.4, bank_transactions: 1.2, payables: 1.3, write_action: 3 };
+const WEIGHT: Partial<Record<Intent, number>> = {
+  cash_flow: 2,
+  gstr2b: 1.6,
+  overdue: 1.4,
+  bank_transactions: 1.2,
+  payables: 1.3,
+  write_action: 3,
+};
 
-const WRITE = /^\s*(please\s+|can you\s+|could you\s+|pls\s+)?(create|make|raise|post|delete|remove|edit|change|update|cancel|record|enter|add|approve|send|file|pay)\b/;
-const QUESTION_START = /^\s*(show|what|whats|which|how|list|give|tell|who|when|where|is|are|do|did|does|why|find|get)\b/;
+const WRITE =
+  /^\s*(please\s+|can you\s+|could you\s+|pls\s+)?(create|make|raise|post|delete|remove|edit|change|update|cancel|record|enter|add|approve|send|file|pay)\b/;
+const QUESTION_START =
+  /^\s*(show|what|whats|which|how|list|give|tell|who|when|where|is|are|do|did|does|why|find|get)\b/;
 
 export function parseQuestion(text: string): IQQuery {
   const t = normalise(text);
@@ -335,7 +512,8 @@ export function parseQuestion(text: string): IQQuery {
   else if (/\bother (expenses|costs)\b|\bmisc/.test(t)) q.expenseHead = "Other";
 
   if (/\b(received|receipts?|came in|incoming|inflow|credited|money in)\b/.test(t)) q.direction = "in";
-  else if (/\b(paid out|payments? made|went out|outgoing|outflow|debited|money out|we paid)\b/.test(t)) q.direction = "out";
+  else if (/\b(paid out|payments? made|went out|outgoing|outflow|debited|money out|we paid)\b/.test(t))
+    q.direction = "out";
 
   const top = /\btop ?(\d{1,2}|three|five|ten)\b/.exec(t);
   if (top) q.topN = { three: 3, five: 5, ten: 10 }[top[1] as "three"] ?? Number(top[1]);
@@ -357,11 +535,19 @@ export function parseQuestion(text: string): IQQuery {
 
   // Disambiguation rules.
   if (scores.has("cash_flow")) scores.delete("cash_bank");
-  if (scores.has("cash_bank") && (q.rank || q.months.length > 1 || /\btrend\b|\bmonth-?end\b|\bgrew\b|\bgrow(th)?\b/.test(t))) {
+  if (
+    scores.has("cash_bank") &&
+    (q.rank || q.months.length > 1 || /\btrend\b|\bmonth-?end\b|\bgrew\b|\bgrow(th)?\b/.test(t))
+  ) {
     bump("cash_flow", (scores.get("cash_bank") ?? 0) + 1);
     scores.delete("cash_bank");
   }
-  if (scores.has("gstr2b") && !/\b2b\b|\bgstr ?-?2b\b|\breconcil|\bitc\b|\bsupplier bills?\b|\bpurchase bills?\b/.test(t) && !scores.has("gst")) scores.delete("gstr2b");
+  if (
+    scores.has("gstr2b") &&
+    !/\b2b\b|\bgstr ?-?2b\b|\breconcil|\bitc\b|\bsupplier bills?\b|\bpurchase bills?\b/.test(t) &&
+    !scores.has("gst")
+  )
+    scores.delete("gstr2b");
   if (scores.has("gstr2b")) scores.delete("gst");
   if (q.invoice) bump("invoices", 5);
   if (q.customer && !scores.has("invoices") && !scores.has("sales")) bump("receivables", 2);
@@ -369,7 +555,8 @@ export function parseQuestion(text: string): IQQuery {
     bump("invoices", (scores.get("sales") ?? 0) + 1);
     scores.delete("sales");
   }
-  if (q.supplier) bump(scores.has("purchases") && !/\bowe\b|\bdue\b|\bpay(able)?\b/.test(t) ? "purchases" : "payables", 2);
+  if (q.supplier)
+    bump(scores.has("purchases") && !/\bowe\b|\bdue\b|\bpay(able)?\b/.test(t) ? "purchases" : "payables", 2);
   if (scores.has("purchases") && /\b(owe|due|pay|payable|creditors)\b/.test(t)) bump("payables", 2);
   if (/\bwe owe\b|\bdo we owe\b/.test(t)) {
     bump("payables", 3);
@@ -389,14 +576,36 @@ export function parseQuestion(text: string): IQQuery {
     scores.set("company", 0.5); // "Surat branch receivables" is about receivables.
   }
   if (scores.has("help") && scores.size > 1) scores.delete("help");
-  if (scores.has("out_of_scope") && [...scores.keys()].some((k) => k !== "out_of_scope" && k !== "help" && (scores.get(k) ?? 0) >= 2)) {
+  if (
+    scores.has("out_of_scope") &&
+    [...scores.keys()].some((k) => k !== "out_of_scope" && k !== "help" && (scores.get(k) ?? 0) >= 2)
+  ) {
     scores.delete("out_of_scope");
   }
   if (q.status && !scores.size && /\bbills?\b/.test(t)) bump("invoices", 1);
 
   let best: Intent = "unknown";
   let top_ = 0;
-  const order: Intent[] = ["write_action", "invoices", "gstr2b", "overdue", "receivables", "payables", "purchases", "cash_flow", "bank_transactions", "profit", "expenses", "sales", "gst", "cash_bank", "forecast", "company", "out_of_scope", "help"];
+  const order: Intent[] = [
+    "write_action",
+    "invoices",
+    "gstr2b",
+    "overdue",
+    "receivables",
+    "payables",
+    "purchases",
+    "cash_flow",
+    "bank_transactions",
+    "profit",
+    "expenses",
+    "sales",
+    "gst",
+    "cash_bank",
+    "forecast",
+    "company",
+    "out_of_scope",
+    "help",
+  ];
   for (const i of order) {
     const s = scores.get(i) ?? 0;
     if (s > top_) {

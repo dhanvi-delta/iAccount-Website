@@ -7,11 +7,11 @@ export function TopBar() {
     <div className="overflow-hidden border-b border-line bg-surface text-[13px] text-ink-600">
       <div className="flex h-9 w-full items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/free-demo" className="flex min-w-0 items-center gap-2 hover:text-brand-700">
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leaf-700 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent-400 px-2 py-0.5 text-[10px] font-bold tracking-wide text-night-950 uppercase">
             <Sparkles className="size-3" aria-hidden /> New
           </span>
           <span className="min-w-0 truncate">
-            Try the free demo of Delta iAccount + AI. No sign-up, dummy data.{" "}
+            Try the free demo of GroNiq. No sign-up, dummy data.{" "}
             <span className="font-semibold text-brand-700">Open it →</span>
           </span>
         </Link>

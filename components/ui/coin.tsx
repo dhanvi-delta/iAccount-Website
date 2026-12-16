@@ -7,7 +7,7 @@ const sizes = {
   xl: "size-20 text-3xl",
 };
 
-/** An embossed teal coin, like the ₹ and $ coins in the iAccount logo. */
+/** An embossed teal coin, like the ₹ and $ coins in the GroNiq logo. */
 export function Coin({
   children,
   size = "md",
@@ -19,7 +19,7 @@ export function Coin({
 }) {
   return (
     <span aria-hidden className={cn("coin shrink-0 font-bold", sizes[size], className)}>
-      <span className="drop-shadow-[0_1px_1px_rgb(3_31_30/0.35)]">{children}</span>
+      <span className="drop-shadow-[0_1px_1px_rgb(4_34_43/0.35)]">{children}</span>
     </span>
   );
 }

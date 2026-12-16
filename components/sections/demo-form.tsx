@@ -25,12 +25,12 @@ export function DemoForm({
         role="status"
         className={cn(
           "flex flex-col items-center rounded-3xl p-8 text-center",
-          night ? "bg-white/5 text-white" : "border border-leaf-200 bg-leaf-50 text-leaf-900",
+          night ? "bg-white/5 text-white" : "border border-brand-200 bg-brand-50 text-brand-900",
         )}
       >
-        <CheckCircle2 className={cn("size-10", night ? "text-mint-400" : "text-leaf-600")} aria-hidden />
+        <CheckCircle2 className={cn("size-10", night ? "text-sun-400" : "text-brand-600")} aria-hidden />
         <p className="mt-3 text-lg font-semibold">Request received</p>
-        <p className={cn("mt-1 text-sm", night ? "text-brand-100/80" : "text-leaf-800")}>{state.message}</p>
+        <p className={cn("mt-1 text-sm", night ? "text-brand-100/80" : "text-brand-800")}>{state.message}</p>
       </div>
     );
   }
@@ -106,8 +106,8 @@ export function DemoForm({
           className={cn(
             "inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 font-semibold transition disabled:opacity-70",
             night
-              ? "bg-mint-400 text-night-950 hover:bg-mint-300"
-              : "bg-linear-to-r from-brand-600 via-brand-600 to-leaf-600 text-white shadow-[0_8px_24px_-8px_rgb(14_127_126/0.6)]",
+              ? "bg-sun-400 text-night-950 hover:bg-sun-300"
+              : "bg-linear-to-r from-brand-600 via-brand-600 to-ocean-600 text-white shadow-[0_8px_24px_-8px_rgb(11_125_137/0.6)]",
           )}
         >
           {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
@@ -143,7 +143,7 @@ function Field({
     <div>
       <label htmlFor={id} className={cn("text-sm font-medium", night ? "text-brand-100" : "text-ink-700")}>
         {label}
-        {required && <span className={night ? "text-mint-400" : "text-brand-600"}> *</span>}
+        {required && <span className={night ? "text-sun-400" : "text-brand-600"}> *</span>}
       </label>
       <input
         id={id}
@@ -156,7 +156,7 @@ function Field({
         className={cn(
           "mt-1.5 h-11 w-full rounded-xl border px-3.5 text-sm outline-none focus:ring-2",
           night
-            ? "border-white/15 bg-white/10 text-white placeholder:text-brand-100/40 focus:border-mint-400 focus:ring-mint-400/20"
+            ? "border-white/15 bg-white/10 text-white placeholder:text-brand-100/40 focus:border-sun-400 focus:ring-sun-400/20"
             : "border-line bg-white text-ink-900 focus:border-brand-500 focus:ring-brand-100",
           error && "border-rose-400",
         )}

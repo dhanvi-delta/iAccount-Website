@@ -84,7 +84,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
               <Eyebrow icon={icons[ind.icon]}>{ind.name}</Eyebrow>
             </div>
             <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
-              iAccount for <span className="text-gradient">{ind.name}</span>
+              GroNiq for <span className="text-gradient">{ind.name}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-600">{ind.intro}</p>
             <p className="mt-4 max-w-xl font-semibold text-ink-900">{ind.line}</p>
@@ -108,11 +108,11 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
             </ul>
           </div>
           <div>
-            <SectionHeading align="left" eyebrow="With iAccount" title="What changes" />
+            <SectionHeading align="left" eyebrow="With GroNiq" title="What changes" />
             <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {ind.solves.map((s) => (
                 <li key={s.title} className="fold rounded-3xl border border-line bg-white p-5">
-                  <Check className="size-5 text-leaf-600" aria-hidden />
+                  <Check className="size-5 text-accent-600" aria-hidden />
                   <p className="mt-3 font-semibold text-ink-900">{s.title}</p>
                   <p className="mt-1 text-sm text-ink-600">{s.text}</p>
                 </li>

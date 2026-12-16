@@ -44,7 +44,7 @@ export function PageHero({
       {night && (
         <div
           aria-hidden
-          className="absolute -top-40 left-1/3 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.28),transparent)]"
+          className="absolute -top-40 left-1/3 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.28),transparent)]"
         />
       )}
       <Container className="relative py-12 md:py-20">
@@ -105,13 +105,13 @@ export function ProductBento() {
           key={t.id}
           href={`/features#${t.id}`}
           className={cn(
-            "fold group flex flex-col rounded-3xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(14_127_126/0.5)]",
+            "fold group flex flex-col rounded-3xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(11_125_137/0.5)]",
             t.span,
           )}
         >
           <p className="text-lg font-semibold text-ink-900">{t.title}</p>
           <p className="mt-1 text-sm text-ink-600">{t.text}</p>
-          <AppWindow title="iAccount" className="mt-4 flex-1" bodyClass="h-full">
+          <AppWindow title="GroNiq" className="mt-4 flex-1" bodyClass="h-full">
             {t.ui}
           </AppWindow>
           <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
@@ -130,7 +130,7 @@ export function ProductBento() {
               "Audit log and ledger audit",
             ].map((x) => (
               <li key={x} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-leaf-600" aria-hidden /> {x}
+                <Check className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden /> {x}
               </li>
             ))}
           </ul>
@@ -153,7 +153,7 @@ export function IndustriesGrid() {
           <li key={i.slug}>
             <Link
               href={`/industries/${i.slug}`}
-              className="fold group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:shadow-[0_20px_40px_-28px_rgb(14_127_126/0.5)]"
+              className="fold group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:shadow-[0_20px_40px_-28px_rgb(11_125_137/0.5)]"
             >
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
                 <Icon className="size-6" aria-hidden />
@@ -302,7 +302,7 @@ export function FaqSection({
             )}
             <div className="fold mt-8 rounded-3xl border border-line bg-brand-50/60 p-6">
               <p className="font-semibold text-ink-900">Still have a question?</p>
-              <p className="mt-1 text-sm text-ink-600">Talk to the Delta team that builds and supports iAccount.</p>
+              <p className="mt-1 text-sm text-ink-600">Talk to the Delta team that builds and supports GroNiq.</p>
               <div className="mt-4 grid gap-2">
                 <a
                   href={site.phoneHref}
@@ -319,7 +319,7 @@ export function FaqSection({
                   <MessageCircle className="size-4 text-brand-600" aria-hidden /> WhatsApp us
                 </a>
                 <OpenDeltaIQButton className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-ink-900 hover:text-brand-700">
-                  <Sparkles className="size-4 text-leaf-600" aria-hidden /> Ask DeltaIQ (Alt+K)
+                  <Sparkles className="size-4 text-accent-600" aria-hidden /> Ask GroNiq AI (Alt+K)
                 </OpenDeltaIQButton>
               </div>
             </div>
@@ -364,7 +364,7 @@ export function FaqList({ faqs, night, openFirst }: { faqs: Faq[]; night?: boole
             <Plus
               className={cn(
                 "size-5 shrink-0 transition-transform group-open:rotate-45",
-                night ? "text-mint-400" : "text-brand-600",
+                night ? "text-sun-400" : "text-brand-600",
               )}
               aria-hidden
             />
@@ -379,7 +379,7 @@ export function FaqList({ faqs, night, openFirst }: { faqs: Faq[]; night?: boole
 /* ---------- Final CTA (Intelligence mode) ---------- */
 export function CtaBand({
   title = "See your own numbers answer back.",
-  lead = "Book a free demo. We'll show iAccount and DeltaIQ on a company like yours, in English, Hindi or Gujarati.",
+  lead = "Book a free demo. We'll show GroNiq and its AI on a company like yours, in English, Hindi or Gujarati.",
   source = "cta-band",
 }: {
   title?: string;
@@ -411,8 +411,8 @@ export function CtaBand({
             >
               WhatsApp {site.whatsapp}
             </a>
-            <OpenDeltaIQButton className="inline-flex items-center gap-2 rounded-full border border-mint-400/40 px-4 py-2 font-semibold text-mint-300 hover:bg-mint-400/10">
-              Try DeltaIQ{" "}
+            <OpenDeltaIQButton className="inline-flex items-center gap-2 rounded-full border border-sun-400/40 px-4 py-2 font-semibold text-sun-300 hover:bg-sun-400/10">
+              Try GroNiq AI{" "}
               <Keycap size="sm" className="border-white/20 border-b-white/30 bg-white/10 text-white">
                 Alt+K
               </Keycap>

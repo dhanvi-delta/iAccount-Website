@@ -1,7 +1,7 @@
 import type { IconName } from "@/lib/icons";
 
 /**
- * Every feature here exists in iAccount (Delta iERP 2.0, checked Dec 2026).
+ * Every feature here exists in GroNiq (Delta iERP 2.0, checked Dec 2026).
  * Do not add features that the product does not have.
  */
 export type FeatureGroup = {
@@ -21,7 +21,7 @@ export const featureGroups: FeatureGroup[] = [
     short: "Money, parties and profit on one screen",
     icon: "LayoutDashboard",
     summary:
-      "Open iAccount and see where the money is: cash and bank, who owes you, who you owe, your GST position, sales, expenses, gross and net profit. Every card links to the report behind it.",
+      "Open GroNiq and see where the money is: cash and bank, who owes you, who you owe, your GST position, sales, expenses, gross and net profit. Every card links to the report behind it.",
     bullets: [
       "“Needs attention” panel flags problems in plain words, like a Balance Sheet that does not tally",
       "Insights: Profit Bridge, Expense Map, Concentration, Heatmaps and Books Activity",
@@ -58,7 +58,7 @@ export const featureGroups: FeatureGroup[] = [
     short: "Returns, reconciliation and TDS, built in",
     icon: "Landmark",
     summary:
-      "GSTR-1 and GSTR-3B straight from your books. Upload GSTR-2B from the portal and iAccount matches it against your purchase bills. TDS reports, RCM register and MSME supplier payments are ready when you need them.",
+      "GSTR-1 and GSTR-3B straight from your books. Upload GSTR-2B from the portal and GroNiq matches it against your purchase bills. TDS reports, RCM register and MSME supplier payments are ready when you need them.",
     bullets: [
       "GSTR-1, GSTR-3B and GSTR-2B reconciliation",
       "E-way bill details on every invoice that needs one",

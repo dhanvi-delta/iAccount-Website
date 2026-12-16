@@ -9,7 +9,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Book a free demo",
   description:
-    "See iAccount and DeltaIQ on a company like yours. Free demo in English, Hindi or Gujarati with Delta Infosoft's team.",
+    "See GroNiq and its AI on a company like yours. Free demo in English, Hindi or Gujarati with Delta Infosoft's team.",
   path: "/demo",
 });
 
@@ -21,7 +21,7 @@ export default function DemoPage() {
         <div>
           <Eyebrow>Free demo</Eyebrow>
           <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-ink-900 sm:text-5xl">
-            See iAccount + DeltaIQ <span className="text-gradient">on a business like yours.</span>
+            See GroNiq + AI <span className="text-gradient">on a business like yours.</span>
           </h1>
           <p className="mt-5 text-lg text-ink-600">
             A live walkthrough with Delta&apos;s team, in English, Hindi or Gujarati. Bring your questions, and your
@@ -37,7 +37,7 @@ export default function DemoPage() {
               {
                 icon: MonitorPlay,
                 t: "Live demo",
-                d: "iAccount and DeltaIQ on sample data close to your industry. Ask anything.",
+                d: "GroNiq and its AI on sample data close to your industry. Ask anything.",
               },
               { icon: CalendarCheck, t: "Clear plan & quote", d: "Modules, migration and a timeline, in writing." },
             ].map(({ icon: Icon, t, d }, i) => (

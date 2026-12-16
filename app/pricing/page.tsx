@@ -12,7 +12,7 @@ import Link from "next/link";
 export const metadata = pageMeta({
   title: "Pricing",
   description:
-    "iAccount pricing is tailored to your business: users, companies and the Delta modules you need. Implementation, migration, training and support from Delta's own team.",
+    "GroNiq pricing is tailored to your business: users, companies and the Delta modules you need. Implementation, migration, training and support from Delta's own team.",
   path: "/pricing",
 });
 
@@ -52,7 +52,7 @@ export default function PricingPage() {
                 className={cn(
                   "relative flex flex-col rounded-3xl border p-7",
                   p.featured
-                    ? "border-brand-500 bg-white shadow-[0_30px_60px_-30px_rgb(14_127_126/0.6)]"
+                    ? "border-brand-500 bg-white shadow-[0_30px_60px_-30px_rgb(11_125_137/0.6)]"
                     : "border-line bg-white",
                 )}
               >
@@ -68,7 +68,7 @@ export default function PricingPage() {
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.items.map((i) => (
                     <li key={i} className="flex gap-2.5 text-sm text-ink-700">
-                      <Check className="mt-0.5 size-4 shrink-0 text-leaf-600" aria-hidden /> {i}
+                      <Check className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden /> {i}
                     </li>
                   ))}
                 </ul>

@@ -2,13 +2,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Delta iAccount + AI: your accounts, now with answers";
+export const alt = "GroNiq: Accounts + AI. GST-ready books with AI built in.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OgImage() {
-  const mark = await readFile(join(process.cwd(), "public/brand/iaccount-mark.png"));
-  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
+  const logo = await readFile(join(process.cwd(), "public/brand/groniq-mark.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   return new ImageResponse(
     <div
@@ -17,20 +17,19 @@ export default async function OgImage() {
         height: "100%",
         display: "flex",
         padding: "72px",
-        background: "linear-gradient(135deg, #031f1e 0%, #062d2c 55%, #0b6968 100%)",
+        background: "linear-gradient(135deg, #04222b 0%, #062f3a 55%, #0a6872 100%)",
         color: "white",
         fontFamily: "sans-serif",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 14, fontSize: 40, fontWeight: 700 }}>
-          <span style={{ color: "#b3b3b3" }}>Delta</span>
-          <span style={{ color: "#52c0c2" }}>iAccount</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 44, fontWeight: 700 }}>
+          <span style={{ color: "#3dbab8" }}>GroNiq</span>
           <span
             style={{
               fontSize: 20,
-              background: "#4e9634",
-              color: "white",
+              background: "#f8b030",
+              color: "#04222b",
               padding: "4px 10px",
               borderRadius: 8,
             }}
@@ -39,17 +38,17 @@ export default async function OgImage() {
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 74, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>Books by iAccount.</div>
-          <div style={{ fontSize: 74, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, color: "#9dcf80" }}>
-            Answers by AI.
+          <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>Accounts kept right.</div>
+          <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, color: "#ffd27a" }}>
+            AI that helps you grow.
           </div>
-          <div style={{ marginTop: 26, fontSize: 28, color: "#d4f2f1", opacity: 0.85 }}>
-            GST-ready accounting with DeltaIQ, the AI that shows its work.
+          <div style={{ marginTop: 26, fontSize: 28, color: "#d3f1ef", opacity: 0.85 }}>
+            GST-ready accounting for Indian businesses, with answers you can check.
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 22, color: "#a9e4e3" }}>A product of Delta Infosoft · Ahmedabad</div>
+        <div style={{ display: "flex", fontSize: 22, color: "#a7e3e0" }}>groniq.ai · A product of Delta Infosoft</div>
       </div>
-      <img src={markSrc} width={300} height={348} alt="" style={{ alignSelf: "center", marginLeft: 40 }} />
+      <img src={logoSrc} width={340} height={304} alt="" style={{ alignSelf: "center", marginLeft: 40 }} />
     </div>,
     size,
   );

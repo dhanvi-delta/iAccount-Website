@@ -4,6 +4,7 @@ import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, FaqSection, GoLiveSteps, IndustriesGrid, ProductBento, Proof } from "@/components/sections/blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
 import { AiEquation } from "@/components/sections/ai-blocks";
+import { GrowthShield } from "@/components/sections/growth-shield";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { StatsBand } from "@/components/sections/stats-band";
@@ -14,82 +15,123 @@ import { homeFaqGroups } from "@/content/faqs";
 export default function Home() {
   return (
     <>
-      {/* 1 · Hero: the headline, an ask bar that really answers, and the product film */}
+      {/* 1 · Hero: the GroNiq mark come to life (shield, check, growth arrow), an ask bar that really answers, and the film */}
       <section className="relative overflow-hidden bg-night-950 text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 left-1/2 size-[52rem] -translate-x-1/2 animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(26_171_171/0.35),transparent)]" />
-          <div className="absolute top-[38rem] -left-40 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(103_173_76/0.22),transparent)]" />
-          <div className="absolute top-[30rem] -right-40 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(82_192_194/0.2),transparent)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+          <div className="absolute -top-56 -left-40 size-[48rem] animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.32),transparent)]" />
+          <div className="absolute -top-24 right-[-10%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(36_156_192/0.25),transparent)]" />
+          <div className="absolute top-[34rem] left-1/3 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(248_176_48/0.14),transparent)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
+          {/* The growth arrow from the mark, sweeping up behind the whole hero */}
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[52rem] w-full">
+            <defs>
+              <linearGradient id="hero-grow" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#18a8a8" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#18a8a8" stopOpacity="0.16" />
+                <stop offset="1" stopColor="#249cc0" stopOpacity="0.28" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M-80 880 C 420 860, 980 640, 1350 120 L 1384 150 C 1010 680, 440 900, -80 905 Z"
+              fill="url(#hero-grow)"
+            />
+            <path d="M1300 92 L 1438 40 L 1414 186 Z" fill="#249cc0" fillOpacity="0.28" />
+          </svg>
         </div>
-        <Container className="relative pt-14 pb-12 md:pt-20 md:pb-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <Eyebrow night>Delta iAccount + AI</Eyebrow>
-            <h1 className="mt-6 text-5xl leading-[1.02] font-bold tracking-[-0.04em] text-balance sm:text-6xl lg:text-[5.25rem]">
-              Accounting software that{" "}
-              <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10 text-gradient-night">answers back.</span>
+
+        <Container className="relative pt-12 pb-12 md:pt-16 md:pb-16">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6">
+            <div>
+              <Eyebrow night>GroNiq · Accounts + AI</Eyebrow>
+              <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[3.4rem] lg:text-[3.2rem] xl:text-[3.9rem]">
+                <span className="lg:whitespace-nowrap">Accounts kept right</span>
                 <svg
                   aria-hidden
-                  viewBox="0 0 300 24"
-                  preserveAspectRatio="none"
-                  className="absolute -bottom-2 left-0 h-[0.28em] w-full"
+                  viewBox="0 0 48 40"
+                  className="ml-2 inline-block h-[0.72em] w-[0.86em] -translate-y-[0.06em] align-baseline"
                 >
                   <path
-                    d="M4 16 C 70 5, 160 4, 296 12"
+                    d="M6 22 L 18 33 L 42 7"
                     fill="none"
-                    stroke="#8fcb6e"
+                    stroke="#f8b030"
                     strokeWidth="7"
                     strokeLinecap="round"
+                    strokeLinejoin="round"
                     pathLength={1}
                     strokeDasharray="1"
                     strokeDashoffset="1"
                     className="animate-draw"
+                    style={{ animationDelay: "0.6s", animationDuration: "0.6s" }}
                   />
                 </svg>
-              </span>
-            </h1>
-            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
-              GST-ready books for Indian businesses, with{" "}
-              <strong className="font-semibold text-white">DeltaIQ AI</strong> built in. Ask in plain words and get the
-              figure, a chart and the report behind it, calculated from your books and never guessed.
-            </p>
-            <div className="mt-9">
-              <Island>
-                <HeroAsk />
-              </Island>
+                <br />
+                <span className="text-gradient-night lg:whitespace-nowrap">AI that helps you grow</span>
+                <svg
+                  aria-hidden
+                  viewBox="0 0 48 48"
+                  className="ml-2 inline-block h-[0.7em] w-[0.7em] -translate-y-[0.04em] align-baseline"
+                >
+                  <path
+                    d="M8 40 L 40 8 M 18 8 H 40 V 30"
+                    fill="none"
+                    stroke="#ffd27a"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    pathLength={1}
+                    strokeDasharray="1"
+                    strokeDashoffset="1"
+                    className="animate-draw"
+                    style={{ animationDelay: "1.1s", animationDuration: "0.7s" }}
+                  />
+                </svg>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
+                <strong className="font-semibold text-white">GroNiq</strong> is GST-ready accounting for Indian
+                businesses, with AI built in. Ask your books anything in plain words and get the figure, a chart and the
+                report behind it: calculated from your books, never guessed.
+              </p>
+              <div className="mt-8">
+                <Island>
+                  <HeroAsk align="left" />
+                </Island>
+              </div>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink href="/demo" size="lg">
+                  Book a live demo <ArrowRight className="size-4" aria-hidden />
+                </ButtonLink>
+                <ButtonLink href="/free-demo" size="lg" variant="nightGhost">
+                  Try the free demo
+                </ButtonLink>
+                <a
+                  href="#product-film"
+                  className="inline-flex h-12 items-center gap-2 px-2 font-semibold text-sun-300 hover:text-sun-400"
+                >
+                  <PlayCircle className="size-5" aria-hidden /> Watch the film
+                </a>
+              </div>
+              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-100/75">
+                {[
+                  "GST, e-way bill & TDS ready",
+                  "Keyboard-first like you're used to",
+                  "Made & supported in Ahmedabad",
+                ].map((t) => (
+                  <li key={t} className="flex items-center gap-2">
+                    <Check className="size-4 text-sun-400" aria-hidden /> {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/demo" size="lg">
-                Book a live demo <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/free-demo" size="lg" variant="nightGhost">
-                Try the free demo
-              </ButtonLink>
-              <a
-                href="#product-film"
-                className="inline-flex h-12 items-center gap-2 px-3 font-semibold text-mint-300 hover:text-mint-400"
-              >
-                <PlayCircle className="size-5" aria-hidden /> Watch the 50-second film
-              </a>
-            </div>
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-brand-100/75">
-              {[
-                "GST, e-way bill & TDS ready",
-                "Keyboard-first like you're used to",
-                "Made & supported in Ahmedabad",
-              ].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Check className="size-4 text-mint-400" aria-hidden /> {t}
-                </li>
-              ))}
-            </ul>
+            <GrowthShield />
           </div>
 
-          <div id="product-film" className="relative mx-auto mt-14 max-w-6xl scroll-mt-24">
+          <div id="product-film" className="relative mx-auto mt-16 max-w-6xl scroll-mt-24">
+            <p className="mb-4 text-center text-sm font-semibold tracking-[0.16em] text-sun-300 uppercase">
+              See GroNiq in 50 seconds
+            </p>
             <div
               aria-hidden
-              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(26_171_171/0.35),transparent)] blur-2xl"
+              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.35),transparent)] blur-2xl"
             />
             <div className="relative">
               <LazyDemo
@@ -117,13 +159,13 @@ export default function Home() {
       <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="iAccount + AI"
+            eyebrow="GroNiq + AI"
             title={
               <>
-                Books by iAccount. <span className="text-gradient">Answers by AI.</span>
+                Books by GroNiq. <span className="text-gradient">Answers by AI.</span>
               </>
             }
-            lead="Delta iAccount keeps your books right. DeltaIQ, the AI inside it, reads them for you and answers in seconds, with the proof attached."
+            lead="GroNiq keeps your books right. GroNiq AI, the AI inside it, reads them for you and answers in seconds, with the proof attached."
           />
           <div className="mt-12">
             <AiEquation />
@@ -131,7 +173,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 3 · Bahi-khata to DeltaIQ */}
+      {/* 3 · Bahi-khata to GroNiq AI */}
       <section className="py-12 md:py-20">
         <Container>
           <SectionHeading
@@ -142,7 +184,7 @@ export default function Home() {
                 <br className="hidden sm:block" /> <span className="text-gradient">Yours can take the last step.</span>
               </>
             }
-            lead="Every generation made accounting faster. iAccount + DeltaIQ makes it answer back."
+            lead="Every generation made accounting faster. GroNiq makes it answer back."
           />
           <div className="mt-12">
             <LazyDemo name="timeline" placeholder="min-h-[1200px] sm:min-h-[600px] lg:min-h-[320px]" />
@@ -150,19 +192,19 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 4 · Meet DeltaIQ (Intelligence mode) */}
+      {/* 4 · Meet GroNiq AI (Intelligence mode) */}
       <IntelligencePanel id="deltaiq">
         <Container className="py-12 md:py-20">
           <SectionHeading
             night
-            eyebrow="Meet DeltaIQ"
+            eyebrow="Meet GroNiq AI"
             title={
               <>
                 Ask your books anything.{" "}
                 <span className="text-gradient-night">Get the answer, the chart and the proof.</span>
               </>
             }
-            lead="DeltaIQ lives inside iAccount. Press Alt+K on any screen and ask the way you'd ask your accountant: typed or spoken, in your own words."
+            lead="GroNiq AI lives inside GroNiq. Press Alt+K on any screen and ask the way you'd ask your accountant: typed or spoken, in your own words."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
@@ -183,7 +225,7 @@ export default function Home() {
               },
             ].map(({ icon: Icon, t, d }) => (
               <div key={t} className="fold rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                <span className="grid size-11 place-items-center rounded-2xl bg-mint-400/15 text-mint-300">
+                <span className="grid size-11 place-items-center rounded-2xl bg-sun-400/15 text-sun-300">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <p className="mt-4 text-lg font-semibold text-white">{t}</p>
@@ -192,8 +234,8 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-10">
-            <p className="mb-5 text-sm font-semibold tracking-[0.14em] text-mint-300 uppercase">
-              Pick your role. Pick a question. Watch DeltaIQ answer.
+            <p className="mb-5 text-sm font-semibold tracking-[0.14em] text-sun-300 uppercase">
+              Pick your role. Pick a question. Watch GroNiq AI answer.
             </p>
             <LazyDemo name="askLibrary" placeholder="min-h-[1270px] md:min-h-[1100px] lg:min-h-[650px]" />
           </div>
@@ -209,10 +251,10 @@ export default function Home() {
               eyebrow="Tour guide"
               title={
                 <>
-                  New to iAccount? <span className="text-gradient">Take the 45-second tour.</span>
+                  New to GroNiq? <span className="text-gradient">Take the 45-second tour.</span>
                 </>
               }
-              lead="Six steps through the Free demo: pick a period and a branch, open any number, raise a GST invoice, check the return and ask DeltaIQ. Then try each step yourself."
+              lead="Six steps through the Free demo: pick a period and a branch, open any number, raise a GST invoice, check the return and ask GroNiq AI. Then try each step yourself."
             />
             <ol className="mt-7 grid grid-cols-2 gap-2 text-sm">
               {[
@@ -221,7 +263,7 @@ export default function Home() {
                 "Click any number",
                 "Raise an invoice",
                 "Check GST",
-                "Ask DeltaIQ",
+                "Ask GroNiq AI",
               ].map((x, i) => (
                 <li
                   key={x}
@@ -254,7 +296,7 @@ export default function Home() {
             eyebrow="Plan finder"
             title={
               <>
-                Find your iAccount setup <span className="text-gradient">in 30 seconds.</span>
+                Find your GroNiq setup <span className="text-gradient">in 30 seconds.</span>
               </>
             }
             lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then get a demo built around it."
@@ -290,7 +332,7 @@ export default function Home() {
                 Watch a sale <span className="text-gradient">post itself.</span>
               </>
             }
-            lead="Raise one invoice. iAccount writes the entries, moves the trial balance and updates every report. Debit equals credit, every time."
+            lead="Raise one invoice. GroNiq writes the entries, moves the trial balance and updates every report. Debit equals credit, every time."
           />
           <div className="mt-12">
             <LazyDemo name="ledger" placeholder="min-h-[920px] md:min-h-[830px] lg:min-h-[470px]" />
@@ -304,7 +346,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Keyboard-first"
             title="Built for people who never touch the mouse."
-            lead="Your accountants already think in F-keys. iAccount keeps that speed and adds a modern screen behind every key."
+            lead="Your accountants already think in F-keys. GroNiq keeps that speed and adds a modern screen behind every key."
           />
           <div className="mt-12">
             <LazyDemo name="keyboard" placeholder="min-h-[780px] lg:min-h-[440px]" />
@@ -319,7 +361,7 @@ export default function Home() {
             <SectionHeading
               align="left"
               eyebrow="GST & TDS"
-              title="Upload GSTR-2B. iAccount does the matching."
+              title="Upload GSTR-2B. GroNiq does the matching."
               lead="Download the JSON from the GST portal, upload it, and see which supplier bills match, which differ and which are missing, before you claim credit."
             />
             <ul className="mt-8 grid grid-cols-2 gap-2.5 text-sm">
@@ -339,7 +381,7 @@ export default function Home() {
               ))}
             </ul>
             <ButtonLink href="/gst-tds" variant="secondary" className="mt-8">
-              GST & TDS in iAccount <ArrowRight className="size-4" aria-hidden />
+              GST & TDS in GroNiq <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>
           <LazyDemo name="gstr2b" placeholder="min-h-[1260px] sm:min-h-[745px]" />
@@ -389,7 +431,7 @@ export default function Home() {
         <Container>
           <SectionHeading
             eyebrow="Works alone. Better together."
-            title="iAccount at the centre of Delta iERP."
+            title="GroNiq at the centre of Delta iERP."
             lead="Start with accounts. Add Inventory, Gate, Vendor Portal or PPC later, without migrating. Everything lands in the same books."
           />
           <div className="mt-10">
@@ -404,7 +446,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Industries"
             title="Shaped by 15 years of Indian shop floors and sites."
-            lead="Delta has built software for manufacturers, contractors and distributors since 2010. iAccount carries that knowledge."
+            lead="Delta has built software for manufacturers, contractors and distributors since 2010. GroNiq carries that knowledge."
           />
           <div className="mt-10">
             <IndustriesGrid />
@@ -451,10 +493,7 @@ export default function Home() {
       </section>
 
       {/* 17 · FAQ */}
-      <FaqSection
-        groups={homeFaqGroups}
-        lead="Everything people ask us about Delta iAccount and DeltaIQ, in one place."
-      />
+      <FaqSection groups={homeFaqGroups} lead="Everything people ask us about GroNiq and its AI, in one place." />
 
       {/* 18 · CTA */}
       <CtaBand source="home" />

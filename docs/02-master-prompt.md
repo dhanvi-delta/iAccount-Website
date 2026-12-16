@@ -1,5 +1,7 @@
 # Master Prompt: iAccount + AI Website (Next.js)
 
+> **Note (Dec 2026):** iAccount has been renamed **GroNiq** (groniq.ai, "Accounts + AI"), and the site now calls the AI assistant **GroNiq AI**. This document is kept as written at the time.
+
 > **How to use this file:** copy everything below the line into Claude Code, or any AI coding agent, opened in the folder where the website should live. The prompt is self-contained: it includes the brand, the real product facts, the creative direction, the tech stack, every page and the acceptance checks. Sections marked **TODO (owner)** need an answer from Delta Infosoft before launch; the agent must leave a visible placeholder for them, not invent an answer.
 >
 > Demo login credentials are deliberately **not** in this file. Give them to the agent in chat only if it needs to look at the live product.

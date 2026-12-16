@@ -16,7 +16,7 @@ export function useDeltaIQ() {
 }
 
 /**
- * Mirrors the product: Alt+K (or the floating pill) opens DeltaIQ on any page.
+ * Mirrors the product: Alt+K (or the floating pill) opens GroNiq AI on any page.
  */
 export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false);
@@ -63,13 +63,15 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => open()}
-            className="fixed bottom-5 left-5 z-40 inline-flex size-13 items-center justify-center gap-2 rounded-full bg-leaf-700 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgb(63_125_41/0.8)] transition hover:bg-leaf-800 sm:size-auto sm:py-2.5 sm:pr-3 sm:pl-4"
+            className="fixed bottom-5 left-5 z-40 inline-flex size-13 items-center justify-center gap-2 rounded-full bg-accent-400 text-sm font-semibold text-night-950 shadow-[0_12px_32px_-10px_rgb(242_154_18/0.8)] transition hover:bg-accent-300 sm:size-auto sm:py-2.5 sm:pr-3 sm:pl-4"
             aria-haspopup="dialog"
-            aria-label="Ask DeltaIQ"
+            aria-label="Ask GroNiq AI"
           >
             <Sparkles className="size-5 sm:size-4" aria-hidden />
-            <span className="hidden sm:inline">Ask DeltaIQ</span>
-            <span className="hidden rounded-md bg-white/20 px-1.5 py-0.5 font-mono text-[10px] sm:inline">Alt+K</span>
+            <span className="hidden sm:inline">Ask GroNiq AI</span>
+            <span className="hidden rounded-md bg-night-950/10 px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+              Alt+K
+            </span>
           </button>
 
           <AnimatePresence>
@@ -88,7 +90,7 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
                   key="panel"
                   role="dialog"
                   aria-modal="true"
-                  aria-label="DeltaIQ demo"
+                  aria-label="GroNiq AI demo"
                   className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
                   initial={{ x: "100%" }}
                   animate={{ x: 0 }}
@@ -97,14 +99,14 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
                 >
                   <div className="flex items-center justify-between border-b border-line px-4 py-3">
                     <p className="text-sm font-semibold text-ink-900">
-                      DeltaIQ demo <span className="font-normal text-ink-500">· press Esc to close</span>
+                      GroNiq AI demo <span className="font-normal text-ink-500">· press Esc to close</span>
                     </p>
                     <button
                       ref={closeRef}
                       type="button"
                       onClick={close}
                       className="grid size-8 place-items-center rounded-full text-ink-600 hover:bg-surface"
-                      aria-label="Close DeltaIQ"
+                      aria-label="Close GroNiq AI"
                     >
                       <X className="size-4" aria-hidden />
                     </button>
@@ -123,7 +125,7 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
                       onClick={close}
                       className="flex items-center justify-center rounded-full bg-linear-to-r from-brand-600 to-brand-500 py-2.5 text-sm font-semibold text-white"
                     >
-                      See DeltaIQ on your own numbers
+                      See GroNiq AI on your own numbers
                     </Link>
                   </div>
                 </m.div>

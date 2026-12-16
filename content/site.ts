@@ -3,14 +3,16 @@
  * Edit here; every page reads from this file.
  */
 export const site = {
-  name: "Delta iAccount",
-  fullName: "Delta iAccount + AI",
+  name: "GroNiq",
+  fullName: "GroNiq · Accounts + AI",
+  /** The AI assistant inside GroNiq. TODO (owner): confirm the name (the product earlier called it GroNiq AI). */
+  aiName: "GroNiq AI",
+  domain: "groniq.ai",
   company: "Delta Infosoft Pvt. Ltd.",
-  tagline: "Books by iAccount. Answers by AI.",
+  tagline: "Accounts + AI. Built to help you grow.",
   description:
-    "Delta iAccount is GST-ready accounting software for Indian businesses, with DeltaIQ AI built in. Ask your books in plain words and get the figure, a chart and the report behind it.",
-  // TODO (owner): confirm the production domain.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://iaccount.deltainfosoft.com",
+    "GroNiq is GST-ready accounting software for Indian businesses with AI built in. Ask your books in plain words and get the figure, a chart and the report behind it.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://groniq.ai",
   // TODO (owner): customer sign-in URL. The header hides "Sign in" while this is null.
   signInUrl: null as string | null,
   deltaUrl: "https://www.deltainfosoft.com",
@@ -20,7 +22,7 @@ export const site = {
   email: "info@deltainfosoft.com",
   whatsapp: "+91 84012 81010",
   whatsappHref:
-    "https://wa.me/918401281010?text=Hello%20Delta%20Infosoft%2C%20I%20would%20like%20a%20demo%20of%20iAccount.",
+    "https://wa.me/918401281010?text=Hello%20Delta%20Infosoft%2C%20I%20would%20like%20a%20demo%20of%20GroNiq.",
   stats: [
     { value: 400, suffix: "+", label: "Projects delivered" },
     { value: 250, suffix: "+", label: "Businesses served" },
@@ -58,7 +60,7 @@ export const site = {
     { name: "Odoo", role: "Implementation partner" },
     { name: "DoubleTick", role: "WhatsApp partner" },
   ],
-  /** Kinds of business iAccount is built for. No real client names: the site shows dummy data only. */
+  /** Kinds of business GroNiq is built for. No real client names: the site shows dummy data only. */
   builtFor: [
     "Pump makers",
     "Engineering works",
@@ -88,14 +90,13 @@ export const stories = [
   },
   {
     quote:
-      "Before my morning call I ask DeltaIQ who owes us money. I get the list, the past-due amount and the report behind it.",
+      "Before my morning call I ask GroNiq AI who owes us money. I get the list, the past-due amount and the report behind it.",
     role: "Owner",
     business: "Trading & distribution firm",
     initials: "OW",
   },
   {
-    quote:
-      "GSTR-2B matching shows the bills that differ before we claim credit, not after a notice arrives.",
+    quote: "GSTR-2B matching shows the bills that differ before we claim credit, not after a notice arrives.",
     role: "Tax consultant",
     business: "Engineering works",
     initials: "TC",
@@ -121,7 +122,7 @@ export const exampleResults = [
   {
     area: "Collections",
     before: "Overdue list made by hand every Friday",
-    after: "DeltaIQ names the 4 customers holding ₹12.49 lakh past due, any time",
+    after: "GroNiq AI names the 4 customers holding ₹12.49 lakh past due, any time",
   },
   {
     area: "Owner questions",
