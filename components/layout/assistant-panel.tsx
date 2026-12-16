@@ -110,11 +110,18 @@ export function AssistantPanel({
     return () => clearTimeout(t);
   }, [open]);
 
-  // Keep the newest message in view (not on the empty welcome screen).
+  // Bring the newest question to the top, so a long answer is read from its start
+  // (not on the empty welcome screen).
   useEffect(() => {
     if (messages.length === 0 && !thinking) return;
     const el = scrollRef.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+    if (!el) return;
+    const asked = el.querySelectorAll<HTMLElement>("[data-user-msg]");
+    const last = asked[asked.length - 1];
+    const top = last
+      ? el.scrollTop + last.getBoundingClientRect().top - el.getBoundingClientRect().top - 12
+      : el.scrollHeight;
+    el.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }, [messages, thinking, reduce]);
 
   const newChat = () => {
@@ -345,7 +352,7 @@ function Message({
 }) {
   if (msg.role === "user") {
     return (
-      <div className="flex justify-end">
+      <div data-user-msg className="flex justify-end">
         <p className="max-w-[85%] rounded-2xl rounded-br-md bg-white/[0.12] px-4 py-2.5 text-[15px]">{msg.text}</p>
       </div>
     );
