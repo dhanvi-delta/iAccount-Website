@@ -139,13 +139,13 @@ export function Header() {
             </a>
           )}
           <Link
-            href="/free-demo"
+            href="/sample-demo"
             className={buttonClass("secondary", "sm", "assistant-hide hidden md:inline-flex lg:hidden xl:inline-flex")}
           >
-            Free demo
+            Try sample demo
           </Link>
           <Link href="/demo" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
-            Book a demo
+            Book a live demo
           </Link>
           <button
             type="button"
@@ -235,7 +235,7 @@ export function Header() {
               <MobileGroup title="Company" items={companyMenu} onNavigate={() => setMobile(false)} />
               <div className="mt-2 space-y-1 border-t border-line pt-4">
                 {[
-                  { label: "Free demo", href: "/free-demo" },
+                  { label: "Sample demo", href: "/sample-demo" },
                   { label: "GroNiq AI", href: "/ai" },
                   { label: "GST & TDS", href: "/gst-tds" },
                   { label: "Pricing", href: "/pricing" },
@@ -257,7 +257,7 @@ export function Header() {
             </div>
             <div className="border-t border-line p-5">
               <Link href="/demo" onClick={() => setMobile(false)} className={buttonClass("primary", "lg", "w-full")}>
-                Book a free demo
+                Book a live demo
               </Link>
             </div>
           </m.div>

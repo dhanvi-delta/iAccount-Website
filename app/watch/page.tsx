@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Watch: product film and tour guide",
   description:
-    "Watch GroNiq in motion: a 50-second product film and a 45-second tour guide of the Free demo. Dummy data for an invented company.",
+    "Watch GroNiq in motion: a 50-second product film and a 45-second tour guide of the sample demo. Dummy data for an invented company.",
   path: "/watch",
 });
 
@@ -21,7 +21,7 @@ export default function WatchPage() {
             GroNiq + AI, <span className="text-gradient">in motion.</span>
           </>
         }
-        lead="Two short films. The product film shows what GroNiq does; the tour guide shows how to use the Free demo. Every figure is dummy data for an invented company."
+        lead="Two short films. The product film shows what GroNiq does; the tour guide shows how to use the sample demo. Every figure is dummy data for an invented company."
       />
       <section className="pb-12 md:pb-20">
         <Container>

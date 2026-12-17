@@ -190,7 +190,7 @@ export default function AiPage() {
                 What would GroNiq AI do <span className="text-gradient">for your business?</span>
               </>
             }
-            lead="Answer four quick questions to see your GroNiq setup and the questions GroNiq AI would answer for you, then book a demo built around it."
+            lead="Answer four quick questions to see your GroNiq setup and the questions GroNiq AI would answer for you, then book a live demo built around it."
           />
           <div className="mt-10">
             <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />

@@ -4,7 +4,7 @@
  * website does not say. Edit the content files, not this one, where you can.
  */
 import { featureGroups } from "@/content/features";
-import { aiFaqs, freeDemoFaqs, gstFaqs, homeFaqGroups, pricingFaqs, switchFaqs, type Faq } from "@/content/faqs";
+import { aiFaqs, sampleDemoFaqs, gstFaqs, homeFaqGroups, pricingFaqs, switchFaqs, type Faq } from "@/content/faqs";
 import { industries } from "@/content/industries";
 import { plans } from "@/content/plans";
 import { site } from "@/content/site";
@@ -31,7 +31,7 @@ const L = {
   ai: { label: "Meet GroNiq AI", href: "/ai" },
   gst: { label: "GST & TDS", href: "/gst-tds" },
   pricing: { label: "Pricing", href: "/pricing" },
-  freeDemo: { label: "Open the free demo", href: "/free-demo" },
+  sampleDemo: { label: "Try sample demo", href: "/sample-demo" },
   book: { label: "Book a live demo", href: "/demo" },
   contact: { label: "Contact", href: "/contact" },
   switch: { label: "Switch to GroNiq", href: "/switch-to-groniq" },
@@ -54,7 +54,7 @@ const core: KBEntry[] = [
       "160+ reports, plus your own",
       "GroNiq AI on every screen (Alt+K), in English, Hindi or Gujarati",
     ],
-    links: [L.features, L.freeDemo],
+    links: [L.features, L.sampleDemo],
     keys: [
       "what is groniq",
       "about groniq",
@@ -73,7 +73,7 @@ const core: KBEntry[] = [
     id: "assistant",
     topic: "about",
     title: "What I can help with",
-    text: "Ask me anything about GroNiq: features, GST, GroNiq AI, pricing, industries, moving from Tally, implementation, the free demo or how to reach Delta. I can also answer questions about the books of the demo company, which uses dummy data.",
+    text: "Ask me anything about GroNiq: features, GST, GroNiq AI, pricing, industries, moving from Tally, implementation, the sample demo or how to reach Delta. I can also answer questions about the books of the demo company, which uses dummy data.",
     points: [
       "“Does GroNiq do GSTR-2B matching?”",
       "“How does pricing work?”",
@@ -93,7 +93,7 @@ const core: KBEntry[] = [
       "kem cho",
       "how does this work",
     ],
-    followUps: ["What is GroNiq?", "Which customers should we follow up for payment?", "How do I book a demo?"],
+    followUps: ["What is GroNiq?", "Which customers should we follow up for payment?", "How do I book a live demo?"],
   },
   {
     id: "features",
@@ -146,7 +146,7 @@ const core: KBEntry[] = [
       "budget",
       "per user",
     ],
-    followUps: ["Which plan suits a manufacturer?", "What does every quote include?", "How do I book a demo?"],
+    followUps: ["Which plan suits a manufacturer?", "What does every quote include?", "How do I book a live demo?"],
   },
   {
     id: "which-plan",
@@ -243,15 +243,17 @@ const core: KBEntry[] = [
       "customer care",
       "service team",
     ],
-    followUps: ["Where are your offices?", "How do I book a demo?"],
+    followUps: ["Where are your offices?", "How do I book a live demo?"],
   },
   {
-    id: "free-demo",
+    id: "sample-demo",
     topic: "demo",
-    title: "Try the free demo",
-    text: "The free demo is a working GroNiq dashboard for an invented company with dummy data. Click any number, switch period and branch, raise a GST invoice, check GST returns and ask GroNiq AI. No sign-up, and nothing you do is saved.",
-    links: [L.freeDemo, L.watch],
+    title: "Try the sample demo",
+    text: "The sample demo is a working GroNiq dashboard for an invented company with dummy data. Click any number, switch period and branch, raise a GST invoice, check GST returns and ask GroNiq AI. No sign-up, and nothing you do is saved.",
+    links: [L.sampleDemo, L.watch],
     keys: [
+      "sample demo",
+      "try sample demo",
       "free demo",
       "try",
       "trial",
@@ -270,10 +272,11 @@ const core: KBEntry[] = [
     id: "book-demo",
     topic: "demo",
     title: "Book a live demo",
-    text: `Book a free live demo and Delta's team will show GroNiq and its AI on a business like yours, in English, Hindi or Gujarati. Fill the short form, call ${site.phone} or WhatsApp ${site.whatsapp}.`,
+    text: `Book a live demo and Delta's team will show GroNiq and its AI on a business like yours, in English, Hindi or Gujarati. Fill the short form, call ${site.phone} or WhatsApp ${site.whatsapp}.`,
     links: [L.book, L.whatsapp, L.call],
     keys: [
       "book a demo",
+      "book a live demo",
       "book demo",
       "live demo",
       "demo",
@@ -317,7 +320,7 @@ const core: KBEntry[] = [
       "whatsapp number",
       "reach you",
     ],
-    followUps: ["How do I book a demo?", "Who makes GroNiq?"],
+    followUps: ["How do I book a live demo?", "Who makes GroNiq?"],
   },
   {
     id: "company",
@@ -452,16 +455,16 @@ const core: KBEntry[] = [
       "shortcuts",
       "f keys",
     ],
-    followUps: ["How do I book a demo?", "How does implementation work?"],
+    followUps: ["How do I book a live demo?", "How does implementation work?"],
   },
   {
     id: "films",
     topic: "demo",
     title: "Watch GroNiq",
-    text: "Two short films: a 50-second product film (record, comply, understand, ask, control) and a 45-second tour guide of the free demo. MP4 copies are on the Watch page.",
-    links: [L.watch, L.freeDemo],
+    text: "Two short films: a 50-second product film (record, comply, understand, ask, control) and a 45-second tour guide of the sample demo. MP4 copies are on the Watch page.",
+    links: [L.watch, L.sampleDemo],
     keys: ["video", "videos", "watch", "film", "films", "tour", "youtube", "walkthrough"],
-    followUps: ["Can I try it?", "How do I book a demo?"],
+    followUps: ["Can I try it?", "How do I book a live demo?"],
   },
 ];
 
@@ -605,7 +608,7 @@ const industryEntries: KBEntry[] = industries.map((i) => ({
       .filter((w) => w.length > 3),
     ...(INDUSTRY_KEYS[i.slug] ?? []),
   ],
-  followUps: ["Which plan suits us?", "How do I book a demo?"],
+  followUps: ["Which plan suits us?", "How do I book a live demo?"],
 }));
 
 const planEntries: KBEntry[] = plans.map((p, i) => ({
@@ -647,7 +650,7 @@ export const knowledge: KBEntry[] = [
   ...faqEntries(gstFaqs, "gst", "gst-faq", [L.gst]),
   ...faqEntries(pricingFaqs, "pricing", "pricing-faq", [L.pricing, L.book]),
   ...faqEntries(switchFaqs, "switch", "switch-faq", [L.switch]),
-  ...faqEntries(freeDemoFaqs, "demo", "free-demo-faq", [L.freeDemo]),
+  ...faqEntries(sampleDemoFaqs, "demo", "sample-demo-faq", [L.sampleDemo]),
 ];
 
 export { L as kbLinks };

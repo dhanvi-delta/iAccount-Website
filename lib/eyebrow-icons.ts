@@ -82,8 +82,9 @@ const EYEBROW_ICONS: Record<string, LucideIcon> = {
   "why it matters": Lightbulb,
   "from bahi-khata to ai": BookOpen,
   // Demos, films and leads
-  "free demo": MonitorPlay,
-  "free demo · no sign-up": MonitorPlay,
+  "sample demo": MonitorPlay,
+  "sample demo · no sign-up": MonitorPlay,
+  "live demo": CalendarCheck,
   "things to try": ListChecks,
   "from demo to your books": BookOpenCheck,
   "tour guide": Route,

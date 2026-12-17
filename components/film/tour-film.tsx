@@ -14,7 +14,7 @@ import { demoCompany, gstNov, months, monthlySales, type DemoInvoice } from "@/c
 import { answerQuestion } from "@/lib/deltaiq/answer";
 import { cn } from "@/lib/cn";
 
-/* The tour films a copy of the Free demo, using the Free demo's own figures. */
+/* The tour films a copy of the sample demo, using the sample demo's own figures. */
 
 const WX = 60; // window content origin on the stage
 const WY = 104;
@@ -103,7 +103,7 @@ function Mock({
   const ms = f.highlight.map((i) => months[i]);
   const max = Math.max(...monthlySales);
   return (
-    <AppWindow title="GroNiq · Free demo" style={{ left: WX, top: WY - 40, width: 1160, height: 580, ...style }}>
+    <AppWindow title="GroNiq · Sample demo" style={{ left: WX, top: WY - 40, width: 1160, height: 580, ...style }}>
       <div className="relative h-[540px] bg-surface/60 text-ink-900">
         {/* top bar */}
         <div className="absolute inset-x-0 top-0 h-14 border-b border-line bg-white">
@@ -346,7 +346,7 @@ function Intro(p: number) {
           style={pop(seg(p, 0, 0.3))}
         >
           <p className="text-[15px] font-semibold tracking-[0.2em] text-sun-300 uppercase">Tour guide</p>
-          <p className="mt-3 text-[50px] leading-tight font-bold">The Free demo in 45 seconds</p>
+          <p className="mt-3 text-[50px] leading-tight font-bold">The sample demo in 45 seconds</p>
           <p className="mt-3 text-[19px] text-white/70" style={rise(seg(p, 0.35, 0.6))}>
             Six steps · no sign-up · dummy data for an invented company
           </p>
@@ -647,11 +647,11 @@ function Outro(p: number) {
         Your turn.
       </p>
       <p className="mt-3 text-[22px] text-white/75" style={rise(seg(p, 0.2, 0.4))}>
-        Every click in this tour works in the Free demo.
+        Every click in this tour works in the sample demo.
       </p>
       <div className="mt-9 flex items-center gap-4" style={rise(seg(p, 0.35, 0.55))}>
         <span className="rounded-full bg-sun-400 px-8 py-4 text-[21px] font-bold text-night-950">
-          Open the Free demo
+          Try sample demo
         </span>
         <span className="text-[17px] text-white/60">No sign-up · nothing is saved</span>
       </div>
@@ -710,7 +710,7 @@ export function TourFilm({ className, autoPlay }: { className?: string; autoPlay
   return (
     <Film
       id="tour"
-      title="Tour guide: the Free demo in 45 seconds"
+      title="Tour guide: the sample demo in 45 seconds"
       scenes={tourScenes}
       className={className}
       autoPlay={autoPlay}

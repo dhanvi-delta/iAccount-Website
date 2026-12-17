@@ -880,7 +880,7 @@ export function ReportsView({ go }: Common) {
               className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
             >
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-              {note} is part of GroNiq. In this free demo, try Profit & loss, the ageing reports, GST or Cash flow.
+              {note} is part of GroNiq. In this sample demo, try Profit & loss, the ageing reports, GST or Cash flow.
             </p>
           )}
         </>

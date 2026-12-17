@@ -20,7 +20,7 @@ export function WatchFilms() {
         {
           key: "tour",
           title: "Tour guide",
-          sub: "How to use the Free demo, in 45 seconds",
+          sub: "How to use the sample demo, in 45 seconds",
           Film: TourFilm,
           scenes: tourScenes,
         },

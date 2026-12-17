@@ -129,7 +129,7 @@ export function pageContext(path: string): PageContext {
     return {
       label: ind.name,
       topic: "industries",
-      suggestions: [`How does GroNiq help ${ind.name.toLowerCase()}?`, "Which plan suits us?", "How do I book a demo?"],
+      suggestions: [`How does GroNiq help ${ind.name.toLowerCase()}?`, "Which plan suits us?", "How do I book a live demo?"],
     };
   }
   const map: [RegExp, PageContext][] = [
@@ -182,16 +182,16 @@ export function pageContext(path: string): PageContext {
       },
     ],
     [
-      /^\/free-demo/,
+      /^\/sample-demo/,
       {
-        label: "Free demo",
+        label: "Sample demo",
         topic: "demo",
         suggestions: ["Is this real data?", "Is anything I do saved?", "How much is past due in Surat?"],
       },
     ],
     [
       /^\/watch/,
-      { label: "Watch", topic: "demo", suggestions: ["What is GroNiq?", "Can I try it?", "How do I book a demo?"] },
+      { label: "Watch", topic: "demo", suggestions: ["What is GroNiq?", "Can I try it?", "How do I book a live demo?"] },
     ],
     [
       /^\/industries/,
@@ -201,7 +201,7 @@ export function pageContext(path: string): PageContext {
         suggestions: [
           "Which industries is GroNiq for?",
           "How does GroNiq help a pump manufacturer?",
-          "How do I book a demo?",
+          "How do I book a live demo?",
         ],
       },
     ],
@@ -226,15 +226,15 @@ export function pageContext(path: string): PageContext {
       {
         label: "About",
         topic: "company",
-        suggestions: ["Who makes GroNiq?", "Where are your offices?", "How do I book a demo?"],
+        suggestions: ["Who makes GroNiq?", "Where are your offices?", "How do I book a live demo?"],
       },
     ],
     [
       /^\/(contact|demo)/,
       {
-        label: path.startsWith("/demo") ? "Book a demo" : "Contact",
+        label: path.startsWith("/demo") ? "Book a live demo" : "Contact",
         topic: "contact",
-        suggestions: ["How do I book a demo?", "Where are your offices?", "What happens after I book?"],
+        suggestions: ["How do I book a live demo?", "Where are your offices?", "What happens after I book?"],
       },
     ],
   ];
@@ -242,7 +242,7 @@ export function pageContext(path: string): PageContext {
   return {
     label: "This page",
     topic: null,
-    suggestions: ["What is GroNiq?", "What can GroNiq do?", "How do I book a demo?"],
+    suggestions: ["What is GroNiq?", "What can GroNiq do?", "How do I book a live demo?"],
   };
 }
 

@@ -106,8 +106,8 @@ export default function Home() {
                 <ButtonLink href="/demo" size="lg">
                   Book a live demo <ArrowRight className="size-4" aria-hidden />
                 </ButtonLink>
-                <ButtonLink href="/free-demo" size="lg" variant="nightGhost">
-                  Try the free demo
+                <ButtonLink href="/sample-demo" size="lg" variant="nightGhost">
+                  Try sample demo
                 </ButtonLink>
                 <a
                   href="#product-film"
@@ -260,7 +260,7 @@ export default function Home() {
                   New to GroNiq? <span className="text-gradient">Take the 45-second tour.</span>
                 </>
               }
-              lead="Six steps through the Free demo: pick a period and a branch, open any number, raise a GST invoice, check the return and ask GroNiq AI. Then try each step yourself."
+              lead="Six steps through the sample demo: pick a period and a branch, open any number, raise a GST invoice, check the return and ask GroNiq AI. Then try each step yourself."
             />
             <ol className="mt-7 grid grid-cols-2 gap-2 text-sm">
               {[
@@ -283,8 +283,8 @@ export default function Home() {
               ))}
             </ol>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/free-demo">
-                Open the Free demo <ArrowRight className="size-4" aria-hidden />
+              <ButtonLink href="/sample-demo">
+                Try sample demo <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
               <ButtonLink href="/watch" variant="secondary">
                 Watch both films
@@ -305,7 +305,7 @@ export default function Home() {
                 Find your GroNiq setup <span className="text-gradient">in 30 seconds.</span>
               </>
             }
-            lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then get a demo built around it."
+            lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then book a live demo built around it."
           />
           <div className="mt-10">
             <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />

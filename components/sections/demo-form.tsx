@@ -68,14 +68,14 @@ export function DemoForm({
               options={[...industries.map((i) => i.name), "Other"]}
               night={night}
             />
-            <Select name="teamSize" label="People in accounts" options={["1–2", "3–5", "6–15", "16+"]} night={night} />
+            <Select name="teamSize" label="Accounts team size" options={["1–2", "3–5", "6–15", "16+"]} night={night} />
             <Select
               name="currentSoftware"
-              label="Using today"
+              label="Current accounting software"
               options={["Tally", "Excel / manual", "Another accounting software", "An ERP", "Nothing yet"]}
               night={night}
             />
-            <Select name="language" label="Demo language" options={["English", "Hindi", "Gujarati"]} night={night} />
+            <Select name="language" label="Preferred language" options={["English", "Hindi", "Gujarati"]} night={night} />
           </>
         )}
       </div>
@@ -111,7 +111,7 @@ export function DemoForm({
           )}
         >
           {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-          Book my free demo
+          Book my live demo
         </button>
         <p className={cn("text-xs", night ? "text-brand-100/60" : "text-ink-500")}>
           We use your details only to arrange the demo.
@@ -183,7 +183,7 @@ function Select({ name, label, options, night }: { name: string; label: string; 
         defaultValue=""
         className="mt-1.5 h-11 w-full rounded-xl border border-line bg-white px-3 text-sm text-ink-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
       >
-        <option value="">Choose…</option>
+        <option value="">Select</option>
         {options.map((o) => (
           <option key={o}>{o}</option>
         ))}

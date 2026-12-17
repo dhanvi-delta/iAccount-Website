@@ -323,7 +323,7 @@ export function FaqList({ faqs, night, openFirst }: { faqs: Faq[]; night?: boole
 /* ---------- Final CTA (Intelligence mode) ---------- */
 export function CtaBand({
   title = "See your own numbers answer back.",
-  lead = "Book a free demo. We'll show GroNiq and its AI on a company like yours, in English, Hindi or Gujarati.",
+  lead = "Book a live demo. We'll show GroNiq and its AI on a company like yours, in English, Hindi or Gujarati.",
   source = "cta-band",
 }: {
   title?: string;
@@ -334,7 +334,7 @@ export function CtaBand({
     <IntelligencePanel>
       <Container className="grid grid-cols-1 gap-10 py-12 sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-16">
         <div>
-          <Eyebrow night>Free demo</Eyebrow>
+          <Eyebrow night>Live demo</Eyebrow>
           <h2 className="mt-5 text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl">
             {title.split(" ").slice(0, -2).join(" ")}{" "}
             <span className="text-gradient-night">{title.split(" ").slice(-2).join(" ")}</span>

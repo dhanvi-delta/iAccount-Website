@@ -7,9 +7,9 @@ import { site } from "@/content/site";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Book a free demo",
+  title: "Book a live demo",
   description:
-    "See GroNiq and its AI on a company like yours. Free demo in English, Hindi or Gujarati with Delta Infosoft's team.",
+    "See GroNiq and its AI on a company like yours. A live demo in English, Hindi or Gujarati with Delta Infosoft's team, free of charge.",
   path: "/demo",
 });
 
@@ -19,7 +19,7 @@ export default function DemoPage() {
       <MotionBackground />
       <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
         <div>
-          <Eyebrow>Free demo</Eyebrow>
+          <Eyebrow>Live demo</Eyebrow>
           <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-ink-900 sm:text-5xl">
             See GroNiq + AI <span className="text-gradient">on a business like yours.</span>
           </h1>
@@ -80,7 +80,7 @@ export default function DemoPage() {
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Book a demo", path: "/demo" },
+          { name: "Book a live demo", path: "/demo" },
         ])}
       />
     </section>

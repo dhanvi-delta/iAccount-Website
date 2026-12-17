@@ -81,6 +81,6 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
 
   return {
     ok: true,
-    message: "Thank you! Our team in Ahmedabad will call you to fix a time for your demo.",
+    message: "Thank you! Our team in Ahmedabad will call you to fix a time for your live demo.",
   };
 }
