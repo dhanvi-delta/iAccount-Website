@@ -7,6 +7,7 @@ import { AiEquation } from "@/components/sections/ai-blocks";
 import { GrowthShield } from "@/components/sections/growth-shield";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { IntelligencePanel } from "@/components/sections/intelligence";
+import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
@@ -247,6 +248,9 @@ export default function Home() {
           </div>
         </Container>
       </IntelligencePanel>
+
+      {/* 4b · Mobile experience: GroNiq on a phone and on WhatsApp */}
+      <MobileExperience />
 
       {/* 5a · Tour guide film */}
       <section className="py-12 md:py-20">

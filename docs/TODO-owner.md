@@ -33,3 +33,6 @@ The site is complete and builds, but these points need an owner's answer. Each o
 | 27 | **Name of the AI assistant**: the site calls it "GroNiq AI" (earlier "DeltaIQ") | `content/site.ts` → `aiName`, and the copy | "GroNiq AI". If the product keeps "DeltaIQ", say so and we switch the wording back |
 | 28 | **Spelling of the name**: the logo reads "GroNiq" (capital N) | everywhere | "GroNiq" in text, groniq.ai for the domain |
 | 29 | **Contact email on groniq.ai** | `content/site.ts` → `email` | Still info@deltainfosoft.com |
+| 30 | **Plan prices** (team feedback: the plans should look different). Will Delta publish prices or "starting at" prices? Add them as `price` in `content/plans.ts` and the pricing cards show "From ₹…" | `content/plans.ts`, `app/pricing/page.tsx` | Each plan has its own headline, colour, best-for chips and list; price shows "Custom quote" until set |
+| 32 | **Mobile app and WhatsApp bot**: which screens the GroNiq app has (Android, iOS or mobile web), and what the WhatsApp bot can do and is called | `components/sections/mobile-experience.tsx` | Home section shows four illustrative screens on dummy data (Overview, Parties, Party details, WhatsApp bot). Adjust the screens and the four points to match what Delta offers |
+
