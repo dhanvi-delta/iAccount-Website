@@ -1,8 +1,8 @@
 import { ArrowRight, Bell, CalendarRange, Smartphone, Sparkles, Users } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand, PageHero } from "@/components/sections/blocks";
-import { AppSummaryPhone } from "@/components/sections/app-summary-phone";
-import { MobileExperience } from "@/components/sections/mobile-experience";
+import { AppPhone, ScaledPhone, screenNames, type ScreenKey } from "@/components/sections/app-screens";
+import { WhatsAppPhone } from "@/components/sections/mobile-experience";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
@@ -43,7 +43,9 @@ export default function MobilePage() {
       />
       <section className="pb-12 md:pb-20">
         <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <AppSummaryPhone />
+          <ScaledPhone scale={1}>
+            <AppPhone screen="summary" />
+          </ScaledPhone>
           <div>
             <SectionHeading
               align="left"
@@ -79,7 +81,45 @@ export default function MobilePage() {
           </div>
         </Container>
       </section>
-      <MobileExperience />
+      <section className="bg-surface py-12 md:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Every screen"
+            title="One look across the whole app."
+            lead="The same header, the same period picker and the same cards on every report, so your team learns it once."
+          />
+          <div className="no-scrollbar mt-12 -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:justify-items-center lg:gap-y-12 lg:overflow-visible lg:px-0">
+            {(["signin", "sales", "receipt", "bank", "profit"] as ScreenKey[]).map((k) => (
+              <figure key={k} className="shrink-0 snap-center">
+                <ScaledPhone scale={0.92}>
+                  <AppPhone screen={k} />
+                </ScaledPhone>
+                <figcaption className="mt-3 text-center text-sm font-semibold text-ink-700">
+                  {screenNames[k]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Container>
+      </section>
+      <section className="py-12 md:py-20">
+        <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="On WhatsApp"
+              title="No app open? Just message the bot."
+              lead="Ask for a balance, the top dues or a GST figure in English, Hindi or Gujarati, and get the answer back in the chat. Ask it to send a reminder and it does."
+            />
+            <p className="mt-4 text-sm text-ink-500">
+              The bot reads the same books as the app, within each person&apos;s rights.
+            </p>
+          </div>
+          <ScaledPhone scale={1}>
+            <WhatsAppPhone />
+          </ScaledPhone>
+        </Container>
+      </section>
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
