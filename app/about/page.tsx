@@ -79,21 +79,6 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading eyebrow="Offices" title="Come and see us" />
-          <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {site.offices.map((o) => (
-              <li key={o.city} className="fold rounded-3xl border border-line bg-white p-6">
-                <p className="text-xs font-semibold tracking-[0.16em] text-brand-600 uppercase">{o.label}</p>
-                <p className="mt-1 text-xl font-bold text-ink-900">{o.city}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink-600">{o.address}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
       <CtaBand source="about" />
       <JsonLd
         data={breadcrumbLd([
