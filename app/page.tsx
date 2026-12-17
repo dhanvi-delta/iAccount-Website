@@ -408,30 +408,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 11 · Profit bridge */}
-      <section className="py-12 md:py-20">
-        <Container>
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
-            <SectionHeading
-              align="left"
-              eyebrow="Insights"
-              title={
-                <>
-                  See how every rupee of sales <span className="text-gradient">becomes profit.</span>
-                </>
-              }
-            />
-            <p className="text-lg text-ink-600 lg:pb-2">
-              The Profit Bridge walks from sales, through every cost head, to net profit, any day of the year. With
-              Expense Map, Concentration and Heatmaps alongside.
-            </p>
-          </div>
-          <div className="mt-12 rounded-[2rem] border border-line bg-white p-5 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8">
-            <LazyDemo name="bridge" placeholder="min-h-[320px] md:min-h-[280px] lg:min-h-[400px] xl:min-h-[480px]" />
-          </div>
-        </Container>
-      </section>
-
       {/* 12 · Inside GroNiq: the features around one set of books */}
       <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-12 md:py-20">
         <Container>
@@ -474,20 +450,6 @@ export default function Home() {
           />
           <div className="mt-12">
             <GoLiveSteps />
-          </div>
-        </Container>
-      </section>
-
-      {/* 16 · Calculator */}
-      <section className="bg-brand-50/60 py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Your month-end"
-            title="What would a faster close give back?"
-            lead="Move the sliders to estimate the time your team gets back each month."
-          />
-          <div className="mt-12">
-            <LazyDemo name="calculator" placeholder="min-h-[645px] md:min-h-[570px] lg:min-h-[350px]" />
           </div>
         </Container>
       </section>
