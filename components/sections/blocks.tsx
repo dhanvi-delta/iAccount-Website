@@ -1,4 +1,4 @@
-import { ArrowRight, Check, MessageCircle, Phone, Plus, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
 import {
   ApprovalsMini,
@@ -15,11 +15,11 @@ import { DemoForm } from "@/components/sections/demo-form";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MotionBackground } from "@/components/sections/motion-background";
 import { Coin } from "@/components/ui/coin";
-import { Container, Eyebrow, Keycap, SampleBadge, SectionHeading } from "@/components/ui/primitives";
+import { Container, Eyebrow, Keycap, SectionHeading } from "@/components/ui/primitives";
 import { JsonLd } from "@/components/json-ld";
 import type { Faq, FaqGroup } from "@/content/faqs";
 import { industries } from "@/content/industries";
-import { exampleResults, site, stories } from "@/content/site";
+import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { icons } from "@/lib/icons";
 import { faqLd } from "@/lib/seo";
@@ -168,62 +168,6 @@ export function IndustriesGrid() {
         );
       })}
     </ul>
-  );
-}
-
-/* ---------- Illustrative stories + results (dummy data only) ---------- */
-export function Proof() {
-  const main = exampleResults[0];
-  return (
-    <div>
-      <p className="mb-5 flex flex-wrap items-center gap-2 text-sm text-ink-600">
-        <SampleBadge /> Illustrative examples. The roles and businesses are invented, and figures come from the dummy
-        company used across this site.
-      </p>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <div className="flex flex-col justify-between rounded-3xl bg-linear-to-br from-brand-600 to-brand-800 p-7 text-white lg:row-span-2">
-          <div>
-            <Eyebrow night className="border-white/20 bg-white/10 text-brand-100">
-              Example result
-            </Eyebrow>
-            <p className="mt-6 text-6xl font-bold tracking-tight">6 → 3</p>
-            <p className="mt-2 text-xl font-semibold">working days to close the month, with live GST reports</p>
-          </div>
-          <div className="mt-8 rounded-2xl bg-white/10 p-4 text-sm">
-            <p className="text-brand-100/80">Before</p>
-            <p className="font-medium">{main.before}</p>
-            <p className="mt-3 text-brand-100/80">After</p>
-            <p className="font-medium">{main.after}</p>
-          </div>
-        </div>
-        {stories.map((t) => (
-          <figure key={t.role} className="fold flex flex-col rounded-3xl border border-line bg-white p-6">
-            <Quote className="size-7 text-brand-300" aria-hidden />
-            <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-800">“{t.quote}”</blockquote>
-            <figcaption className="mt-5 flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
-                {t.initials}
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink-900">{t.role}</span>
-                <span className="block text-xs text-ink-500">{t.business} · illustrative</span>
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-        <div className="rounded-3xl border border-dashed border-brand-200 bg-brand-50/50 p-6">
-          <p className="text-sm font-semibold text-ink-900">More examples</p>
-          <ul className="mt-3 space-y-3">
-            {exampleResults.slice(1).map((r) => (
-              <li key={r.area} className="text-sm">
-                <span className="font-medium text-ink-900">{r.area}</span>
-                <span className="block text-ink-600">{r.after}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
   );
 }
 

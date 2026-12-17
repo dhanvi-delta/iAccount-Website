@@ -56,8 +56,6 @@ export const site = {
   ],
   partners: [
     { name: "ClearTax", role: "GST & e-invoice filing partner" },
-    { name: "Zoho", role: "Implementation partner" },
-    { name: "Odoo", role: "Implementation partner" },
     { name: "DoubleTick", role: "WhatsApp partner" },
   ],
   /** Kinds of business GroNiq is built for. No real client names: the site shows dummy data only. */
@@ -75,58 +73,3 @@ export const site = {
   ],
 } as const;
 
-/**
- * ILLUSTRATIVE stories. Invented roles and businesses, no real people or
- * clients: the site shows dummy data only. Replace with real stories only with
- * each client's written permission (see docs/TODO-owner.md).
- */
-export const stories = [
-  {
-    quote:
-      "Month-end used to mean late nights matching ledgers from three branches. Now the trial balance is live, and the branch view is one filter away.",
-    role: "Accounts head",
-    business: "Pump manufacturer with 3 branches",
-    initials: "AH",
-  },
-  {
-    quote:
-      "Before my morning call I ask GroNiq AI who owes us money. I get the list, the past-due amount and the report behind it.",
-    role: "Owner",
-    business: "Trading & distribution firm",
-    initials: "OW",
-  },
-  {
-    quote: "GSTR-2B matching shows the bills that differ before we claim credit, not after a notice arrives.",
-    role: "Tax consultant",
-    business: "Engineering works",
-    initials: "TC",
-  },
-] as const;
-
-/**
- * ILLUSTRATIVE results for the dummy company in content/demo-data.ts
- * (Kesar Demo Industries). Not measured at a real customer.
- */
-export const exampleResults = [
-  {
-    area: "Month-end close",
-    before: "6 working days, with figures pulled from four spreadsheets",
-    after: "3 working days, with GST reports live all month",
-    highlight: true,
-  },
-  {
-    area: "GSTR-2B check",
-    before: "Half a day matching supplier bills by hand",
-    after: "44 bills checked in minutes: 38 match, 3 differ, 3 missing",
-  },
-  {
-    area: "Collections",
-    before: "Overdue list made by hand every Friday",
-    after: "GroNiq AI names the 4 customers holding ₹12.49 lakh past due, any time",
-  },
-  {
-    area: "Owner questions",
-    before: "Seven clicks across three reports",
-    after: "One question, answered in seconds with the report link",
-  },
-] as const;

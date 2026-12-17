@@ -8,9 +8,9 @@ import { site } from "@/content/site";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Integrations: Delta iERP, ClearTax, Tally, Zoho and WhatsApp",
+  title: "Integrations: Delta iERP, ClearTax, Tally and WhatsApp",
   description:
-    "GroNiq works alone or at the centre of Delta iERP: Inventory, Gate, Vendor Portal, PPC, CRM, Proniq, MyTime and TrackoniQ. Plus ClearTax, Tally, Zoho, WhatsApp and biometric devices.",
+    "GroNiq works alone or at the centre of Delta iERP: Inventory, Gate, Vendor Portal, PPC, CRM, Proniq, MyTime and TrackoniQ. Plus ClearTax, Tally, WhatsApp and biometric devices.",
   path: "/integrations",
 });
 
@@ -50,7 +50,7 @@ export default function IntegrationsPage() {
       <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Partners & connections" title="Works with your ecosystem" />
-          <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ...site.partners.map((p) => ({ n: p.name, d: p.role })),
               { n: "Tally", d: "Two-way sync with Tally where you still need it." },

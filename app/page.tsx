@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Eye, Lock, MessageCircle, PlayCircle } from "lucide-react";
 import { Island } from "@/components/island";
 import { LazyDemo } from "@/components/lazy-demo";
-import { CtaBand, FaqSection, GoLiveSteps, IndustriesGrid, ProductBento, Proof } from "@/components/sections/blocks";
+import { CtaBand, FaqSection, GoLiveSteps, IndustriesGrid, ProductBento } from "@/components/sections/blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
 import { AiEquation } from "@/components/sections/ai-blocks";
 import { GrowthShield } from "@/components/sections/growth-shield";
@@ -460,16 +460,6 @@ export default function Home() {
           />
           <div className="mt-10">
             <IndustriesGrid />
-          </div>
-        </Container>
-      </section>
-
-      {/* 14 · Proof */}
-      <section className="bg-surface py-12 md:py-20">
-        <Container>
-          <SectionHeading eyebrow="Results" title="Faster closes. Clearer numbers. Local support." />
-          <div className="mt-10">
-            <Proof />
           </div>
         </Container>
       </section>

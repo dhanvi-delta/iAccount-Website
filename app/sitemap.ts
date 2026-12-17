@@ -13,7 +13,6 @@ const routes = [
   { path: "/integrations", priority: 0.6 },
   { path: "/switch-to-groniq", priority: 0.7 },
   { path: "/pricing", priority: 0.7 },
-  { path: "/customers", priority: 0.6 },
   { path: "/demo", priority: 0.8 },
   { path: "/about", priority: 0.5 },
   { path: "/contact", priority: 0.5 },

@@ -4,8 +4,8 @@ import { useId, useState } from "react";
 import { inr, num } from "@/lib/format";
 
 /**
- * Estimate only. Assumes an illustrative 50% faster close (the 6 → 3 day
- * example on the site, dummy data). TODO (owner): replace with a measured figure.
+ * Estimate only. Assumes an illustrative 50% faster close.
+ * TODO (owner): replace with a figure measured at real customers.
  */
 const SPEEDUP = 0.5;
 const HOURS_PER_DAY = 8;
@@ -55,7 +55,7 @@ export function TimeCalculator() {
           <Out label="Value of that time, a year" value={inr(valueYear, { paise: false })} wide />
         </div>
         <p className="mt-6 text-xs leading-relaxed text-brand-100/70">
-          Estimate only. It assumes an illustrative 50% faster close (our 6 → 3 day example, dummy data) and that your
+          Estimate only. It assumes an illustrative 50% faster close and that your
           team spends those days fully on closing. Your result will depend on your volumes and process.
         </p>
       </div>

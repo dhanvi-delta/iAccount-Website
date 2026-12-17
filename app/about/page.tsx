@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section className="py-12 md:py-20">
         <Container>
           <SectionHeading eyebrow="Partners" title="Working with the platforms you trust" />
-          <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
             {site.partners.map((p) => (
               <li key={p.name} className="fold rounded-3xl border border-line bg-white p-6 text-center">
                 <p className="text-xl font-bold text-ink-900">{p.name}</p>

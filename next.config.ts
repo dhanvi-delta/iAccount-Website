@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
   },
   // The product was renamed from iAccount to GroNiq: keep old links working.
   async redirects() {
-    return [{ source: "/switch-to-iaccount", destination: "/switch-to-groniq", permanent: true }];
+    return [
+      { source: "/switch-to-iaccount", destination: "/switch-to-groniq", permanent: true },
+      // No customer stories yet (only real, permitted ones will be added): send old links to About.
+      { source: "/customers", destination: "/about", permanent: false },
+    ];
   },
   turbopack: {
     rules: {

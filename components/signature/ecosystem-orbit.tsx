@@ -33,8 +33,8 @@ const modules = [
 const partners = [
   { name: "ClearTax", text: "GST and e-invoice filing partner." },
   { name: "Tally", text: "Sync with Tally where you still need it." },
-  { name: "Zoho", text: "Delta is a Zoho implementation partner." },
   { name: "WhatsApp", text: "Via DoubleTick, Delta's WhatsApp partner." },
+  { name: "Biometric", text: "Attendance from biometric machines straight into MyTime." },
 ];
 
 const CENTER = 50;
@@ -143,9 +143,9 @@ export function EcosystemOrbit() {
       </ul>
 
       <div className="fold rounded-3xl border border-line bg-white p-6 shadow-sm" aria-live="polite">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-ink-500 uppercase">
+        <p className="text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase">
           {partners.some((p) => p.name === active.name)
-            ? "Partner"
+            ? "Connects with"
             : active.name === "GroNiq"
               ? "The centre"
               : "Delta module"}

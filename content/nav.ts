@@ -18,7 +18,6 @@ export const industryMenu = industries.map((i) => ({
 
 export const companyMenu = [
   { label: "About Delta Infosoft", href: "/about" },
-  { label: "Customers", href: "/customers" },
   { label: "Integrations", href: "/integrations" },
   { label: "Switch to GroNiq", href: "/switch-to-groniq" },
   { label: "Contact", href: "/contact" },
@@ -46,7 +45,6 @@ export const footerColumns = [
     links: [
       { label: "Home", href: "/" },
       { label: "About us", href: "/about" },
-      { label: "Customers", href: "/customers" },
       { label: "Switch to GroNiq", href: "/switch-to-groniq" },
       { label: "Book a demo", href: "/demo" },
       { label: "Contact", href: "/contact" },

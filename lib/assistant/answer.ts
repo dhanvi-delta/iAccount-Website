@@ -222,14 +222,6 @@ export function pageContext(path: string): PageContext {
       },
     ],
     [
-      /^\/customers/,
-      {
-        label: "Customers",
-        topic: "company",
-        suggestions: ["Who makes GroNiq?", "What changes with GroNiq?", "How do I book a demo?"],
-      },
-    ],
-    [
       /^\/about/,
       {
         label: "About",

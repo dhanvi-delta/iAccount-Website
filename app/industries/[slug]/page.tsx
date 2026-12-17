@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
 import { MotionBackground } from "@/components/sections/motion-background";
-import { CtaBand, Proof } from "@/components/sections/blocks";
+import { CtaBand } from "@/components/sections/blocks";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { conversations } from "@/content/deltaiq";
@@ -118,15 +118,6 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
                 </li>
               ))}
             </ul>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading eyebrow="Proof" title="Trusted by Indian manufacturers and project businesses." />
-          <div className="mt-12">
-            <Proof />
           </div>
         </Container>
       </section>

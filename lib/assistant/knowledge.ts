@@ -323,7 +323,7 @@ const core: KBEntry[] = [
     id: "company",
     topic: "company",
     title: "Who makes GroNiq",
-    text: `GroNiq is a product of ${site.company}, building business software in Ahmedabad since ${site.founded}. Delta also makes Delta iERP, CRM, HR and custom software, and implements Zoho and Odoo.`,
+    text: `GroNiq is a product of ${site.company}, building business software in Ahmedabad since ${site.founded}. Delta also makes Delta iERP, CRM, HR and custom software.`,
     points: site.stats.map((s) => `${s.value}${s.suffix} ${s.label.toLowerCase()}`),
     links: [L.about],
     keys: [
@@ -369,8 +369,6 @@ const core: KBEntry[] = [
       "partners",
       "whatsapp",
       "excel",
-      "zoho",
-      "odoo",
       "inventory",
       "ierp",
       "erp",

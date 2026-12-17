@@ -18,7 +18,7 @@ type MenuId = "features" | "industries" | "company" | null;
 const SECTION: Record<Exclude<MenuId, null>, (path: string) => boolean> = {
   features: (p) => p.startsWith("/features"),
   industries: (p) => p.startsWith("/industries"),
-  company: (p) => ["/about", "/customers", "/switch-to-groniq", "/contact", "/demo"].some((x) => p.startsWith(x)),
+  company: (p) => ["/about", "/integrations", "/switch-to-groniq", "/contact", "/demo"].some((x) => p.startsWith(x)),
 };
 
 export function Header() {
