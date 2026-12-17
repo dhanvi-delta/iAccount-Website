@@ -6,6 +6,7 @@ import { ClientMarquee } from "@/components/sections/client-marquee";
 import { GrowthShield } from "@/components/sections/growth-shield";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { IntelligencePanel } from "@/components/sections/intelligence";
+import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
 import { SwitchSection } from "@/components/sections/switch-section";
 import { ButtonLink } from "@/components/ui/button";
@@ -240,6 +241,9 @@ export default function Home() {
           </p>
         </Container>
       </IntelligencePanel>
+
+      {/* 5b · Mobile experience: GroNiq on a phone and on WhatsApp */}
+      <MobileExperience />
 
       {/* 6 · GST */}
       <section className="bg-surface py-12 md:py-20">
