@@ -1,13 +1,13 @@
 import { ArrowRight, Check, Eye, Lock, MessageCircle, PlayCircle } from "lucide-react";
 import { Island } from "@/components/island";
 import { LazyDemo } from "@/components/lazy-demo";
-import { CtaBand, FaqSection, GoLiveSteps, IndustriesGrid, ProductBento } from "@/components/sections/blocks";
+import { CtaBand, FaqSection } from "@/components/sections/blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
-import { AiEquation } from "@/components/sections/ai-blocks";
 import { GrowthShield } from "@/components/sections/growth-shield";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { StatsBand } from "@/components/sections/stats-band";
+import { SwitchSection } from "@/components/sections/switch-section";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { homeFaqGroups } from "@/content/faqs";
@@ -158,47 +158,36 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 2 · Clients */}
+      {/* 2 · Built for */}
       <ClientMarquee />
 
-      {/* 2b · Books + AI = Answers */}
-      <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-12 md:py-20">
+      {/* 3 · Inside GroNiq: the features around one set of books */}
+      <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="GroNiq + AI"
+            eyebrow="Inside GroNiq"
             title={
               <>
-                Books by GroNiq. <span className="text-gradient">Answers by AI.</span>
+                Everything your accounts need, <span className="text-gradient">around one set of books.</span>
               </>
             }
-            lead="GroNiq keeps your books right. GroNiq AI, the AI inside it, reads them for you and answers in seconds, with the proof attached."
+            lead="Billing, GST, ledgers, reports, approvals and GroNiq AI share the same parties and ledgers, so you enter a figure once and every report agrees. Pick any point to see what it does."
           />
-          <div className="mt-12">
-            <AiEquation />
+          <div className="mt-10">
+            <LazyDemo name="featureOrbit" placeholder="min-h-[1100px] md:min-h-[1000px] lg:min-h-[620px]" />
           </div>
+          <p className="mt-8 text-center">
+            <ButtonLink href="/features" variant="secondary">
+              See all features <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          </p>
         </Container>
       </section>
 
-      {/* 3 · Bahi-khata to GroNiq AI */}
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="From bahi-khata to AI"
-            title={
-              <>
-                Indian books have come a long way.
-                <br className="hidden sm:block" /> <span className="text-gradient">Yours can take the last step.</span>
-              </>
-            }
-            lead="Every generation made accounting faster. GroNiq makes it answer back."
-          />
-          <div className="mt-12">
-            <LazyDemo name="timeline" placeholder="min-h-[1200px] sm:min-h-[600px] lg:min-h-[320px]" />
-          </div>
-        </Container>
-      </section>
+      {/* 4 · Switch from Tally or Excel: high on the page for Tally and Excel users */}
+      <SwitchSection />
 
-      {/* 4 · Meet GroNiq AI (Intelligence mode) */}
+      {/* 5 · Meet GroNiq AI (Intelligence mode) */}
       <IntelligencePanel id="deltaiq">
         <Container className="py-12 md:py-20">
           <SectionHeading
@@ -206,28 +195,27 @@ export default function Home() {
             eyebrow="Meet GroNiq AI"
             title={
               <>
-                Ask your books anything.{" "}
-                <span className="text-gradient-night">Get the answer, the chart and the proof.</span>
+                Books by GroNiq. <span className="text-gradient-night">Answers by AI.</span>
               </>
             }
-            lead="GroNiq AI lives inside GroNiq. Press Alt+K on any screen and ask the way you'd ask your accountant: typed or spoken, in your own words."
+            lead="GroNiq keeps your books right. GroNiq AI, built into it, reads them for you: press Alt+K on any screen and ask the way you'd ask your accountant. You get the answer, the chart and the report behind it."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               {
                 icon: MessageCircle,
                 t: "Asks in your words",
-                d: "Type or speak, the way you’d ask your accountant, even in Gujarati: “Aaje bank ma ketla paisa chhe?”",
+                d: "Type or speak, even in Gujarati: “Aaje bank ma ketla paisa chhe?”",
               },
               {
                 icon: Lock,
                 t: "Reads only, within your rights",
-                d: "It never enters or changes anything, and only answers from reports the person asking can open.",
+                d: "It never enters or changes anything, and answers only from reports the person asking can open.",
               },
               {
                 icon: Eye,
                 t: "Shows its work",
-                d: "Every answer links to the report it came from, so you can open the screen and see the same figures.",
+                d: "Every answer links to the report it came from, so you can check the same figures.",
               },
             ].map(({ icon: Icon, t, d }) => (
               <div key={t} className="fold rounded-3xl border border-white/10 bg-white/[0.04] p-6">
@@ -235,7 +223,7 @@ export default function Home() {
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <p className="mt-4 text-lg font-semibold text-white">{t}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-brand-100/75">{d}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-brand-100/75">{d}</p>
               </div>
             ))}
           </div>
@@ -245,123 +233,16 @@ export default function Home() {
             </p>
             <LazyDemo name="askLibrary" placeholder="min-h-[1270px] md:min-h-[1100px] lg:min-h-[650px]" />
           </div>
+          <p className="mt-8 text-center">
+            <ButtonLink href="/ai" variant="nightGhost">
+              More about GroNiq AI <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          </p>
         </Container>
       </IntelligencePanel>
 
-      {/* 5a · Tour guide film */}
-      <section className="py-12 md:py-20">
-        <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <SectionHeading
-              align="left"
-              eyebrow="Tour guide"
-              title={
-                <>
-                  New to GroNiq? <span className="text-gradient">Take the 45-second tour.</span>
-                </>
-              }
-              lead="Six steps through the sample demo: pick a period and a branch, open any number, raise a GST invoice, check the return and ask GroNiq AI. Then try each step yourself."
-            />
-            <ol className="mt-7 grid grid-cols-2 gap-2 text-sm">
-              {[
-                "Pick a period",
-                "Pick a branch",
-                "Click any number",
-                "Raise an invoice",
-                "Check GST",
-                "Ask GroNiq AI",
-              ].map((x, i) => (
-                <li
-                  key={x}
-                  className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3 py-2 font-medium text-ink-800"
-                >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
-                    {i + 1}
-                  </span>
-                  {x}
-                </li>
-              ))}
-            </ol>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/sample-demo">
-                Try sample demo <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/watch" variant="secondary">
-                Watch both films
-              </ButtonLink>
-            </div>
-          </div>
-          <LazyDemo name="tourFilm" placeholder="aspect-video" />
-        </Container>
-      </section>
-
-      {/* 5b · Plan finder: a personal setup in four questions, and a demo request */}
-      <section id="plan-finder" className="scroll-mt-24 bg-surface py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Plan finder"
-            title={
-              <>
-                Find your GroNiq setup <span className="text-gradient">in 30 seconds.</span>
-              </>
-            }
-            lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then book a live demo built around it."
-          />
-          <div className="mt-10">
-            <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 6 · Product tour */}
+      {/* 6 · GST */}
       <section className="bg-surface py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="The product"
-            title="Everything the accounts team needs. Nothing they have to type twice."
-            lead="19 modules, from vouchers to fixed assets, sharing one set of items, parties and ledgers with the rest of Delta iERP."
-          />
-          <div className="mt-10">
-            <ProductBento />
-          </div>
-        </Container>
-      </section>
-
-      {/* 7 · Watch a sale post itself */}
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            align="left"
-            eyebrow="Double entry, done for you"
-            title={
-              <>
-                Watch a sale <span className="text-gradient">post itself.</span>
-              </>
-            }
-            lead="Raise one invoice. GroNiq writes the entries, moves the trial balance and updates every report. Debit equals credit, every time."
-          />
-          <div className="mt-12">
-            <LazyDemo name="ledger" placeholder="min-h-[920px] md:min-h-[830px] lg:min-h-[470px]" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 8 · Keyboard playground */}
-      <section className="relative overflow-hidden bg-brand-50/60 py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Keyboard-first"
-            title="Built for people who never touch the mouse."
-            lead="Your accountants already think in F-keys. GroNiq keeps that speed and adds a modern screen behind every key."
-          />
-          <div className="mt-12">
-            <LazyDemo name="keyboard" placeholder="min-h-[780px] lg:min-h-[440px]" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 9 · GST */}
-      <section className="py-12 md:py-20">
         <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
@@ -394,108 +275,28 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 10 · Approvals */}
-      <section className="bg-surface py-12 md:py-20">
+      {/* 7 · Plan finder: a personal setup in four questions, and a demo request */}
+      <section id="plan-finder" className="scroll-mt-24 py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="Controls"
-            title="No rupee leaves without four yeses."
-            lead="Payment requisitions travel from Team Leader to Taxation to Account HOD to Treasury. Every step is in the audit log."
-          />
-          <div className="mt-12">
-            <LazyDemo name="approvals" placeholder="min-h-[560px] md:min-h-[350px]" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 11 · Profit bridge */}
-      <section className="py-12 md:py-20">
-        <Container>
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
-            <SectionHeading
-              align="left"
-              eyebrow="Insights"
-              title={
-                <>
-                  See how every rupee of sales <span className="text-gradient">becomes profit.</span>
-                </>
-              }
-            />
-            <p className="text-lg text-ink-600 lg:pb-2">
-              The Profit Bridge walks from sales, through every cost head, to net profit, any day of the year. With
-              Expense Map, Concentration and Heatmaps alongside.
-            </p>
-          </div>
-          <div className="mt-12 rounded-[2rem] border border-line bg-white p-5 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8">
-            <LazyDemo name="bridge" placeholder="min-h-[320px] md:min-h-[280px] lg:min-h-[400px] xl:min-h-[480px]" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 12 · Inside GroNiq: the features around one set of books */}
-      <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Inside GroNiq"
+            eyebrow="Plan finder"
             title={
               <>
-                Everything your accounts need, <span className="text-gradient">around one set of books.</span>
+                Find your GroNiq setup <span className="text-gradient">in 30 seconds.</span>
               </>
             }
-            lead="Billing, GST, ledgers, reports, approvals and GroNiq AI all share the same parties and ledgers, so you enter a figure once and every report agrees. Pick any point to see what it does."
+            lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then book a live demo built around it."
           />
           <div className="mt-10">
-            <LazyDemo name="featureOrbit" placeholder="min-h-[1100px] md:min-h-[1000px] lg:min-h-[620px]" />
+            <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
           </div>
         </Container>
       </section>
 
-      {/* 13 · Industries */}
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Industries"
-            title="Shaped by 15 years of Indian shop floors and sites."
-            lead="Delta has built software for manufacturers, contractors and distributors since 2010. GroNiq carries that knowledge."
-          />
-          <div className="mt-10">
-            <IndustriesGrid />
-          </div>
-        </Container>
-      </section>
-
-      {/* 15 · Go live */}
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="How we get you live"
-            title="Implemented by the people who built it."
-            lead="Delta's own engineering team in Ahmedabad takes you from requirement study to go-live and beyond."
-          />
-          <div className="mt-12">
-            <GoLiveSteps />
-          </div>
-        </Container>
-      </section>
-
-      {/* 16 · Calculator */}
-      <section className="bg-brand-50/60 py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Your month-end"
-            title="What would a faster close give back?"
-            lead="Move the sliders to estimate the time your team gets back each month."
-          />
-          <div className="mt-12">
-            <LazyDemo name="calculator" placeholder="min-h-[645px] md:min-h-[570px] lg:min-h-[350px]" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 17 · FAQ */}
+      {/* 8 · FAQ */}
       <FaqSection groups={homeFaqGroups} lead="Everything people ask us about GroNiq and its AI, in one place." />
 
-      {/* 18 · CTA */}
+      {/* 9 · CTA */}
       <CtaBand source="home" />
     </>
   );

@@ -1,8 +1,9 @@
 import { ArrowRight, Check } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
+import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, FaqSection, PageHero } from "@/components/sections/blocks";
 import { buttonClass } from "@/components/ui/button";
-import { Container } from "@/components/ui/primitives";
+import { Container, SectionHeading } from "@/components/ui/primitives";
 import { pricingFaqs } from "@/content/faqs";
 import { cn } from "@/lib/cn";
 import { plans } from "@/content/plans";
@@ -81,6 +82,19 @@ export default function PricingPage() {
           </div>
         </Container>
       </section>
+      <section className="bg-brand-50/60 py-12 md:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Your month-end"
+            title="What would a faster close give back?"
+            lead="Move the sliders to estimate the time your team gets back each month."
+          />
+          <div className="mt-12">
+            <LazyDemo name="calculator" placeholder="min-h-[645px] md:min-h-[570px] lg:min-h-[350px]" />
+          </div>
+        </Container>
+      </section>
+
       <FaqSection className="bg-surface" title="Pricing questions" groups={[{ label: "Pricing", faqs: pricingFaqs }]} />
       <JsonLd
         data={breadcrumbLd([

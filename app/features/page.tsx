@@ -2,6 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
+import { LazyDemo } from "@/components/lazy-demo";
 import {
   ApprovalsMini,
   AppWindow,
@@ -149,6 +150,42 @@ export default function FeaturesPage() {
           );
         })}
       </div>
+
+      <section className="bg-surface py-12 md:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Controls"
+            title="No rupee leaves without four yeses."
+            lead="Payment requisitions travel from Team Leader to Taxation to Account HOD to Treasury. Every step is in the audit log."
+          />
+          <div className="mt-12">
+            <LazyDemo name="approvals" placeholder="min-h-[560px] md:min-h-[350px]" />
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-12 md:py-20">
+        <Container>
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
+            <SectionHeading
+              align="left"
+              eyebrow="Insights"
+              title={
+                <>
+                  See how every rupee of sales <span className="text-gradient">becomes profit.</span>
+                </>
+              }
+            />
+            <p className="text-lg text-ink-600 lg:pb-2">
+              The Profit Bridge walks from sales, through every cost head, to net profit, any day of the year. With
+              Expense Map, Concentration and Heatmaps alongside.
+            </p>
+          </div>
+          <div className="mt-12 rounded-[2rem] border border-line bg-white p-5 shadow-[0_24px_60px_-30px_rgb(17_24_39/0.25)] sm:p-8">
+            <LazyDemo name="bridge" placeholder="min-h-[320px] md:min-h-[280px] lg:min-h-[400px] xl:min-h-[480px]" />
+          </div>
+        </Container>
+      </section>
 
       <section className="bg-brand-50/60 py-12 md:py-20">
         <Container>

@@ -93,6 +93,7 @@ const EYEBROW_ICONS: Record<string, LucideIcon> = {
   pricing: IndianRupee,
   // Moving to GroNiq
   "switch to groniq": ArrowRightLeft,
+  "switch from tally or excel": ArrowRightLeft,
   "the move": Rocket,
   "how we get you live": Rocket,
   "with groniq": CircleCheckBig,
