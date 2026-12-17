@@ -85,7 +85,7 @@ export function AssistantPanel({
             : {
                 id: nextId++,
                 role: "unknown",
-                text: "I don't have that on this website, so I won't guess. I can tell you about GroNiq's features, GST, GroNiq AI, pricing, industries, moving from Tally, the free demo or how to reach Delta. Or ask Delta's team directly.",
+                text: "I don't have that on this website, so I won't guess. I can tell you about GroNiq's features, GST, GroNiq AI, pricing, industries, moving from Tally, the sample demo or how to reach Delta. Or ask Delta's team directly.",
               };
       }
       if (my !== seq.current) return;
@@ -95,7 +95,7 @@ export function AssistantPanel({
     [ctx.topic, reduce, usePage],
   );
 
-  // A question handed over by the hero, the feature orbit or the free demo.
+  // A question handed over by the hero, the feature orbit or the sample demo.
   useEffect(() => {
     if (!question) return;
     const t = setTimeout(() => void ask(question.text), 120);
@@ -219,7 +219,7 @@ export function AssistantPanel({
                   onClick={onClose}
                   className="font-semibold text-sun-300 underline-offset-2 hover:underline"
                 >
-                  book a demo
+                  book a live demo
                 </Link>
                 .
                 <button
@@ -255,8 +255,8 @@ export function AssistantPanel({
             <MenuLink href="/demo" icon={CalendarCheck} onClick={onClose}>
               Book a live demo
             </MenuLink>
-            <MenuLink href="/free-demo" icon={MonitorPlay} onClick={onClose}>
-              Open the free demo
+            <MenuLink href="/sample-demo" icon={MonitorPlay} onClick={onClose}>
+              Try sample demo
             </MenuLink>
             <MenuLink href={site.whatsappHref} icon={MessageCircle} external onClick={() => setMenu(false)}>
               WhatsApp Delta&apos;s team
@@ -291,7 +291,7 @@ export function AssistantPanel({
               type="button"
               onClick={() => setMenu((v) => !v)}
               className="grid size-9 shrink-0 place-items-center rounded-full text-brand-100/80 hover:bg-white/10"
-              aria-label="More: book a demo, free demo, WhatsApp"
+              aria-label="More: book a live demo, sample demo, WhatsApp"
               aria-expanded={menu}
             >
               <Plus className="size-5" aria-hidden />

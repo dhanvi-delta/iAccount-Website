@@ -72,11 +72,11 @@ const columns: Column[] = [
   {
     key: "free",
     label: "Free",
-    name: "Free demo",
+    name: "Sample demo",
     headline: "₹0",
     priceNote: "No sign-up. Runs in your browser on dummy data.",
     bestFor: ["Anyone curious", "Your accountant", "Your team"],
-    cta: { label: "Try the free demo", href: "/free-demo", variant: "secondary" },
+    cta: { label: "Try sample demo", href: "/sample-demo", variant: "secondary" },
     listTitle: "What you can try",
     items: [
       "A working GroNiq dashboard",

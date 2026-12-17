@@ -52,7 +52,7 @@ export const homeFaqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "Can I try GroNiq before talking to sales?",
-        a: "Yes. Open the free demo: a working GroNiq dashboard with dummy data, right in your browser. No sign-up, nothing to install. When you want to see it with your own kind of data, book a live demo.",
+        a: "Yes. Try the sample demo: a working GroNiq dashboard with dummy data, right in your browser. No sign-up, nothing to install. When you want to see it with your own kind of data, book a live demo.",
       },
       {
         q: "We use Tally or Excel today. Can we move?",
@@ -153,7 +153,7 @@ export const pricingFaqs: Faq[] = [
   },
 ];
 
-export const freeDemoFaqs: Faq[] = [
+export const sampleDemoFaqs: Faq[] = [
   {
     q: "Is this real data?",
     a: `No. ${demoCompany.name}, its customers, suppliers, banks and every figure are invented dummy data, made up for this demo.`,

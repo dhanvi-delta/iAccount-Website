@@ -2,7 +2,7 @@ import { ArrowRight, BookOpenCheck, Eye, History, Lock, Mic, ShieldCheck, Sparkl
 import { JsonLd } from "@/components/json-ld";
 import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
 import { CtaBand, FaqSection } from "@/components/sections/blocks";
-import { AiTopics } from "@/components/sections/ai-blocks";
+import { AiEquation, AiTopics } from "@/components/sections/ai-blocks";
 import { HeroArt } from "@/components/sections/hero-art";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { LazyDemo } from "@/components/lazy-demo";
@@ -57,6 +57,24 @@ export default function AiPage() {
           <HeroArt>
             <DeltaIQChat variant="hero" />
           </HeroArt>
+        </Container>
+      </section>
+
+      {/* Books + AI = Answers */}
+      <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-12 md:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="GroNiq + AI"
+            title={
+              <>
+                Books by GroNiq. <span className="text-gradient">Answers by AI.</span>
+              </>
+            }
+            lead="GroNiq keeps your books right. GroNiq AI, the AI inside it, reads them for you and answers in seconds, with the proof attached."
+          />
+          <div className="mt-12">
+            <AiEquation />
+          </div>
         </Container>
       </section>
 
@@ -190,7 +208,7 @@ export default function AiPage() {
                 What would GroNiq AI do <span className="text-gradient">for your business?</span>
               </>
             }
-            lead="Answer four quick questions to see your GroNiq setup and the questions GroNiq AI would answer for you, then book a demo built around it."
+            lead="Answer four quick questions to see your GroNiq setup and the questions GroNiq AI would answer for you, then book a live demo built around it."
           />
           <div className="mt-10">
             <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />

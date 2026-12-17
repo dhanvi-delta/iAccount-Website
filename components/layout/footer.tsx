@@ -15,9 +15,9 @@ export function Footer() {
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                href: "/free-demo",
+                href: "/sample-demo",
                 icon: PlayCircle,
-                t: "Open the free demo",
+                t: "Try sample demo",
                 d: "A working dashboard with dummy data. No sign-up.",
                 primary: true,
               },

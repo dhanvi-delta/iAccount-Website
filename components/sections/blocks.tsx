@@ -1,15 +1,5 @@
-import { ArrowRight, Check, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
-import {
-  ApprovalsMini,
-  AppWindow,
-  GstMini,
-  InvoiceListMini,
-  KpiGrid,
-  MonthBarsMini,
-  InsightMini,
-  ReportCenterMini,
-} from "@/components/product-ui/mocks";
 import { OpenDeltaIQButton } from "@/components/layout/deltaiq-launcher";
 import { DemoForm } from "@/components/sections/demo-form";
 import { IntelligencePanel } from "@/components/sections/intelligence";
@@ -52,94 +42,6 @@ export function PageHero({
         {children && <div className="mt-10">{children}</div>}
       </Container>
     </section>
-  );
-}
-
-/* ---------- Product tour bento ---------- */
-export function ProductBento() {
-  const tiles = [
-    {
-      id: "dashboard",
-      title: "A dashboard that talks money",
-      text: "Cash, receivables, payables, GST and profit, each card one click from its report.",
-      ui: (
-        <div className="space-y-2.5">
-          <KpiGrid count={6} className="lg:grid-cols-2" />
-          <InsightMini />
-          <MonthBarsMini />
-        </div>
-      ),
-      span: "lg:col-span-2 lg:row-span-2",
-    },
-    {
-      id: "vouchers",
-      title: "GST invoices that post themselves",
-      text: "Bill-to, ship-to, e-way details, straight to the ledger.",
-      ui: <InvoiceListMini />,
-    },
-    {
-      id: "gst-tds",
-      title: "Returns ready when you are",
-      text: "GSTR-1, 3B, 2B matching and TDS from your books.",
-      ui: <GstMini />,
-    },
-    {
-      id: "reports",
-      title: "160+ reports, plus yours",
-      text: "Share as a link, schedule by mail, export to Excel or PDF.",
-      ui: <ReportCenterMini />,
-      span: "lg:col-span-2",
-    },
-    {
-      id: "approvals",
-      title: "Four approvals before payment",
-      text: "Team Leader → Taxation → Account HOD → Treasury.",
-      ui: <ApprovalsMini />,
-    },
-  ];
-
-  return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      {tiles.map((t) => (
-        <Link
-          key={t.id}
-          href={`/features#${t.id}`}
-          className={cn(
-            "fold group flex flex-col rounded-3xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(11_125_137/0.5)]",
-            t.span,
-          )}
-        >
-          <p className="text-lg font-semibold text-ink-900">{t.title}</p>
-          <p className="mt-1 text-sm text-ink-600">{t.text}</p>
-          <AppWindow title="GroNiq" className="mt-4 flex-1" bodyClass="h-full">
-            {t.ui}
-          </AppWindow>
-          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-            Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-          </span>
-        </Link>
-      ))}
-      <div className="flex flex-col gap-5 rounded-3xl border border-line bg-brand-50 p-6 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="lg:flex lg:items-center lg:gap-10">
-          <p className="text-lg font-semibold text-ink-900 lg:shrink-0">And the rest of the books</p>
-          <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-ink-700 sm:grid-cols-2 lg:mt-0 lg:flex lg:flex-wrap lg:gap-x-8">
-            {[
-              "Fixed assets: WIP to register",
-              "Multi-company, branches, cost centres",
-              "Ledger ageing, retention, deposits",
-              "Audit log and ledger audit",
-            ].map((x) => (
-              <li key={x} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden /> {x}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Link href="/features" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700">
-          See all features <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      </div>
-    </div>
   );
 }
 
@@ -323,7 +225,7 @@ export function FaqList({ faqs, night, openFirst }: { faqs: Faq[]; night?: boole
 /* ---------- Final CTA (Intelligence mode) ---------- */
 export function CtaBand({
   title = "See your own numbers answer back.",
-  lead = "Book a free demo. We'll show GroNiq and its AI on a company like yours, in English, Hindi or Gujarati.",
+  lead = "Book a live demo. We'll show GroNiq and its AI on a company like yours, in English, Hindi or Gujarati.",
   source = "cta-band",
 }: {
   title?: string;
@@ -334,7 +236,7 @@ export function CtaBand({
     <IntelligencePanel>
       <Container className="grid grid-cols-1 gap-10 py-12 sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-16">
         <div>
-          <Eyebrow night>Free demo</Eyebrow>
+          <Eyebrow night>Live demo</Eyebrow>
           <h2 className="mt-5 text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl">
             {title.split(" ").slice(0, -2).join(" ")}{" "}
             <span className="text-gradient-night">{title.split(" ").slice(-2).join(" ")}</span>

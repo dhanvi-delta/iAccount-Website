@@ -284,7 +284,7 @@ export function PlanFinder() {
             </div>
           ) : (
             <form action={action} noValidate>
-              <p className="font-semibold">Get a demo built around this setup</p>
+              <p className="font-semibold">Book a live demo built around this setup</p>
               <p className="mt-0.5 text-sm text-ink-600">
                 Free, on a business like yours, in English, Hindi or Gujarati. We call you to fix a time.
               </p>
@@ -321,7 +321,7 @@ export function PlanFinder() {
                   className="inline-flex h-11 items-center gap-2 rounded-full bg-linear-to-r from-brand-600 to-ocean-600 px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-70"
                 >
                   {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-                  Book my demo <ArrowRight className="size-4" aria-hidden />
+                  Book my live demo <ArrowRight className="size-4" aria-hidden />
                 </button>
                 <a
                   href={whatsapp}

@@ -178,6 +178,7 @@ export function Film({
     return createPortal(
       <div className="fixed inset-0 z-[9999] bg-black">
         <div
+          className="film-stage"
           style={{
             width: STAGE_W,
             height: STAGE_H,
@@ -203,7 +204,7 @@ export function Film({
       <div ref={boxRef} className="relative aspect-video w-full overflow-hidden">
         <div
           aria-hidden
-          className="absolute top-0 left-0 transition-opacity duration-300"
+          className="film-stage absolute top-0 left-0 transition-opacity duration-300"
           style={{
             width: STAGE_W,
             height: STAGE_H,

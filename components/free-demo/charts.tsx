@@ -20,7 +20,7 @@ export function SalesExpenseChart({
   const max = Math.ceil(Math.max(...sales, ...expenses) / 10) * 10;
   const W = 640;
   const H = 240;
-  const pad = { l: 34, r: 8, t: 12, b: 26 };
+  const pad = { l: 40, r: 8, t: 12, b: 4 };
   const slot = (W - pad.l - pad.r) / labels.length;
   const bw = slot * 0.32;
   const y = (v: number) => pad.t + (1 - v / max) * (H - pad.t - pad.b);
@@ -45,9 +45,6 @@ export function SalesExpenseChart({
               stroke="#e5e7eb"
               strokeDasharray={t ? "3 4" : undefined}
             />
-            <text x={pad.l - 6} y={y(t) + 4} textAnchor="end" fontSize="10" fill="#6b7280">
-              {t}
-            </text>
           </g>
         ))}
         {labels.map((l, i) => {
@@ -78,20 +75,38 @@ export function SalesExpenseChart({
                 rx={3}
                 fill={on ? "#f8b030" : "#ffdc94"}
               />
-              <text
-                x={x}
-                y={H - 8}
-                textAnchor="middle"
-                fontSize="11"
-                fill={on ? "#111827" : "#6b7280"}
-                fontWeight={on ? 700 : 500}
-              >
-                {l}
-              </text>
             </g>
           );
         })}
       </svg>
+      {/* Axis labels in HTML, not SVG, so they stay readable on phones */}
+      {ticks.map((t) => (
+        <span
+          key={t}
+          aria-hidden
+          className="tabular absolute left-0 -translate-y-1/2 pr-1.5 text-right text-xs text-ink-500"
+          style={{ top: `${(y(t) / H) * 100}%`, width: `${(pad.l / W) * 100}%` }}
+        >
+          {t}
+        </span>
+      ))}
+      <div
+        aria-hidden
+        className="mt-1 flex text-xs"
+        style={{ paddingLeft: `${(pad.l / W) * 100}%`, paddingRight: `${(pad.r / W) * 100}%` }}
+      >
+        {labels.map((l, i) => (
+          <span
+            key={l}
+            className={cn(
+              "flex-1 text-center",
+              highlight.includes(i) ? "font-bold text-ink-900" : "font-medium text-ink-500",
+            )}
+          >
+            {l}
+          </span>
+        ))}
+      </div>
       {hover !== null && (
         <div
           className="pointer-events-none absolute top-2 rounded-xl border border-line bg-white px-3 py-2 text-xs shadow-lg"
@@ -120,29 +135,36 @@ export function CashLine({ labels, values }: { labels: readonly string[]; values
   const line = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
   const area = `${line} L${pts[pts.length - 1][0]} ${H - pad} L${pts[0][0]} ${H - pad} Z`;
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      className="w-full"
-      role="img"
-      aria-label={`Cash and bank at month-end, lakh rupees: ${labels.map((l, i) => `${l} ${values[i]}`).join(", ")}`}
-    >
-      <defs>
-        <linearGradient id="cash-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#18a8a8" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#18a8a8" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={area} fill="url(#cash-g)" />
-      <path d={line} fill="none" stroke="#0b7d89" strokeWidth="2.5" strokeLinejoin="round" />
-      {pts.map((p, i) => (
-        <g key={labels[i]}>
-          <circle cx={p[0]} cy={p[1]} r={3.5} fill="#fff" stroke="#0b7d89" strokeWidth="2" />
-          <text x={p[0]} y={H - 2} textAnchor="middle" fontSize="10" fill="#6b7280">
+    <div>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full"
+        role="img"
+        aria-label={`Cash and bank at month-end, lakh rupees: ${labels.map((l, i) => `${l} ${values[i]}`).join(", ")}`}
+      >
+        <defs>
+          <linearGradient id="cash-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#18a8a8" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#18a8a8" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill="url(#cash-g)" />
+        <path d={line} fill="none" stroke="#0b7d89" strokeWidth="2.5" strokeLinejoin="round" />
+        {pts.map((p, i) => (
+          <g key={labels[i]}>
+            <circle cx={p[0]} cy={p[1]} r={3.5} fill="#fff" stroke="#0b7d89" strokeWidth="2" />
+          </g>
+        ))}
+      </svg>
+      {/* Month labels in HTML so they stay readable on phones */}
+      <div aria-hidden className="relative h-4 text-xs text-ink-500">
+        {pts.map((p, i) => (
+          <span key={labels[i]} className="absolute -translate-x-1/2" style={{ left: `${(p[0] / W) * 100}%` }}>
             {labels[i]}
-          </text>
-        </g>
-      ))}
-    </svg>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 

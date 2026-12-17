@@ -23,7 +23,7 @@ export function useDeltaIQ() {
 export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false);
   const [everOpened, setEverOpened] = useState(false);
-  // A question to ask as soon as the panel opens (hero ask bar, feature orbit, free demo).
+  // A question to ask as soon as the panel opens (hero ask bar, feature orbit, sample demo).
   const [question, setQuestion] = useState<{ text: string; n: number } | null>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 

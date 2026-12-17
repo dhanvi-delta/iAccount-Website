@@ -48,7 +48,7 @@ const nav: { id: View; label: string; icon: React.ComponentType<{ className?: st
 ];
 
 /**
- * The Free demo: a clickable GroNiq dashboard on dummy data. Everything runs
+ * The sample demo: a clickable GroNiq dashboard on dummy data. Everything runs
  * in the browser; nothing is saved or sent.
  */
 export function DemoApp() {
@@ -73,7 +73,7 @@ export function DemoApp() {
 
   useEffect(() => {
     const start = () => {
-      document.getElementById("free-demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("sample-demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
       setView("dashboard");
       setTimeout(() => setTour(0), 450);
     };
@@ -105,10 +105,10 @@ export function DemoApp() {
   const common = { f, period, go: setView, ask: () => openIQ(), newInvoice: () => setDialog(true) };
 
   return (
-    <div id="free-demo" className="scroll-mt-24">
+    <div id="sample-demo" className="scroll-mt-24">
       {/* Demo bar */}
       <div className="mb-3 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
-        <span className="font-semibold">Free demo</span>
+        <span className="font-semibold">Sample demo</span>
         <span className="hidden text-amber-800 sm:inline">
           Dummy data for an invented company · nothing you do here is saved
         </span>

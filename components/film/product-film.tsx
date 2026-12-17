@@ -640,10 +640,10 @@ function Outro(p: number) {
       </div>
       <div className="mt-8 flex items-center gap-4" style={rise(seg(p, 0.58, 0.72))}>
         <span className="rounded-full bg-sun-400 px-7 py-3.5 text-[20px] font-bold text-night-950">
-          Book a free demo
+          Book a live demo
         </span>
         <span className="rounded-full px-7 py-3.5 text-[20px] font-semibold text-white ring-2 ring-white/30">
-          Try the Free demo
+          Try sample demo
         </span>
       </div>
       <p className="mt-8 text-[15px] text-white/55" style={{ opacity: seg(p, 0.7, 0.85) }}>

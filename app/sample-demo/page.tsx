@@ -7,15 +7,15 @@ import { MotionBackground } from "@/components/sections/motion-background";
 import { ButtonLink } from "@/components/ui/button";
 import { Coin } from "@/components/ui/coin";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
-import { freeDemoFaqs } from "@/content/faqs";
+import { sampleDemoFaqs } from "@/content/faqs";
 import { demoCompany } from "@/content/demo-data";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Free demo: try GroNiq in your browser",
+  title: "Sample demo: try GroNiq in your browser",
   description:
     "Click through a working GroNiq dashboard with dummy data: sales, receivables, payables, cash, GST returns and reports. Raise a GST invoice and ask GroNiq AI. No sign-up.",
-  path: "/free-demo",
+  path: "/sample-demo",
 });
 
 const tryList = [
@@ -27,7 +27,7 @@ const tryList = [
   { icon: PlayCircle, t: "Take the tour", d: "Six short steps through the main screens." },
 ];
 
-export default function FreeDemoPage() {
+export default function SampleDemoPage() {
   return (
     <>
       <section className="relative overflow-hidden">
@@ -35,7 +35,7 @@ export default function FreeDemoPage() {
         <Container className="relative pt-12 pb-10 md:pt-16">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <Eyebrow>Free demo · no sign-up</Eyebrow>
+              <Eyebrow>Sample demo · no sign-up</Eyebrow>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
                 Try GroNiq. <span className="text-gradient">Right here, right now.</span>
               </h1>
@@ -69,7 +69,7 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <section aria-label="Free demo dashboard" className="pb-16">
+      <section aria-label="Sample demo dashboard" className="pb-16">
         <Container>
           <DemoApp />
         </Container>
@@ -98,7 +98,7 @@ export default function FreeDemoPage() {
         <Container>
           <SectionHeading
             eyebrow="From demo to your books"
-            title="Liked the demo? Here is how you go live."
+            title="Liked the sample demo? Here is how you go live."
             lead="Delta's own team in Ahmedabad sets GroNiq up around how your business works."
           />
           <div className="mt-12">
@@ -107,13 +107,13 @@ export default function FreeDemoPage() {
         </Container>
       </section>
 
-      <FaqSection className="bg-surface" title="About the free demo" groups={[{ label: "Free demo", faqs: freeDemoFaqs }]} />
+      <FaqSection className="bg-surface" title="About the sample demo" groups={[{ label: "Sample demo", faqs: sampleDemoFaqs }]} />
 
-      <CtaBand source="free-demo" title="Now see it with numbers like yours." />
+      <CtaBand source="sample-demo" title="Now see it with numbers like yours." />
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Free demo", path: "/free-demo" },
+          { name: "Sample demo", path: "/sample-demo" },
         ])}
       />
     </>

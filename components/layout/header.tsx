@@ -75,13 +75,14 @@ export function Header() {
         scrolled ? "border-line bg-white/85 backdrop-blur-xl" : "border-transparent bg-white",
       )}
     >
-      <nav ref={navRef} aria-label="Main" className="flex h-16 w-full items-center gap-6 px-4 sm:px-6 lg:h-18">
+      <nav ref={navRef} aria-label="Main" className="flex h-16 w-full items-center gap-4 px-4 sm:px-6 lg:h-18 xl:gap-6">
         <Link href="/" className="shrink-0" aria-label="GroNiq, home" onClick={() => setMenu(null)}>
           <Logo />
         </Link>
 
         <ul className="mx-auto hidden items-center gap-0.5 lg:flex xl:gap-1">
-          <li>
+          {/* Hidden while the GroNiq AI panel takes room on wide screens: the logo also goes home. */}
+          <li className="assistant-hide">
             <NavLink href="/" active={pathname === "/"}>
               <House className="size-3.5" aria-hidden />
               Home
@@ -139,13 +140,13 @@ export function Header() {
             </a>
           )}
           <Link
-            href="/free-demo"
-            className={buttonClass("secondary", "sm", "assistant-hide hidden md:inline-flex lg:hidden xl:inline-flex")}
+            href="/sample-demo"
+            className={buttonClass("secondary", "sm", "assistant-hide hidden md:inline-flex lg:max-[1359px]:hidden")}
           >
-            Free demo
+            Try sample demo
           </Link>
           <Link href="/demo" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
-            Book a demo
+            Book a live demo
           </Link>
           <button
             type="button"
@@ -235,7 +236,7 @@ export function Header() {
               <MobileGroup title="Company" items={companyMenu} onNavigate={() => setMobile(false)} />
               <div className="mt-2 space-y-1 border-t border-line pt-4">
                 {[
-                  { label: "Free demo", href: "/free-demo" },
+                  { label: "Sample demo", href: "/sample-demo" },
                   { label: "GroNiq AI", href: "/ai" },
                   { label: "GST & TDS", href: "/gst-tds" },
                   { label: "Pricing", href: "/pricing" },
@@ -257,7 +258,7 @@ export function Header() {
             </div>
             <div className="border-t border-line p-5">
               <Link href="/demo" onClick={() => setMobile(false)} className={buttonClass("primary", "lg", "w-full")}>
-                Book a free demo
+                Book a live demo
               </Link>
             </div>
           </m.div>

@@ -111,7 +111,7 @@ export function DemoForm({
           )}
         >
           {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-          Book my free demo
+          Book my live demo
         </button>
         <p className={cn("text-xs", night ? "text-brand-100/60" : "text-ink-500")}>
           We use your details only to arrange the demo.

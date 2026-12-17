@@ -121,6 +121,7 @@ function Kpi({
   down,
   tone,
   onClick,
+  className,
 }: {
   label: string;
   value: string;
@@ -129,6 +130,7 @@ function Kpi({
   down?: boolean;
   tone: "teal" | "leaf" | "sky" | "violet" | "amber" | "rose";
   onClick?: () => void;
+  className?: string;
 }) {
   const border = {
     teal: "border-l-brand-500",
@@ -146,6 +148,7 @@ function Kpi({
       className={cn(
         "group rounded-2xl border border-line border-l-4 bg-white p-3.5 text-left transition",
         border,
+        className,
         onClick && "hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(11_125_137/0.6)]",
       )}
     >
@@ -164,30 +167,48 @@ function Kpi({
 
 function Table({ cols, rows, align }: { cols: string[]; rows: React.ReactNode[][]; align?: ("l" | "r")[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[520px] text-left text-sm">
-        <thead>
-          <tr className="border-b border-line text-[11px] tracking-wide text-ink-500 uppercase">
-            {cols.map((c, i) => (
-              <th key={c} className={cn("px-3 py-2 font-semibold", align?.[i] === "r" && "text-right")}>
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, ri) => (
-            <tr key={ri} className="border-b border-line/70 last:border-0 hover:bg-surface">
-              {r.map((cell, i) => (
-                <td key={i} className={cn("tabular px-3 py-2.5 text-ink-800", align?.[i] === "r" && "text-right")}>
-                  {cell}
-                </td>
+    <>
+      {/* Phones: one simple card per row, so no column slides off the screen */}
+      <ul className="divide-y divide-line/70 sm:hidden">
+        {rows.map((r, ri) => (
+          <li key={ri} className="py-3">
+            <div className="text-[15px] font-medium text-ink-900">{r[0]}</div>
+            <dl className={cn("mt-2 grid gap-x-3 gap-y-2", r.length > 3 ? "grid-cols-3" : "grid-cols-2")}>
+              {r.slice(1).map((cell, i) => (
+                <div key={i}>
+                  <dt className="text-xs text-ink-500">{cols[i + 1]}</dt>
+                  <dd className="tabular text-sm text-ink-800">{cell}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto sm:block">
+        <table className="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr className="border-b border-line text-[11px] tracking-wide text-ink-500 uppercase">
+              {cols.map((c, i) => (
+                <th key={c} className={cn("px-3 py-2 font-semibold", align?.[i] === "r" && "text-right")}>
+                  {c}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((r, ri) => (
+              <tr key={ri} className="border-b border-line/70 last:border-0 hover:bg-surface">
+                {r.map((cell, i) => (
+                  <td key={i} className={cn("tabular px-3 py-2.5 text-ink-800", align?.[i] === "r" && "text-right")}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -217,6 +238,9 @@ export function ViewHeader({ title, sub, actions }: { title: string; sub: string
 
 export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
   const growth = Math.round((monthlySales[7] / monthlySales[0] - 1) * 100);
+  // Phones show the four key figures first; the other four open on request.
+  const [allKpis, setAllKpis] = useState(false);
+  const more = allKpis ? undefined : "max-sm:hidden";
   return (
     <div>
       <ViewHeader
@@ -243,15 +267,12 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
           tone="teal"
           onClick={() => go("invoices")}
         />
-        <Kpi label="Expenses" value={rs(f.expenses)} sub="direct + indirect" tone="amber" />
         <Kpi
-          label="Net profit"
-          value={rs(f.net)}
-          delta={`${Math.abs(f.netDelta).toFixed(0)}%`}
-          down={f.netDelta < 0}
-          sub={`${f.margin.toFixed(1)}% margin`}
-          tone="leaf"
-          onClick={() => go("reports")}
+          label="Receivables"
+          value={rs(f.receivable)}
+          sub={`${rs(f.overdue)} past due`}
+          tone="rose"
+          onClick={() => go("receivables")}
         />
         <Kpi
           label="Cash & bank"
@@ -261,20 +282,6 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
           onClick={() => go("banking")}
         />
         <Kpi
-          label="Receivables"
-          value={rs(f.receivable)}
-          sub={`${rs(f.overdue)} past due`}
-          tone="rose"
-          onClick={() => go("receivables")}
-        />
-        <Kpi
-          label="Payables"
-          value={rs(totals.payable)}
-          sub="nothing past due"
-          tone="violet"
-          onClick={() => go("payables")}
-        />
-        <Kpi
           label="GST to pay (Nov)"
           value={rs(f.gstNet)}
           sub="GSTR-3B summary"
@@ -282,13 +289,41 @@ export function DashboardView({ f, period, go, ask, newInvoice }: Common) {
           onClick={() => go("gst")}
         />
         <Kpi
+          label="Net profit"
+          value={rs(f.net)}
+          delta={`${Math.abs(f.netDelta).toFixed(0)}%`}
+          down={f.netDelta < 0}
+          sub={`${f.margin.toFixed(1)}% margin`}
+          tone="leaf"
+          onClick={() => go("reports")}
+          className={more}
+        />
+        <Kpi label="Expenses" value={rs(f.expenses)} sub="direct + indirect" tone="amber" className={more} />
+        <Kpi
+          label="Payables"
+          value={rs(totals.payable)}
+          sub="nothing past due"
+          tone="violet"
+          onClick={() => go("payables")}
+          className={more}
+        />
+        <Kpi
           label="Invoices this month"
           value={String(gstNov.b2bInvoices + gstNov.b2cInvoices + f.addedCount)}
           sub="B2B + B2C"
           tone="teal"
           onClick={() => go("invoices")}
+          className={more}
         />
       </div>
+      <button
+        type="button"
+        onClick={() => setAllKpis((v) => !v)}
+        aria-expanded={allKpis}
+        className="mt-3 w-full rounded-xl border border-line bg-white py-2.5 text-sm font-semibold text-brand-700 sm:hidden"
+      >
+        {allKpis ? "Show fewer figures" : "Show 4 more figures"}
+      </button>
 
       <button
         type="button"
@@ -402,7 +437,7 @@ function LinkBtn({ onClick, children }: { onClick: () => void; children: React.R
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"
+      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold whitespace-nowrap text-brand-700 hover:underline"
     >
       {children} <ArrowRight className="size-3.5" aria-hidden />
     </button>
@@ -880,7 +915,7 @@ export function ReportsView({ go }: Common) {
               className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
             >
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-              {note} is part of GroNiq. In this free demo, try Profit & loss, the ageing reports, GST or Cash flow.
+              {note} is part of GroNiq. In this sample demo, try Profit & loss, the ageing reports, GST or Cash flow.
             </p>
           )}
         </>

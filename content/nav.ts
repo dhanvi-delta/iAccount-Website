@@ -27,7 +27,7 @@ export const footerColumns = [
   {
     title: "GroNiq",
     links: [
-      { label: "Free demo", href: "/free-demo" },
+      { label: "Sample demo", href: "/sample-demo" },
       { label: "Watch the films", href: "/watch" },
       { label: "All features", href: "/features" },
       { label: "GroNiq AI", href: "/ai" },
@@ -46,7 +46,7 @@ export const footerColumns = [
       { label: "Home", href: "/" },
       { label: "About us", href: "/about" },
       { label: "Switch to GroNiq", href: "/switch-to-groniq" },
-      { label: "Book a demo", href: "/demo" },
+      { label: "Book a live demo", href: "/demo" },
       { label: "Contact", href: "/contact" },
     ],
   },

@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: "/switch-to-iaccount", destination: "/switch-to-groniq", permanent: true },
       // No customer stories yet (only real, permitted ones will be added): send old links to About.
       { source: "/customers", destination: "/about", permanent: false },
+      // "Free demo" is now "Sample demo" (self-try); "Book a live demo" is the demo with Delta's team.
+      { source: "/free-demo", destination: "/sample-demo", permanent: true },
     ];
   },
   turbopack: {
