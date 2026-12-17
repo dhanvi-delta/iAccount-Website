@@ -53,19 +53,28 @@ const parts = [
 export function AiEquation() {
   return (
     <div>
-      <ol className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:gap-3">
+      <ol className="grid grid-cols-1 items-center gap-3 sm:gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:gap-3">
         {parts.map((p, i) => (
           <li key={p.name} className="contents">
             <div
               className={cn(
-                "fold rounded-[2rem] border border-line bg-white p-7 shadow-[0_24px_60px_-34px_rgb(11_125_137/0.55)] transition-transform duration-500 hover:rotate-0",
+                "fold rounded-[2rem] border border-line bg-white p-5 shadow-[0_24px_60px_-34px_rgb(11_125_137/0.55)] transition-transform duration-500 hover:rotate-0 sm:p-7",
                 p.tilt,
                 i === 1 && "border-accent-200 bg-linear-to-b from-accent-50 to-white",
               )}
             >
-              {p.art}
-              <p className="mt-5 text-[11px] font-semibold tracking-[0.18em] text-ink-500 uppercase">{p.kicker}</p>
-              <p className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-ink-900">{p.name}</p>
+              {/* Phones: icon beside the title. Larger screens: icon above. */}
+              <div className="flex items-center gap-4 sm:block">
+                <span className="shrink-0">{p.art}</span>
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.18em] text-ink-500 uppercase sm:mt-5">
+                    {p.kicker}
+                  </p>
+                  <p className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-ink-900">
+                    {p.name}
+                  </p>
+                </div>
+              </div>
               <ul className="mt-4 space-y-2">
                 {p.lines.map((l) => (
                   <li key={l} className="flex gap-2 text-sm text-ink-700">

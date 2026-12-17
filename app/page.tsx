@@ -1,7 +1,8 @@
-import { ArrowRight, Check, Eye, Lock, MessageCircle, PlayCircle } from "lucide-react";
+import { ArrowRight, Check, PlayCircle } from "lucide-react";
 import { Island } from "@/components/island";
 import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, FaqSection } from "@/components/sections/blocks";
+import { AiEquation } from "@/components/sections/ai-blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
 import { GrowthShield } from "@/components/sections/growth-shield";
 import { HeroAsk } from "@/components/sections/hero-ask";
@@ -162,7 +163,44 @@ export default function Home() {
       {/* 2 · Built for */}
       <ClientMarquee />
 
-      {/* 3 · Inside GroNiq: the features around one set of books */}
+      {/* 3 · The story: from bahi-khata to AI (why now) */}
+      <section className="py-12 md:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="From bahi-khata to AI"
+            title={
+              <>
+                Indian books have come a long way.
+                <br className="hidden sm:block" /> <span className="text-gradient">Yours can take the last step.</span>
+              </>
+            }
+            lead="Every generation made accounting faster. GroNiq makes it answer back."
+          />
+          <div className="mt-12">
+            <LazyDemo name="timeline" placeholder="min-h-[1200px] sm:min-h-[600px] lg:min-h-[320px]" />
+          </div>
+        </Container>
+      </section>
+
+      {/* 4 · The idea in one line: Books + AI = Answers */}
+      <section className="relative overflow-hidden bg-linear-to-b from-white to-brand-50/60 py-12 md:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="GroNiq + AI"
+            title={
+              <>
+                Books by GroNiq. <span className="text-gradient">Answers by AI.</span>
+              </>
+            }
+            lead="GroNiq keeps your books right. GroNiq AI, the AI inside it, reads them for you and answers in seconds, with the proof attached."
+          />
+          <div className="mt-12">
+            <AiEquation />
+          </div>
+        </Container>
+      </section>
+
+      {/* 5 · Inside GroNiq: the features around one set of books (what is in the books) */}
       <section className="overflow-hidden bg-linear-to-b from-brand-50/70 to-white py-12 md:py-20">
         <Container>
           <SectionHeading
@@ -185,10 +223,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 4 · Switch from Tally or Excel: high on the page for Tally and Excel users */}
+      {/* 6 · Switch from Tally or Excel: answers "can we move?" right after the features */}
       <SwitchSection />
 
-      {/* 5 · Meet GroNiq AI (Intelligence mode) */}
+      {/* 7 · Meet GroNiq AI: try it (the equation above already explains it, so no repeat cards here) */}
       <IntelligencePanel id="deltaiq">
         <Container className="py-12 md:py-20">
           <SectionHeading
@@ -196,38 +234,12 @@ export default function Home() {
             eyebrow="Meet GroNiq AI"
             title={
               <>
-                Books by GroNiq. <span className="text-gradient-night">Answers by AI.</span>
+                Ask your books anything.{" "}
+                <span className="text-gradient-night">Get the answer, the chart and the proof.</span>
               </>
             }
-            lead="GroNiq keeps your books right. GroNiq AI, built into it, reads them for you: press Alt+K on any screen and ask the way you'd ask your accountant. You get the answer, the chart and the report behind it."
+            lead="GroNiq AI lives inside GroNiq. Press Alt+K on any screen and ask the way you'd ask your accountant: typed or spoken, in your own words, even in Gujarati."
           />
-          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {[
-              {
-                icon: MessageCircle,
-                t: "Asks in your words",
-                d: "Type or speak, even in Gujarati: “Aaje bank ma ketla paisa chhe?”",
-              },
-              {
-                icon: Lock,
-                t: "Reads only, within your rights",
-                d: "It never enters or changes anything, and answers only from reports the person asking can open.",
-              },
-              {
-                icon: Eye,
-                t: "Shows its work",
-                d: "Every answer links to the report it came from, so you can check the same figures.",
-              },
-            ].map(({ icon: Icon, t, d }) => (
-              <div key={t} className="fold rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                <span className="grid size-11 place-items-center rounded-2xl bg-sun-400/15 text-sun-300">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <p className="mt-4 text-lg font-semibold text-white">{t}</p>
-                <p className="mt-1.5 text-base leading-relaxed text-brand-100/75">{d}</p>
-              </div>
-            ))}
-          </div>
           <div className="mt-10">
             <p className="mb-5 text-sm font-semibold tracking-[0.14em] text-sun-300 uppercase">
               Pick your role. Pick a question. Watch GroNiq AI answer.
@@ -242,10 +254,10 @@ export default function Home() {
         </Container>
       </IntelligencePanel>
 
-      {/* 5b · Mobile experience: GroNiq on a phone and on WhatsApp */}
+      {/* 8 · Mobile experience: GroNiq on a phone and on WhatsApp */}
       <MobileExperience />
 
-      {/* 6 · GST */}
+      {/* 9 · GST */}
       <section className="bg-surface py-12 md:py-20">
         <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28">
@@ -279,7 +291,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 7 · Plan finder: a personal setup in four questions, and a demo request */}
+      {/* 10 · Plan finder: a personal setup in four questions, and a demo request */}
       <section id="plan-finder" className="scroll-mt-24 py-12 md:py-20">
         <Container>
           <SectionHeading
@@ -297,10 +309,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 8 · FAQ */}
+      {/* 11 · FAQ */}
       <FaqSection groups={homeFaqGroups} lead="Everything people ask us about GroNiq and its AI, in one place." />
 
-      {/* 9 · CTA */}
+      {/* 12 · CTA */}
       <CtaBand source="home" />
     </>
   );

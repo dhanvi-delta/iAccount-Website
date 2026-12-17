@@ -49,33 +49,36 @@ export function BahiKhataTimeline() {
           transition={{ duration: 1.6, ease: "easeInOut" }}
         />
       </div>
-      <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div aria-hidden className="absolute top-10 bottom-10 left-10 w-0.5 bg-line sm:hidden" />
+      <ol className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         {steps.map((s, i) => (
           <m.li
             key={s.title}
             initial={reduce ? false : { opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.25 + i * 0.3, duration: 0.5 }}
-            className="relative flex flex-col items-center text-center"
+            className="relative flex items-start gap-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:text-center"
           >
             <div
               className={cn(
-                "relative z-10 grid size-34 place-items-center rounded-[2rem] border bg-white shadow-sm",
+                "relative z-10 grid size-20 shrink-0 place-items-center rounded-2xl border bg-white shadow-sm sm:size-34 sm:rounded-[2rem]",
                 s.highlight ? "border-accent-200 shadow-[0_0_0_6px_rgb(248_176_48/0.12)]" : "border-line",
               )}
             >
               {s.art}
             </div>
-            <p
-              className={cn(
-                "mt-5 text-[11px] font-semibold tracking-[0.18em] uppercase",
-                s.highlight ? "text-accent-700" : "text-ink-500",
-              )}
-            >
-              {s.era}
-            </p>
-            <h3 className="mt-1.5 text-lg font-semibold text-ink-900">{s.title}</h3>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-600">{s.text}</p>
+            <div className="min-w-0 pt-1 sm:pt-0">
+              <p
+                className={cn(
+                  "text-[11px] font-semibold tracking-[0.18em] uppercase sm:mt-5",
+                  s.highlight ? "text-accent-700" : "text-ink-500",
+                )}
+              >
+                {s.era}
+              </p>
+              <h3 className="mt-1 text-lg font-semibold text-ink-900 sm:mt-1.5">{s.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-600 sm:mx-auto sm:mt-2 sm:max-w-xs">{s.text}</p>
+            </div>
           </m.li>
         ))}
       </ol>
@@ -85,7 +88,7 @@ export function BahiKhataTimeline() {
 
 function BahiArt() {
   return (
-    <svg viewBox="0 0 96 96" className="size-24" aria-hidden>
+    <svg viewBox="0 0 96 96" className="size-14 sm:size-24" aria-hidden>
       <rect x="18" y="14" width="60" height="70" rx="6" fill="#b4283b" />
       <rect x="22" y="14" width="4" height="70" fill="#8e1d2e" />
       <path d="M48 14v70" stroke="#f3c44f" strokeWidth="3" />
@@ -100,7 +103,7 @@ function BahiArt() {
 
 function GridArt() {
   return (
-    <svg viewBox="0 0 96 96" className="size-24" aria-hidden>
+    <svg viewBox="0 0 96 96" className="size-14 sm:size-24" aria-hidden>
       <rect x="14" y="18" width="68" height="52" rx="6" fill="#fff" stroke="#9ca3af" strokeWidth="2" />
       {[30, 42, 54].map((y) => (
         <path key={y} d={`M14 ${y}h68`} stroke="#e5e7eb" strokeWidth="2" />
@@ -116,7 +119,7 @@ function GridArt() {
 
 function LiveArt() {
   return (
-    <svg viewBox="0 0 96 96" className="size-24" aria-hidden>
+    <svg viewBox="0 0 96 96" className="size-14 sm:size-24" aria-hidden>
       <rect x="12" y="16" width="72" height="62" rx="8" fill="#eefaf9" stroke="#a7e3e0" strokeWidth="2" />
       <rect x="18" y="22" width="28" height="16" rx="3" fill="#fff" stroke="#18a8a8" strokeWidth="1.5" />
       <rect x="50" y="22" width="28" height="16" rx="3" fill="#fff" stroke="#f8b030" strokeWidth="1.5" />
@@ -137,12 +140,12 @@ function LiveArt() {
 
 function AiArt() {
   return (
-    <div className="relative grid size-24 place-items-center">
+    <div className="relative grid size-14 place-items-center sm:size-24">
       <span className="absolute inset-3 rounded-full bg-sun-300/40 blur-xl" />
-      <span className="relative grid size-16 place-items-center rounded-2xl bg-accent-600 text-white shadow-lg">
-        <Sparkles className="size-7" aria-hidden />
+      <span className="relative grid size-11 place-items-center rounded-xl bg-accent-600 text-white shadow-lg sm:size-16 sm:rounded-2xl">
+        <Sparkles className="size-5 sm:size-7" aria-hidden />
       </span>
-      <span className="absolute top-2 right-0 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-semibold text-accent-700 shadow">
+      <span className="absolute -top-1 -right-2 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-semibold text-accent-700 shadow sm:top-2 sm:right-0">
         Ask
       </span>
     </div>

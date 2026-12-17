@@ -1,6 +1,5 @@
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
-import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, GoLiveSteps, PageHero } from "@/components/sections/blocks";
 import { StatsBand } from "@/components/sections/stats-band";
 import { Container, SectionHeading } from "@/components/ui/primitives";
@@ -53,24 +52,6 @@ export default function AboutPage() {
               With GroNiq AI, we&apos;re bringing AI into the books carefully: read-only, within each person&apos;s
               rights, and always showing where an answer came from.
             </p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-12 md:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="From bahi-khata to AI"
-            title={
-              <>
-                Indian books have come a long way.
-                <br className="hidden sm:block" /> <span className="text-gradient">Yours can take the last step.</span>
-              </>
-            }
-            lead="Every generation made accounting faster. GroNiq makes it answer back."
-          />
-          <div className="mt-12">
-            <LazyDemo name="timeline" placeholder="min-h-[1200px] sm:min-h-[600px] lg:min-h-[320px]" />
           </div>
         </Container>
       </section>
