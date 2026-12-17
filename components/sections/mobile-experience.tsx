@@ -136,6 +136,9 @@ export function MobileExperience() {
           <ButtonLink href="/demo">
             See it in a live demo <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
+          <ButtonLink href="/mobile" variant="secondary">
+            See the mobile app
+          </ButtonLink>
           <p className="text-sm text-ink-500">Screens show dummy data for an invented company, {demoCompany.name}.</p>
         </div>
       </Container>
