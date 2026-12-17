@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/json-ld";
 import { DeltaIQProvider } from "@/components/layout/deltaiq-launcher";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { site } from "@/content/site";
 import { organizationLd, softwareLd } from "@/lib/seo";
@@ -68,7 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <DeltaIQProvider>
-          <TopBar />
           <Header />
           <main id="main" className="flex-1">
             {children}
