@@ -212,6 +212,20 @@
   }
 }
 
+/*
+ * Phones: no text smaller than 12px, so every card stays readable.
+ * Unlayered on purpose, so it wins over the small size utilities below 768px only.
+ * Film stages are scaled like a video and keep their own sizes.
+ */
+@media (max-width: 767.98px) {
+  .text-\[9px\]:not(.film-stage *),
+  .text-\[10px\]:not(.film-stage *),
+  .text-\[10\.5px\]:not(.film-stage *),
+  .text-\[11px\]:not(.film-stage *) {
+    font-size: 12px;
+  }
+}
+
 /* Skip layout and paint for sections far below the fold until they scroll near. */
 @layer base {
   main > section:not(:first-child) {

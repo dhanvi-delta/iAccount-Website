@@ -3,6 +3,7 @@
 import { m, useInView } from "motion/react";
 import { useRef } from "react";
 import { profitBridge } from "@/content/demo-data";
+import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/lib/reduced-motion";
 
 type Bar = { label: string; value: number; kind: "total" | "minus" };
@@ -43,7 +44,30 @@ export function ProfitBridge() {
 
   return (
     <figure className="mx-auto w-full max-w-[1200px]">
-      <div className="no-scrollbar -mx-2 overflow-x-auto px-2">
+      {/* Phones: the same bridge as a simple list, readable without scrolling sideways */}
+      <ol className="space-y-3 sm:hidden">
+        {data.map((d) => (
+          <li key={d.label}>
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className={d.kind === "total" ? "font-semibold text-ink-900" : "text-ink-700"}>{d.label}</span>
+              <span className={cn("tabular font-semibold", d.kind === "minus" ? "text-rose-600" : "text-ink-900")}>
+                {d.kind === "minus" ? "−" : ""}
+                {Math.abs(d.value)}
+              </span>
+            </div>
+            <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface" aria-hidden>
+              <div
+                className={cn(
+                  "h-full rounded-full",
+                  d.kind === "minus" ? "bg-rose-400" : d.label === "Net profit" ? "bg-accent-500" : "bg-brand-600",
+                )}
+                style={{ width: `${(Math.abs(d.value) / data[0].value) * 100}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="no-scrollbar -mx-2 hidden overflow-x-auto px-2 sm:block">
         <svg
           ref={ref}
           viewBox={`0 0 ${W} ${H}`}

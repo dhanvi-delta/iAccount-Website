@@ -75,13 +75,14 @@ export function Header() {
         scrolled ? "border-line bg-white/85 backdrop-blur-xl" : "border-transparent bg-white",
       )}
     >
-      <nav ref={navRef} aria-label="Main" className="flex h-16 w-full items-center gap-6 px-4 sm:px-6 lg:h-18">
+      <nav ref={navRef} aria-label="Main" className="flex h-16 w-full items-center gap-4 px-4 sm:px-6 lg:h-18 xl:gap-6">
         <Link href="/" className="shrink-0" aria-label="GroNiq, home" onClick={() => setMenu(null)}>
           <Logo />
         </Link>
 
         <ul className="mx-auto hidden items-center gap-0.5 lg:flex xl:gap-1">
-          <li>
+          {/* Hidden while the GroNiq AI panel takes room on wide screens: the logo also goes home. */}
+          <li className="assistant-hide">
             <NavLink href="/" active={pathname === "/"}>
               <House className="size-3.5" aria-hidden />
               Home
@@ -140,7 +141,7 @@ export function Header() {
           )}
           <Link
             href="/sample-demo"
-            className={buttonClass("secondary", "sm", "assistant-hide hidden md:inline-flex lg:hidden xl:inline-flex")}
+            className={buttonClass("secondary", "sm", "assistant-hide hidden md:inline-flex lg:max-[1359px]:hidden")}
           >
             Try sample demo
           </Link>

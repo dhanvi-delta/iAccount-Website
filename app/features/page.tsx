@@ -10,7 +10,6 @@ import {
   InvoiceListMini,
   KpiGrid,
   MonthBarsMini,
-  InsightMini,
   ReportCenterMini,
 } from "@/components/product-ui/mocks";
 import { CtaBand, PageHero } from "@/components/sections/blocks";
@@ -49,7 +48,6 @@ function Visual({ id }: { id: string }) {
       return (
         <div className="space-y-2.5">
           <KpiGrid count={4} className="lg:grid-cols-2" />
-          <InsightMini />
           <MonthBarsMini />
         </div>
       );
@@ -142,7 +140,12 @@ export default function FeaturesPage() {
                     </div>
                   )}
                 </div>
-                <AppWindow title={`GroNiq · ${f.title}`} className={cn(i % 2 === 1 && "lg:order-1")} bodyClass="p-4">
+                {/* Screen pictures are dense: shown from tablets up. Phones get the plain-language summary. */}
+                <AppWindow
+                  title={`GroNiq · ${f.title}`}
+                  className={cn("hidden md:block", i % 2 === 1 && "lg:order-1")}
+                  bodyClass="p-4"
+                >
                   <Visual id={f.id} />
                 </AppWindow>
               </Container>
