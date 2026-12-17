@@ -114,7 +114,7 @@ export default function PricingPage() {
       />
 
       {/* Plans: one column each, aligned row by row */}
-      <section className="pt-2 pb-12 md:pb-16">
+      <section className="pt-8 pb-12 md:pt-12 md:pb-16">
         <Container>
           <ul className="grid grid-cols-1 gap-x-5 md:grid-cols-2 xl:grid-cols-4">
             {columns.map((c) => {
