@@ -1,4 +1,5 @@
 import {
+  Smartphone,
   ArrowLeftRight,
   ArrowRightLeft,
   BadgeCheck,
@@ -92,6 +93,8 @@ const EYEBROW_ICONS: Record<string, LucideIcon> = {
   pricing: IndianRupee,
   // Moving to GroNiq
   "switch to groniq": ArrowRightLeft,
+  "compare plans": Scale,
+  "mobile experience": Smartphone,
   "the move": Rocket,
   "how we get you live": Rocket,
   "with groniq": CircleCheckBig,
