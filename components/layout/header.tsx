@@ -1,10 +1,11 @@
 "use client";
 
 import { m, AnimatePresence } from "motion/react";
-import { ArrowRight, ChevronDown, House, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, ChevronDown, House, Menu, Phone, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { WhatsAppIcon } from "@/components/layout/whatsapp-button";
 import { buttonClass } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { companyMenu, featureMenu, industryMenu } from "@/content/nav";
@@ -256,10 +257,23 @@ export function Header() {
                 ))}
               </div>
             </div>
-            <div className="border-t border-line p-5">
+            <div className="space-y-2 border-t border-line p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
               <Link href="/demo" onClick={() => setMobile(false)} className={buttonClass("primary", "lg", "w-full")}>
                 Book a live demo
               </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <a href={site.phoneHref} className={buttonClass("secondary", "md", "w-full")}>
+                  <Phone className="size-4 text-brand-600" aria-hidden /> Call us
+                </a>
+                <a
+                  href={site.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass("secondary", "md", "w-full")}
+                >
+                  <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp
+                </a>
+              </div>
             </div>
           </m.div>
         )}

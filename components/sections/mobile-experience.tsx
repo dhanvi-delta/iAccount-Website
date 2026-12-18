@@ -1,13 +1,4 @@
-import {
-  ArrowRight,
-  Bell,
-  CalendarRange,
-  ChevronLeft,
-  CheckCheck,
-  Mic,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Bell, CalendarRange, ChevronLeft, CheckCheck, Mic, Smartphone, Sparkles } from "lucide-react";
 import { AppPhone, APP_H, APP_W, ScaledPhone } from "@/components/sections/app-screens";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, SectionHeading } from "@/components/ui/primitives";
@@ -78,16 +69,16 @@ export function MobileExperience() {
           </div>
           <p className="mt-4 text-center text-xs text-ink-500 sm:hidden">Swipe to see all four screens</p>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-10 hidden grid-cols-2 gap-4 md:grid lg:grid-cols-4">
           {points.map(({ icon: Icon, t, d }) => (
-            <li key={t} className="fold rounded-3xl border border-line bg-white p-4 sm:p-6">
-              <p className="flex flex-col items-start gap-2.5 font-semibold text-ink-900 sm:flex-row sm:items-center sm:gap-3">
+            <li key={t} className="fold rounded-3xl border border-line bg-white p-6">
+              <p className="flex items-center gap-3 font-semibold text-ink-900">
                 <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 {t}
               </p>
-              <p className="mt-3 hidden text-[15px] leading-relaxed text-ink-600 sm:block">{d}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{d}</p>
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { DeltaIQProvider } from "@/components/layout/deltaiq-launcher";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { site } from "@/content/site";
 import { organizationLd, softwareLd } from "@/lib/seo";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <WhatsAppButton />
+          <MobileActionBar />
         </DeltaIQProvider>
         <JsonLd data={[organizationLd, softwareLd]} />
       </body>

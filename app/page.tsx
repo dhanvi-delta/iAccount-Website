@@ -11,6 +11,7 @@ import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
 import { SwitchSection } from "@/components/sections/switch-section";
 import { ButtonLink } from "@/components/ui/button";
+import { ExpandOnPhones } from "@/components/ui/expand-on-phones";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { homeFaqGroups } from "@/content/faqs";
 
@@ -130,7 +131,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <GrowthShield />
+            <GrowthShield className="hidden md:block" />
           </div>
 
           <div id="product-film" className="relative mx-auto mt-16 max-w-6xl scroll-mt-24">
@@ -194,9 +195,30 @@ export default function Home() {
             }
             lead="GroNiq keeps your books right. GroNiq AI, the AI inside it, reads them for you and answers in seconds, with the proof attached."
           />
-          <div className="mt-12">
+          <div className="mt-12 hidden md:block">
             <AiEquation />
           </div>
+          {/* Phones: the same idea as one line instead of three tall cards */}
+          <ol
+            aria-label="Books plus AI equals answers"
+            className="mt-8 flex items-center justify-center gap-2 md:hidden"
+          >
+            <li className="rounded-full border border-line bg-white px-3.5 py-2 text-sm font-semibold text-ink-900 shadow-sm">
+              GroNiq
+            </li>
+            <li aria-hidden className="font-bold text-brand-600">
+              +
+            </li>
+            <li className="rounded-full border border-accent-200 bg-accent-50 px-3.5 py-2 text-sm font-semibold text-accent-800 shadow-sm">
+              GroNiq AI
+            </li>
+            <li aria-hidden className="font-bold text-brand-600">
+              =
+            </li>
+            <li className="rounded-full bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm">
+              Answers
+            </li>
+          </ol>
         </Container>
       </section>
 
@@ -287,7 +309,9 @@ export default function Home() {
               GST & TDS in GroNiq <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>
-          <LazyDemo name="gstr2b" placeholder="min-h-[1260px] sm:min-h-[745px]" />
+          <ExpandOnPhones label="Try the GSTR-2B match">
+            <LazyDemo name="gstr2b" placeholder="min-h-[1260px] sm:min-h-[745px]" />
+          </ExpandOnPhones>
         </Container>
       </section>
 
@@ -304,7 +328,9 @@ export default function Home() {
             lead="Answer four quick questions. See the plan, the modules to switch on and how Delta moves your data, then book a live demo built around it."
           />
           <div className="mt-10">
-            <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
+            <ExpandOnPhones label="Start the four questions" openOnHash="plan-finder">
+              <LazyDemo name="planFinder" placeholder="min-h-[1500px] lg:min-h-[760px]" />
+            </ExpandOnPhones>
           </div>
         </Container>
       </section>

@@ -90,7 +90,7 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                    className="inline-block rounded-full border border-line bg-white px-3 py-2 text-xs font-medium sm:py-1 text-ink-600 hover:border-brand-300 hover:text-brand-700"
                   >
                     {s.label}
                   </a>
@@ -103,10 +103,10 @@ export function Footer() {
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="lg:col-span-2">
               <p className="text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase">{col.title}</p>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-3">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-ink-700 hover:text-brand-700">
+                    <Link href={l.href} className="inline-block py-1.5 text-sm text-ink-700 hover:text-brand-700 sm:py-0">
                       {l.label}
                     </Link>
                   </li>
@@ -118,9 +118,9 @@ export function Footer() {
           {/* Contact */}
           <div className="lg:col-span-2">
             <p className="text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase">Talk to us</p>
-            <ul className="mt-4 space-y-3 text-sm text-ink-700">
+            <ul className="mt-3 space-y-1 text-sm text-ink-700 sm:mt-4 sm:space-y-3">
               <li>
-                <a href={site.phoneHref} className="inline-flex items-center gap-2 hover:text-brand-700">
+                <a href={site.phoneHref} className="inline-flex items-center gap-2 py-1.5 hover:text-brand-700 sm:py-0">
                   <Phone className="size-4 shrink-0 text-brand-600" aria-hidden /> {site.phone}
                 </a>
               </li>
@@ -129,7 +129,7 @@ export function Footer() {
                   href={site.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-brand-700"
+                  className="inline-flex items-center gap-2 py-1.5 hover:text-brand-700 sm:py-0"
                 >
                   <MessageCircle className="size-4 shrink-0 text-brand-600" aria-hidden /> WhatsApp us
                 </a>
@@ -137,7 +137,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex items-center gap-2 break-all hover:text-brand-700"
+                  className="inline-flex items-center gap-2 py-1.5 break-all hover:text-brand-700 sm:py-0"
                 >
                   <Mail className="size-4 shrink-0 text-brand-600" aria-hidden /> {site.email}
                 </a>
@@ -164,14 +164,14 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-ink-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {site.company} All rights reserved. Made in Ahmedabad, India.</p>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/privacy" className="hover:text-brand-700">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/privacy" className="py-1.5 hover:text-brand-700 sm:py-0">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-brand-700">
+            <Link href="/terms" className="py-1.5 hover:text-brand-700 sm:py-0">
               Terms
             </Link>
-            <a href={site.deltaUrl} className="hover:text-brand-700" target="_blank" rel="noopener noreferrer">
+            <a href={site.deltaUrl} className="py-1.5 hover:text-brand-700 sm:py-0" target="_blank" rel="noopener noreferrer">
               deltainfosoft.com ↗
             </a>
           </div>

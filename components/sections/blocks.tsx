@@ -5,6 +5,7 @@ import { DemoForm } from "@/components/sections/demo-form";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MotionBackground } from "@/components/sections/motion-background";
 import { Coin } from "@/components/ui/coin";
+import { ExpandOnPhones } from "@/components/ui/expand-on-phones";
 import { Container, Eyebrow, Keycap, SectionHeading } from "@/components/ui/primitives";
 import { JsonLd } from "@/components/json-ld";
 import type { Faq, FaqGroup } from "@/content/faqs";
@@ -128,7 +129,7 @@ export function FaqSection({
           <div className="lg:sticky lg:top-28">
             <SectionHeading align="left" eyebrow={eyebrow} title={title} lead={lead} />
             {groups.length > 1 && (
-              <nav aria-label="FAQ topics" className="mt-8">
+              <nav aria-label="FAQ topics" className="mt-8 max-md:hidden">
                 <ul className="space-y-1 border-l-2 border-line">
                   {groups.map((g) => (
                     <li key={g.label}>
@@ -146,7 +147,7 @@ export function FaqSection({
                 </ul>
               </nav>
             )}
-            <div className="fold mt-8 rounded-3xl border border-line bg-brand-50/60 p-6">
+            <div className="fold mt-8 rounded-3xl border border-line bg-brand-50/60 p-6 max-md:hidden">
               <p className="font-semibold text-ink-900">Still have a question?</p>
               <p className="mt-1 text-sm text-ink-600">Talk to the Delta team that builds and supports GroNiq.</p>
               <div className="mt-4 grid gap-2">
@@ -172,17 +173,29 @@ export function FaqSection({
           </div>
         </div>
         <div className="space-y-10 lg:col-span-8">
-          {groups.map((g, gi) => (
-            <div key={g.label} id={slug(g.label)} className="scroll-mt-28">
-              {groups.length > 1 && (
-                <h3 className="mb-4 flex items-center gap-3 text-sm font-semibold tracking-[0.16em] text-brand-700 uppercase">
-                  {g.label}
-                  <span className="h-px flex-1 bg-line" aria-hidden />
-                </h3>
-              )}
-              <FaqList faqs={g.faqs} openFirst={gi === 0} />
-            </div>
-          ))}
+          {groups.map((g, gi) => {
+            const group = (
+              <div id={slug(g.label)} className="scroll-mt-28">
+                {groups.length > 1 && (
+                  <h3 className="mb-4 flex items-center gap-3 text-sm font-semibold tracking-[0.16em] text-brand-700 uppercase">
+                    {g.label}
+                    <span className="h-px flex-1 bg-line" aria-hidden />
+                  </h3>
+                )}
+                <FaqList faqs={g.faqs} openFirst={gi === 0} />
+              </div>
+            );
+            // Phones: the first topic shows, the others open on tap (everything stays in the page).
+            return gi === 0 ? (
+              <div key={g.label}>{group}</div>
+            ) : (
+              <div key={g.label}>
+                <ExpandOnPhones label={`${g.label} questions (${g.faqs.length})`} openOnHash={slug(g.label)}>
+                  {group}
+                </ExpandOnPhones>
+              </div>
+            );
+          })}
           <p className="text-sm text-ink-500">{count} answers</p>
         </div>
       </Container>

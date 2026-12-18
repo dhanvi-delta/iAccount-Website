@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarClock, Check, FolderInput, UsersRound } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, SectionHeading } from "@/components/ui/primitives";
+import { cn } from "@/lib/cn";
 
 /**
  * Home: a short "Switch from Tally or Excel" section, placed high on the page,
@@ -32,6 +33,7 @@ const cards = [
   {
     icon: CalendarClock,
     t: "How long it takes",
+    phoneHidden: true,
     items: [
       "A written timeline after the needs study, based on your data and modules",
       "Keep Tally running until you're ready to switch",
@@ -67,8 +69,14 @@ export function SwitchSection() {
         </div>
 
         <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {cards.map(({ icon: Icon, t, items, note }) => (
-            <li key={t} className="fold flex flex-col rounded-3xl border border-line bg-white p-6">
+          {cards.map(({ icon: Icon, t, items, note, phoneHidden }) => (
+            <li
+              key={t}
+              className={cn(
+                "fold flex-col rounded-3xl border border-line bg-white p-6",
+                phoneHidden ? "hidden md:flex" : "flex",
+              )}
+            >
               <p className="flex items-center gap-3 text-lg font-semibold text-ink-900">
                 <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700">
                   <Icon className="size-5" aria-hidden />
