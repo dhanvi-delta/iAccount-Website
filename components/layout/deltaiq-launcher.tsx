@@ -87,7 +87,8 @@ export function DeltaIQProvider({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => open()}
             className={cn(
-              "fixed bottom-5 left-5 z-40 inline-flex size-13 items-center justify-center gap-2 rounded-full bg-accent-400 text-sm font-semibold text-night-950 shadow-[0_12px_32px_-10px_rgb(242_154_18/0.8)] transition hover:bg-accent-300 sm:size-auto sm:py-2.5 sm:pr-3 sm:pl-4",
+              // Tablets and up. Phones get this button in the bottom action bar (mobile-action-bar.tsx).
+              "fixed bottom-5 left-5 z-40 hidden size-13 items-center justify-center gap-2 rounded-full bg-accent-400 text-sm font-semibold text-night-950 shadow-[0_12px_32px_-10px_rgb(242_154_18/0.8)] transition hover:bg-accent-300 sm:inline-flex sm:size-auto sm:py-2.5 sm:pr-3 sm:pl-4",
               isOpen && "pointer-events-none opacity-0",
             )}
             aria-haspopup="dialog"
