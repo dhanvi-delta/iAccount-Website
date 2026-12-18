@@ -36,7 +36,7 @@ const points = [
 ];
 
 export function MobileExperience() {
-  const SCALE = 0.8;
+  const SCALE = 0.76;
   return (
     <section id="mobile" className="scroll-mt-24 overflow-hidden py-12 md:py-20">
       <Container>
@@ -49,11 +49,11 @@ export function MobileExperience() {
           }
           lead="Check sales, cash, dues and GST from the GroNiq app, or just message the GroNiq bot on WhatsApp. Same books, same numbers, wherever you are."
         />
-        <div className="relative mt-12 rounded-[2.5rem] bg-linear-to-b from-[#eef0fb] to-[#e9f6f6] px-4 py-10 sm:px-8">
-          <span className="absolute -top-3.5 right-8 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink-500 shadow-sm">
+        <div className="relative mt-12 rounded-[2.5rem] bg-linear-to-b from-[#eef0fb] to-[#e9f6f6] px-6 py-14 sm:px-12 sm:py-16">
+          <span className="absolute -top-3.5 right-10 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink-500 shadow-sm">
             Dummy data
           </span>
-          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:justify-items-center sm:gap-8 sm:overflow-visible sm:px-0 xl:flex xl:justify-center xl:gap-5">
+          <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:justify-items-center sm:gap-8 sm:overflow-visible sm:px-0 xl:flex xl:justify-center xl:gap-5">
             {(["summary", "sales", "bank"] as const).map((k) => (
               <div key={k} className="snap-center">
                 <ScaledPhone scale={SCALE}>
