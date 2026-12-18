@@ -24,6 +24,7 @@ const demos = {
   calculator: dynamic(() => import("@/components/signature/time-calculator").then((m) => m.TimeCalculator)),
   tourFilm: dynamic(() => import("@/components/film/tour-film").then((m) => m.TourFilm)),
   productFilm: dynamic(() => import("@/components/film/product-film").then((m) => m.ProductFilm)),
+  brandFilm: dynamic(() => import("@/components/film/brand-film").then((m) => m.BrandFilm)),
 };
 
 export type DemoName = keyof typeof demos;

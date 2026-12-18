@@ -44,6 +44,9 @@ export function Film({
   className,
   autoPlay = true,
   dark = true,
+  bare = false,
+  badge = true,
+  poster,
 }: {
   id: string;
   title: string;
@@ -51,6 +54,12 @@ export function Film({
   className?: string;
   autoPlay?: boolean;
   dark?: boolean;
+  /** No controls and no click-to-pause: a silent looping picture, for the home hero. */
+  bare?: boolean;
+  /** The "Sample data" badge. Turn off for films that show no figures. */
+  badge?: boolean;
+  /** Reduced motion rests on this frame (ms) instead of the end of the first chapter. */
+  poster?: number;
 }) {
   const total = useMemo(() => scenes.reduce((s, x) => s + x.duration, 0), [scenes]);
   const starts = useMemo(() => scenes.map((_, i) => scenes.slice(0, i).reduce((s, x) => s + x.duration, 0)), [scenes]);
@@ -100,9 +109,10 @@ export function Film({
   // Reduced motion: rest on a frame where each chapter is complete.
   useEffect(() => {
     if (!reduce || render) return;
-    const t0 = setTimeout(() => setT(starts[1] ? starts[1] + scenes[1].duration * 0.96 : 0), 0);
+    const rest = poster ?? (starts[1] ? starts[1] + scenes[1].duration * 0.96 : 0);
+    const t0 = setTimeout(() => setT(rest), 0);
     return () => clearTimeout(t0);
-  }, [reduce, render, starts, scenes]);
+  }, [reduce, render, starts, scenes, poster]);
 
   // Play when in view (unless paused by the visitor or reduced motion).
   useEffect(() => {
@@ -186,7 +196,7 @@ export function Film({
             transformOrigin: "0 0",
           }}
         >
-          <Stage scene={scene} p={p} index={i} count={scenes.length} dark={dark} />
+          <Stage scene={scene} p={p} index={i} count={scenes.length} dark={dark} badge={badge} />
         </div>
       </div>,
       document.body,
@@ -213,15 +223,17 @@ export function Film({
             opacity: scale ? 1 : 0,
           }}
         >
-          <Stage scene={scene} p={p} index={i} count={scenes.length} dark={dark} />
+          <Stage scene={scene} p={p} index={i} count={scenes.length} dark={dark} badge={badge} />
         </div>
-        <button
-          type="button"
-          onClick={toggle}
-          className="absolute inset-0 z-10 cursor-pointer"
-          aria-label={playing ? `Pause ${title}` : `Play ${title}`}
-        />
-        {!playing && (
+        {!bare && (
+          <button
+            type="button"
+            onClick={toggle}
+            className="absolute inset-0 z-10 cursor-pointer"
+            aria-label={playing ? `Pause ${title}` : `Play ${title}`}
+          />
+        )}
+        {!bare && !playing && (
           <span className="pointer-events-none absolute top-1/2 left-1/2 z-10 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-700 shadow-xl sm:size-20">
             {t >= total - 50 ? (
               <RotateCcw className="size-7" aria-hidden />
@@ -233,55 +245,57 @@ export function Film({
       </div>
 
       {/* Controls */}
-      <figcaption className="relative z-20 flex items-center gap-3 bg-night-950 px-3 py-2.5 text-white sm:px-4">
-        <button
-          type="button"
-          onClick={toggle}
-          className="grid size-8 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20"
-          aria-label={playing ? "Pause" : "Play"}
-        >
-          {playing ? (
-            <Pause className="size-4 fill-current" aria-hidden />
-          ) : (
-            <Play className="ml-0.5 size-4 fill-current" aria-hidden />
-          )}
-        </button>
-        <div className="flex min-w-0 flex-1 items-center gap-1" role="group" aria-label="Chapters">
-          {scenes.map((s, k) => {
-            const fill = k < i ? 1 : k === i ? p : 0;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => seek(starts[k] + 1)}
-                className="group/ch relative h-6 min-w-6 cursor-pointer"
-                style={{ flex: s.duration }}
-                aria-label={`Chapter ${k + 1}: ${s.chapter}`}
-                aria-current={k === i ? "step" : undefined}
-              >
-                <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/15 transition-all group-hover/ch:h-1.5">
-                  <span className="block h-full rounded-full bg-sun-400" style={{ width: `${fill * 100}%` }} />
-                </span>
-                <span className="pointer-events-none absolute bottom-full left-1/2 mb-1 hidden -translate-x-1/2 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-ink-900 group-hover/ch:block">
-                  {s.chapter}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <span className="hidden shrink-0 text-xs font-medium text-white/80 sm:inline">{scene.chapter}</span>
-        <span className="tabular shrink-0 font-mono text-[11px] text-white/60">
-          {fmtTime(t)} / {fmtTime(total)}
-        </span>
-        <button
-          type="button"
-          onClick={fullscreen}
-          className="hidden size-8 shrink-0 place-items-center rounded-full hover:bg-white/10 sm:grid"
-          aria-label="Full screen"
-        >
-          <Maximize2 className="size-4" aria-hidden />
-        </button>
-      </figcaption>
+      {!bare && (
+        <figcaption className="relative z-20 flex items-center gap-3 bg-night-950 px-3 py-2.5 text-white sm:px-4">
+          <button
+            type="button"
+            onClick={toggle}
+            className="grid size-8 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+            aria-label={playing ? "Pause" : "Play"}
+          >
+            {playing ? (
+              <Pause className="size-4 fill-current" aria-hidden />
+            ) : (
+              <Play className="ml-0.5 size-4 fill-current" aria-hidden />
+            )}
+          </button>
+          <div className="flex min-w-0 flex-1 items-center gap-1" role="group" aria-label="Chapters">
+            {scenes.map((s, k) => {
+              const fill = k < i ? 1 : k === i ? p : 0;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => seek(starts[k] + 1)}
+                  className="group/ch relative h-6 min-w-6 cursor-pointer"
+                  style={{ flex: s.duration }}
+                  aria-label={`Chapter ${k + 1}: ${s.chapter}`}
+                  aria-current={k === i ? "step" : undefined}
+                >
+                  <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/15 transition-all group-hover/ch:h-1.5">
+                    <span className="block h-full rounded-full bg-sun-400" style={{ width: `${fill * 100}%` }} />
+                  </span>
+                  <span className="pointer-events-none absolute bottom-full left-1/2 mb-1 hidden -translate-x-1/2 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-ink-900 group-hover/ch:block">
+                    {s.chapter}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="hidden shrink-0 text-xs font-medium text-white/80 sm:inline">{scene.chapter}</span>
+          <span className="tabular shrink-0 font-mono text-[11px] text-white/60">
+            {fmtTime(t)} / {fmtTime(total)}
+          </span>
+          <button
+            type="button"
+            onClick={fullscreen}
+            className="hidden size-8 shrink-0 place-items-center rounded-full hover:bg-white/10 sm:grid"
+            aria-label="Full screen"
+          >
+            <Maximize2 className="size-4" aria-hidden />
+          </button>
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -293,12 +307,14 @@ function Stage({
   index,
   count,
   dark,
+  badge,
 }: {
   scene: Scene;
   p: number;
   index: number;
   count: number;
   dark: boolean;
+  badge: boolean;
 }) {
   const fadeIn = Math.min(1, (p * scene.duration) / 350);
   const fadeOut = Math.min(1, ((1 - p) * scene.duration) / 350);
@@ -333,9 +349,11 @@ function Stage({
           <span className="text-[16px] text-white/80">{scene.caption}</span>
         </div>
       )}
-      <span className="absolute top-5 right-6 rounded-full bg-amber-100 px-3 py-1 text-[12px] font-bold tracking-wide text-amber-800 uppercase">
-        Sample data
-      </span>
+      {badge && (
+        <span className="absolute top-5 right-6 rounded-full bg-amber-100 px-3 py-1 text-[12px] font-bold tracking-wide text-amber-800 uppercase">
+          Sample data
+        </span>
+      )}
     </div>
   );
 }

@@ -650,9 +650,7 @@ function Outro(p: number) {
         Every click in this tour works in the sample demo.
       </p>
       <div className="mt-9 flex items-center gap-4" style={rise(seg(p, 0.35, 0.55))}>
-        <span className="rounded-full bg-sun-400 px-8 py-4 text-[21px] font-bold text-night-950">
-          Try sample demo
-        </span>
+        <span className="rounded-full bg-sun-400 px-8 py-4 text-[21px] font-bold text-night-950">Try sample demo</span>
         <span className="text-[17px] text-white/60">No sign-up · nothing is saved</span>
       </div>
     </div>
