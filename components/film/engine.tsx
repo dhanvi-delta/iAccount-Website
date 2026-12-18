@@ -334,7 +334,7 @@ function Stage({
         </div>
       )}
       <span className="absolute top-5 right-6 rounded-full bg-amber-100 px-3 py-1 text-[12px] font-bold tracking-wide text-amber-800 uppercase">
-        Dummy data
+        Sample data
       </span>
     </div>
   );

@@ -4,8 +4,9 @@ import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, FaqSection } from "@/components/sections/blocks";
 import { AiEquation } from "@/components/sections/ai-blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
-import { GrowthShield } from "@/components/sections/growth-shield";
+import { GstSection } from "@/components/sections/gst-section";
 import { HeroAsk } from "@/components/sections/hero-ask";
+import { HeroStage } from "@/components/sections/hero-stage";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
@@ -43,62 +44,38 @@ export default function Home() {
         </div>
 
         <Container className="relative pt-12 pb-12 md:pt-16 md:pb-16">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
-              <Eyebrow night>GroNiq · Accounts + AI</Eyebrow>
-              <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[3.4rem] lg:text-[3.2rem] xl:text-[3.9rem]">
-                <span className="assistant-wrap lg:whitespace-nowrap">Accounts kept </span>
-                <span className="whitespace-nowrap">
-                  right
+              <Eyebrow night>GST-ready accounting + AI</Eyebrow>
+              <h1 className="mt-6 text-[2.9rem] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[4rem] xl:text-[4.6rem]">
+                <span className="assistant-wrap block">Accounting that</span>
+                <span className="relative inline-block whitespace-nowrap">
+                  <span className="text-gradient-night">answers back.</span>
+                  {/* A hand-drawn underline that draws itself, in the check's amber */}
                   <svg
                     aria-hidden
-                    viewBox="0 0 48 40"
-                    className="ml-2 inline-block h-[0.72em] w-[0.86em] -translate-y-[0.06em] align-baseline"
+                    viewBox="0 0 300 18"
+                    className="absolute inset-x-0 -bottom-2 h-auto w-full sm:-bottom-3"
                   >
                     <path
-                      d="M6 22 L 18 33 L 42 7"
+                      d="M4 12 C 70 3, 160 2, 296 8"
                       fill="none"
                       stroke="#f8b030"
-                      strokeWidth="7"
+                      strokeWidth="3.2"
                       strokeLinecap="round"
-                      strokeLinejoin="round"
                       pathLength={1}
                       strokeDasharray="1"
                       strokeDashoffset="1"
                       className="animate-draw"
-                      style={{ animationDelay: "0.6s", animationDuration: "0.6s" }}
-                    />
-                  </svg>
-                </span>
-                <br />
-                <span className="text-gradient-night assistant-wrap lg:whitespace-nowrap">AI that helps you </span>
-                <span className="whitespace-nowrap">
-                  <span className="text-gradient-night">grow</span>
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 48 48"
-                    className="ml-2 inline-block h-[0.7em] w-[0.7em] -translate-y-[0.04em] align-baseline"
-                  >
-                    <path
-                      d="M8 40 L 40 8 M 18 8 H 40 V 30"
-                      fill="none"
-                      stroke="#ffd27a"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      pathLength={1}
-                      strokeDasharray="1"
-                      strokeDashoffset="1"
-                      className="animate-draw"
-                      style={{ animationDelay: "1.1s", animationDuration: "0.7s" }}
+                      style={{ animationDelay: "0.7s", animationDuration: "0.9s" }}
                     />
                   </svg>
                 </span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
-                <strong className="font-semibold text-white">GroNiq</strong> is GST-ready accounting for Indian
-                businesses, with AI built in. Ask your books anything in plain words and get the figure, a chart and the
-                report behind it: calculated from your books, never guessed.
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
+                <strong className="font-semibold text-white">GroNiq</strong> runs your billing, GST and ledgers for
+                Indian businesses. Then ask your books anything in plain words, in English, Hindi or Gujarati, and get
+                the figure, a chart and the report behind it: calculated from your books, never guessed.
               </p>
               <div className="mt-8">
                 <Island>
@@ -122,8 +99,8 @@ export default function Home() {
               <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-100/75">
                 {[
                   "GST, e-way bill & TDS ready",
-                  "Keyboard-first like you're used to",
-                  "Made & supported in Ahmedabad",
+                  "ClearTax filing partner",
+                  "Built & supported in Ahmedabad since 2010",
                 ].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Check className="size-4 text-sun-400" aria-hidden /> {t}
@@ -131,7 +108,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <GrowthShield className="hidden md:block" />
+            <HeroStage />
           </div>
 
           <div id="product-film" className="relative mx-auto mt-16 max-w-6xl scroll-mt-24">
@@ -279,41 +256,8 @@ export default function Home() {
       {/* 8 · Mobile experience: GroNiq on a phone and on WhatsApp */}
       <MobileExperience />
 
-      {/* 9 · GST */}
-      <section className="bg-surface py-12 md:py-20">
-        <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-28">
-            <SectionHeading
-              align="left"
-              eyebrow="GST & TDS"
-              title="Upload GSTR-2B. GroNiq does the matching."
-              lead="Download the JSON from the GST portal, upload it, and see which supplier bills match, which differ and which are missing, before you claim credit."
-            />
-            <ul className="mt-8 grid grid-cols-2 gap-2.5 text-sm">
-              {[
-                "GSTR-1",
-                "GSTR-3B",
-                "GSTR-2B reconciliation",
-                "E-way bill details",
-                "TDS reports",
-                "RCM register",
-                "MSME supplier payments",
-                "ClearTax partner",
-              ].map((x) => (
-                <li key={x} className="rounded-xl border border-line bg-white px-3 py-2 font-medium text-ink-800">
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/gst-tds" variant="secondary" className="mt-8">
-              GST & TDS in GroNiq <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-          </div>
-          <ExpandOnPhones label="Try the GSTR-2B match">
-            <LazyDemo name="gstr2b" placeholder="min-h-[1260px] sm:min-h-[745px]" />
-          </ExpandOnPhones>
-        </Container>
-      </section>
+      {/* 9 · GST: how 2B matching works, in three steps and four outcomes (no sample figures) */}
+      <GstSection />
 
       {/* 10 · Plan finder: a personal setup in four questions, and a demo request */}
       <section id="plan-finder" className="scroll-mt-24 py-12 md:py-20">
