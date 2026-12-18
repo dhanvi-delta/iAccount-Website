@@ -1,10 +1,11 @@
 import { ArrowRight, Check, PlayCircle } from "lucide-react";
+import Link from "next/link";
 import { Island } from "@/components/island";
 import { LazyDemo } from "@/components/lazy-demo";
 import { CtaBand, FaqSection } from "@/components/sections/blocks";
 import { AiEquation } from "@/components/sections/ai-blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
-import { GrowthShield } from "@/components/sections/growth-shield";
+import { GstSection } from "@/components/sections/gst-section";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MobileExperience } from "@/components/sections/mobile-experience";
@@ -18,142 +19,97 @@ import { homeFaqGroups } from "@/content/faqs";
 export default function Home() {
   return (
     <>
-      {/* 1 · Hero: the GroNiq mark come to life (shield, check, growth arrow), an ask bar that really answers, and the film */}
+      {/* 1 · Hero: the headline, an ask bar that really answers, and the brand film: a silent loop from
+          the bahi-khata ledger to software, GST, and asking your books (components/film/brand-film.tsx) */}
       <section className="relative overflow-hidden bg-night-950 text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-56 -left-40 size-[48rem] animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.32),transparent)]" />
-          <div className="absolute -top-24 right-[-10%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(36_156_192/0.25),transparent)]" />
-          <div className="absolute top-[34rem] left-1/3 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(248_176_48/0.14),transparent)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-          {/* The growth arrow from the mark, sweeping up behind the whole hero */}
-          <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[52rem] w-full">
-            <defs>
-              <linearGradient id="hero-grow" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stopColor="#18a8a8" stopOpacity="0" />
-                <stop offset="0.5" stopColor="#18a8a8" stopOpacity="0.16" />
-                <stop offset="1" stopColor="#249cc0" stopOpacity="0.28" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M-80 880 C 420 860, 980 640, 1350 120 L 1384 150 C 1010 680, 440 900, -80 905 Z"
-              fill="url(#hero-grow)"
-            />
-            <path d="M1300 92 L 1438 40 L 1414 186 Z" fill="#249cc0" fillOpacity="0.28" />
-          </svg>
+          <div className="absolute -top-56 left-1/2 size-[56rem] -translate-x-1/2 animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.34),transparent)]" />
+          <div className="absolute top-40 -right-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(36_156_192/0.22),transparent)]" />
+          <div className="absolute top-[44rem] -left-40 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(248_176_48/0.12),transparent)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
         </div>
 
-        <Container className="relative pt-12 pb-12 md:pt-16 md:pb-16">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6">
-            <div>
-              <Eyebrow night>GroNiq · Accounts + AI</Eyebrow>
-              <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[3.4rem] lg:text-[3.2rem] xl:text-[3.9rem]">
-                <span className="assistant-wrap lg:whitespace-nowrap">Accounts kept </span>
-                <span className="whitespace-nowrap">
-                  right
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 48 40"
-                    className="ml-2 inline-block h-[0.72em] w-[0.86em] -translate-y-[0.06em] align-baseline"
-                  >
-                    <path
-                      d="M6 22 L 18 33 L 42 7"
-                      fill="none"
-                      stroke="#f8b030"
-                      strokeWidth="7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      pathLength={1}
-                      strokeDasharray="1"
-                      strokeDashoffset="1"
-                      className="animate-draw"
-                      style={{ animationDelay: "0.6s", animationDuration: "0.6s" }}
-                    />
-                  </svg>
-                </span>
-                <br />
-                <span className="text-gradient-night assistant-wrap lg:whitespace-nowrap">AI that helps you </span>
-                <span className="whitespace-nowrap">
-                  <span className="text-gradient-night">grow</span>
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 48 48"
-                    className="ml-2 inline-block h-[0.7em] w-[0.7em] -translate-y-[0.04em] align-baseline"
-                  >
-                    <path
-                      d="M8 40 L 40 8 M 18 8 H 40 V 30"
-                      fill="none"
-                      stroke="#ffd27a"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      pathLength={1}
-                      strokeDasharray="1"
-                      strokeDashoffset="1"
-                      className="animate-draw"
-                      style={{ animationDelay: "1.1s", animationDuration: "0.7s" }}
-                    />
-                  </svg>
-                </span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-brand-100/80 sm:text-xl">
-                <strong className="font-semibold text-white">GroNiq</strong> is GST-ready accounting for Indian
-                businesses, with AI built in. Ask your books anything in plain words and get the figure, a chart and the
-                report behind it: calculated from your books, never guessed.
-              </p>
-              <div className="mt-8">
-                <Island>
-                  <HeroAsk align="left" />
-                </Island>
-              </div>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <ButtonLink href="/demo" size="lg">
-                  Book a live demo <ArrowRight className="size-4" aria-hidden />
-                </ButtonLink>
-                <ButtonLink href="/sample-demo" size="lg" variant="nightGhost">
-                  Try sample demo
-                </ButtonLink>
-                <a
-                  href="#product-film"
-                  className="inline-flex h-12 items-center gap-2 px-2 font-semibold text-sun-300 hover:text-sun-400"
+        <Container className="relative pt-14 pb-12 md:pt-20 md:pb-16">
+          <div className="mx-auto max-w-4xl text-center">
+            <Eyebrow night>GST-ready accounting + AI</Eyebrow>
+            <h1 className="mt-7 text-[2.9rem] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[4.4rem] lg:text-[5.4rem]">
+              <span className="assistant-wrap block">Accounting that</span>
+              <span className="relative inline-block whitespace-nowrap">
+                <span className="text-gradient-night">answers back.</span>
+                {/* A hand-drawn underline that draws itself, in the check's amber */}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 300 18"
+                  className="absolute inset-x-0 -bottom-2 h-auto w-full sm:-bottom-3"
                 >
-                  <PlayCircle className="size-5" aria-hidden /> Watch the film
-                </a>
-              </div>
-              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-100/75">
-                {[
-                  "GST, e-way bill & TDS ready",
-                  "Keyboard-first like you're used to",
-                  "Made & supported in Ahmedabad",
-                ].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="size-4 text-sun-400" aria-hidden /> {t}
-                  </li>
-                ))}
-              </ul>
+                  <path
+                    d="M4 12 C 70 3, 160 2, 296 8"
+                    fill="none"
+                    stroke="#f8b030"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDasharray="1"
+                    strokeDashoffset="1"
+                    className="animate-draw"
+                    style={{ animationDelay: "0.7s", animationDuration: "0.9s" }}
+                  />
+                </svg>
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed md:mt-8 md:text-lg text-pretty text-brand-100/80 sm:text-xl">
+              <strong className="font-semibold text-white">GroNiq</strong> runs your billing, GST and ledgers for Indian
+              businesses. Then ask your books anything in plain words, in English, Hindi or Gujarati, and get the
+              figure, a chart and the report behind it: calculated from your books, never guessed.
+            </p>
+            <div className="mt-9">
+              <Island>
+                <HeroAsk align="center" />
+              </Island>
             </div>
-            <GrowthShield className="hidden md:block" />
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <ButtonLink href="/demo" size="lg">
+                Book a live demo <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="/sample-demo" size="lg" variant="nightGhost" className="max-sm:hidden">
+                Try sample demo
+              </ButtonLink>
+              <Link
+                href="/watch"
+                className="inline-flex h-12 items-center gap-2 px-2 font-semibold text-sun-300 hover:text-sun-400 max-sm:hidden"
+              >
+                <PlayCircle className="size-5" aria-hidden /> Watch the product film
+              </Link>
+            </div>
+            <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-brand-100/75">
+              {[
+                "GST, e-way bill & TDS ready",
+                "ClearTax filing partner",
+                "Built & supported in Ahmedabad since 2010",
+              ].map((t, i) => (
+                <li key={t} className={`items-center gap-2 ${i === 0 ? "flex" : "hidden sm:flex"}`}>
+                  <Check className="size-4 text-sun-400" aria-hidden /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div id="product-film" className="relative mx-auto mt-16 max-w-6xl scroll-mt-24">
-            <p className="mb-4 text-center text-sm font-semibold tracking-[0.16em] text-sun-300 uppercase">
-              See GroNiq in 50 seconds
-            </p>
+          {/* The brand film: a silent loop, from the ledger to AI */}
+          <div className="relative mx-auto mt-10 max-w-6xl md:mt-16">
             <div
               aria-hidden
-              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.35),transparent)] blur-2xl"
+              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.38),transparent)] blur-2xl"
             />
-            <div className="relative">
+            <div className="relative rounded-[1.7rem] bg-linear-to-b from-white/30 via-white/10 to-white/0 p-px shadow-[0_70px_140px_-50px_rgb(0_0_0/0.85)]">
               <LazyDemo
-                name="productFilm"
-                placeholder="aspect-video rounded-[1.25rem] bg-night-950 ring-1 ring-white/10"
+                name="brandFilm"
+                props={{ bare: true }}
+                placeholder="aspect-video rounded-[1.6rem] bg-night-950"
               />
             </div>
-            <p className="relative mt-3 text-center text-xs text-brand-100/60">
-              Product film · Record, Comply, Understand, Ask, Control · dummy data for an invented company
-            </p>
           </div>
 
-          <div className="mt-14 border-t border-white/10 pt-10">
+          <div className="mt-14 hidden border-t border-white/10 pt-10 md:block">
             <Island>
               <StatsBand night />
             </Island>
@@ -279,41 +235,8 @@ export default function Home() {
       {/* 8 · Mobile experience: GroNiq on a phone and on WhatsApp */}
       <MobileExperience />
 
-      {/* 9 · GST */}
-      <section className="bg-surface py-12 md:py-20">
-        <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-28">
-            <SectionHeading
-              align="left"
-              eyebrow="GST & TDS"
-              title="Upload GSTR-2B. GroNiq does the matching."
-              lead="Download the JSON from the GST portal, upload it, and see which supplier bills match, which differ and which are missing, before you claim credit."
-            />
-            <ul className="mt-8 grid grid-cols-2 gap-2.5 text-sm">
-              {[
-                "GSTR-1",
-                "GSTR-3B",
-                "GSTR-2B reconciliation",
-                "E-way bill details",
-                "TDS reports",
-                "RCM register",
-                "MSME supplier payments",
-                "ClearTax partner",
-              ].map((x) => (
-                <li key={x} className="rounded-xl border border-line bg-white px-3 py-2 font-medium text-ink-800">
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/gst-tds" variant="secondary" className="mt-8">
-              GST & TDS in GroNiq <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-          </div>
-          <ExpandOnPhones label="Try the GSTR-2B match">
-            <LazyDemo name="gstr2b" placeholder="min-h-[1260px] sm:min-h-[745px]" />
-          </ExpandOnPhones>
-        </Container>
-      </section>
+      {/* 9 · GST: how 2B matching works, in three steps and four outcomes (no sample figures) */}
+      <GstSection />
 
       {/* 10 · Plan finder: a personal setup in four questions, and a demo request */}
       <section id="plan-finder" className="scroll-mt-24 py-12 md:py-20">

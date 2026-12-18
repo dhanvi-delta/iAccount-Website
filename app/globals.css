@@ -76,6 +76,10 @@
   --animate-rise-in: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-orbit: orbit 48s linear infinite;
   --animate-pop-in: pop-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  --animate-travel: travel 4.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  --animate-grow-x: grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-grow-y: grow-y 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-caret: caret 1s steps(2, start) infinite;
 
   @keyframes marquee {
     from {
@@ -142,6 +146,41 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes travel {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    8%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 0.625rem);
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes caret {
+    to {
+      opacity: 0;
     }
   }
   @keyframes glow {

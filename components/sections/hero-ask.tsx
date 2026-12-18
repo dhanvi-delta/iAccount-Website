@@ -77,12 +77,12 @@ export function HeroAsk({ align = "center" }: { align?: "center" | "left" }) {
           aria-label="Ask GroNiq AI"
           className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-accent-400 px-4 text-sm font-semibold text-night-950 transition hover:bg-accent-300"
         >
-          <span className="hidden sm:inline">Ask GroNiq AI</span>
+          <span className="hidden sm:inline">Ask</span>
           <ArrowUp className="size-4" aria-hidden />
         </button>
       </form>
       <p className={`mt-3 text-xs text-brand-100/70 ${align === "left" ? "text-left" : "text-center"}`}>
-        Try it now. Answers are calculated from the books of a demo company with dummy data. English, Hindi or Gujarati.
+        Try it now. Answers come from the books of a sample company, in English, Hindi or Gujarati.
       </p>
     </div>
   );
