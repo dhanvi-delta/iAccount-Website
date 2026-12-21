@@ -8,7 +8,7 @@ import { ClientMarquee } from "@/components/sections/client-marquee";
 import { GstSection } from "@/components/sections/gst-section";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { HeroSpotlight } from "@/components/sections/hero-spotlight";
-import { HeroStage } from "@/components/sections/hero-stage";
+import { HeroPhone, HeroStage } from "@/components/sections/hero-stage";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
@@ -68,8 +68,14 @@ export default function Home() {
                 <strong className="font-semibold text-white">
                   GroNiq is GST-ready accounting software for Indian businesses.
                 </strong>{" "}
-                Ask your books anything, in English, Hindi or Gujarati, and get the answer with the report behind it.
+                <span className="max-sm:hidden">
+                  Ask your books anything, in English, Hindi or Gujarati, and get the answer with the report behind it.
+                </span>
               </p>
+              {/* Phones: the story sits right under the headline, so it is seen first */}
+              <div className="mt-6 md:hidden">
+                <HeroPhone />
+              </div>
               <div className="mt-6">
                 <Island>
                   <HeroAsk align="left" />
@@ -109,7 +115,7 @@ export default function Home() {
             </div>
 
             {/* Right: the product at work, four scenes on a loop, with proof pills on its edges */}
-            <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+            <div className="relative mx-auto w-full max-w-[34rem] max-md:hidden lg:max-w-none">
               <HeroStage />
               {[
                 { icon: Check, text: "GST, e-way bill & TDS ready", pos: "-top-8 -left-4 xl:-left-8" },

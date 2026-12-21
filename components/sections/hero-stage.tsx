@@ -4,6 +4,8 @@ import {
   ArrowRight,
   CalendarClock,
   Check,
+  ChevronLeft,
+  ChevronRight,
   FileCheck2,
   Files,
   Hourglass,
@@ -16,18 +18,18 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { cn } from "@/lib/cn";
 import { inr, inrShort } from "@/lib/format";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { bankAccounts, demoCompany, gstNov, recentInvoices, topCustomers, totals } from "@/content/demo-data";
 
 /**
- * The home hero's product stage: a small GroNiq window that plays four scenes in turn (ask in your
- * language, post a bill, see GST ready, ask on WhatsApp). Each scene is built from the sample books
- * in content/demo-data.ts and is labelled "Sample data". It moves on by itself (7 s a scene, the
- * progress bar under each tab shows how long is left), pauses while a mouse is over it, and a tap on
- * a tab jumps to that scene. Reduced motion: no autoplay, the first scene is shown finished.
+ * The home hero's product story, told in six chapters (problem, record, comply, ask, phone, result).
+ * Each scene is built from the sample books in content/demo-data.ts and is labelled "Sample data".
+ * `HeroStage` is the window for tablets and desktops; `HeroPhone` is the phone-shaped, stories-style
+ * version for phones. Both move on by themselves, pause on a mouse over (window) or a finger held
+ * (phone), and can be jumped around. Reduced motion: no autoplay, the first chapter is shown finished.
  */
 
 /**
@@ -255,7 +257,7 @@ function Gst() {
           >
             <span className="text-sm font-semibold text-white">{n}</span>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300">
-              Ready
+              <span className="max-md:hidden">Ready</span>
               <span
                 className="grid size-5 animate-pop-in place-items-center rounded-full bg-accent-600 text-white"
                 style={at(0.7 + i * 0.3)}
@@ -459,31 +461,66 @@ function Caption({ pair }: { pair: number }) {
   );
 }
 
-export function HeroStage({ className }: { className?: string }) {
+/** The chapter state shared by the desktop window and the phone version. */
+function useStory() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [round, setRound] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
-
   const lang = pick ?? round % LANGS.length;
-  const go = (i: number) => {
-    setActive(i);
-    setPaused(false);
+  const n = SCENES.length;
+  return {
+    reduce,
+    active,
+    round,
+    paused,
+    setPaused,
+    lang,
+    setPick,
+    go: (i: number) => {
+      setActive(i);
+      setPaused(false);
+    },
+    next: () => {
+      if (active === n - 1) {
+        setRound((r) => r + 1);
+        setPick(null);
+      }
+      setActive((a) => (a + 1) % n);
+    },
+    prev: () => setActive((a) => (a - 1 + n) % n),
   };
-  const next = () => {
-    if (active === SCENES.length - 1) {
-      setRound((r) => r + 1);
-      setPick(null);
-    }
-    setActive((a) => (a + 1) % SCENES.length);
-  };
+}
+
+/** The caption (for the fixing chapters) and the chapter's scene. */
+function SceneView({ active, lang, onPick }: { active: number; lang: number; onPick: (i: number) => void }) {
+  const sc = SCENES[active];
+  return (
+    <div className="flex h-full flex-col">
+      {"pair" in sc && <Caption pair={sc.pair} />}
+      <div className="min-h-0 flex-1">
+        {active === 0 && <Problem />}
+        {active === 1 && <Bill />}
+        {active === 2 && <Gst />}
+        {active === 3 && <Ask lang={lang} onPick={onPick} />}
+        {active === 4 && <WhatsApp />}
+        {active === 5 && <Result />}
+      </div>
+    </div>
+  );
+}
+
+/** Tablets and desktops: a window with six tabs. */
+export function HeroStage({ className }: { className?: string }) {
+  const st = useStory();
+  const { reduce, active, round, paused, lang } = st;
 
   return (
     <div
       className={cn("relative", className)}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && st.setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && st.setPaused(false)}
     >
       <div
         aria-hidden
@@ -507,28 +544,24 @@ export function HeroStage({ className }: { className?: string }) {
           </div>
 
           {/* tabs, each with its own progress bar */}
-          <div
-            role="tablist"
-            aria-label="What GroNiq does"
-            className="grid grid-cols-6 gap-1 px-2.5 pt-3 sm:gap-1.5 sm:px-3"
-          >
-            {SCENES.map((s, i) => {
+          <div role="tablist" aria-label="What GroNiq does" className="grid grid-cols-6 gap-1.5 px-3 pt-3">
+            {SCENES.map((sc, i) => {
               const on = i === active;
               return (
                 <button
-                  key={s.id}
+                  key={sc.id}
                   role="tab"
                   type="button"
                   aria-selected={on}
-                  onClick={() => go(i)}
+                  onClick={() => st.go(i)}
                   className={cn(
                     "group rounded-xl px-1 pt-2 pb-1.5 text-center transition",
                     on ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/6 hover:text-white",
                   )}
                 >
-                  <span className="flex items-center justify-center gap-1 text-[12px] font-semibold sm:text-[13px]">
-                    <s.icon className={cn("size-4 shrink-0", on && "text-sun-400")} aria-hidden />
-                    <span className="max-sm:hidden">{s.label}</span>
+                  <span className="flex items-center justify-center gap-1 text-[13px] font-semibold">
+                    <sc.icon className={cn("size-4 shrink-0", on && "text-sun-400")} aria-hidden />
+                    {sc.label}
                   </span>
                   <span className="mt-2 block h-0.5 overflow-hidden rounded-full bg-white/12">
                     {on && !reduce ? (
@@ -536,10 +569,10 @@ export function HeroStage({ className }: { className?: string }) {
                         key={`${round}-${active}`}
                         className="hs-progress block h-full origin-left rounded-full bg-sun-400"
                         style={{
-                          animationDuration: `${SCENES[active].ms}ms`,
+                          animationDuration: `${sc.ms}ms`,
                           animationPlayState: paused ? "paused" : "running",
                         }}
-                        onAnimationEnd={next}
+                        onAnimationEnd={st.next}
                       />
                     ) : (
                       <span
@@ -555,23 +588,134 @@ export function HeroStage({ className }: { className?: string }) {
             })}
           </div>
 
-          {/* the scene */}
-          {/* on phones the tabs show icons only, so the chapter's name sits here */}
-          <p className="px-4 pt-2 text-center text-[12px] font-semibold tracking-wider text-sun-300 uppercase sm:hidden">
-            {active + 1} of {SCENES.length} · {SCENES[active].label}
-          </p>
-          <div role="tabpanel" className="h-[29rem] overflow-hidden p-3.5 sm:p-4 sm:pb-6 lg:h-[32rem]">
-            <div key={`${round}-${active}-${lang}`} className="flex h-full flex-col">
-              {"pair" in SCENES[active] && <Caption pair={SCENES[active].pair} />}
-              <div className="min-h-0 flex-1">
-                {active === 0 && <Problem />}
-                {active === 1 && <Bill />}
-                {active === 2 && <Gst />}
-                {active === 3 && <Ask lang={lang} onPick={setPick} />}
-                {active === 4 && <WhatsApp />}
-                {active === 5 && <Result />}
-              </div>
+          <div role="tabpanel" className="h-[29rem] overflow-hidden p-4 pb-6 lg:h-[32rem]">
+            <div key={`${round}-${active}-${lang}`} className="h-full">
+              <SceneView active={active} lang={lang} onPick={st.setPick} />
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Phones: the same story in a phone-shaped frame, built like a stories viewer. Segmented bars on top
+ * show where you are, a swipe left or right (or the arrows) changes chapter, and holding a finger on
+ * the screen pauses it. Meant to be seen at the top of the page, right under the headline.
+ */
+export function HeroPhone({ className }: { className?: string }) {
+  const st = useStory();
+  const { reduce, active, round, paused, lang } = st;
+  const x0 = useRef<number | null>(null);
+  const sc = SCENES[active];
+
+  const onStart = (e: TouchEvent) => {
+    x0.current = e.touches[0].clientX;
+    st.setPaused(true);
+  };
+  const onEnd = (e: TouchEvent) => {
+    st.setPaused(false);
+    if (x0.current === null) return;
+    const dx = e.changedTouches[0].clientX - x0.current;
+    x0.current = null;
+    if (dx < -45) st.next();
+    else if (dx > 45) st.prev();
+  };
+
+  return (
+    <div className={cn("relative mx-auto w-full max-w-[22rem] text-left", className)}>
+      <div
+        aria-hidden
+        className="absolute -inset-4 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.42),transparent)] blur-2xl"
+      />
+      {/* the phone */}
+      <div className="relative rounded-[2.6rem] border border-white/20 bg-night-950 p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
+        <div className="relative overflow-hidden rounded-[2.1rem] bg-night-900">
+          <div
+            aria-hidden
+            className="absolute top-2 left-1/2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-night-950"
+          />
+
+          {/* stories bar: one segment per chapter */}
+          <div className="flex gap-1 px-4 pt-9" role="group" aria-label="Chapters">
+            {SCENES.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-label={`${c.label}, chapter ${i + 1} of ${SCENES.length}`}
+                aria-current={i === active}
+                onClick={() => st.go(i)}
+                className="group -my-3 flex-1 py-3"
+              >
+                <span className="block h-1 overflow-hidden rounded-full bg-white/15">
+                  {i === active && !reduce ? (
+                    <span
+                      key={`${round}-${active}`}
+                      className="hs-progress block h-full origin-left rounded-full bg-sun-400"
+                      style={{ animationDuration: `${c.ms}ms`, animationPlayState: paused ? "paused" : "running" }}
+                      onAnimationEnd={st.next}
+                    />
+                  ) : (
+                    <span
+                      className={cn(
+                        "block h-full rounded-full bg-sun-400",
+                        i < active || (i === active && reduce) ? "w-full" : "w-0",
+                      )}
+                    />
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* app header */}
+          <div className="flex items-center gap-2.5 px-4 pt-3">
+            <span className="grid size-8 place-items-center rounded-xl bg-sun-400/15 text-sun-400">
+              <sc.icon className="size-4" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm leading-tight font-bold text-white">{sc.label}</p>
+              <p className="truncate text-[12px] leading-tight text-white/60">
+                Chapter {active + 1} of {SCENES.length} · {demoCompany.short}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full border border-sun-400/40 bg-sun-400/10 px-2 py-0.5 text-[12px] font-semibold text-sun-300">
+              Sample data
+            </span>
+          </div>
+
+          {/* the chapter: swipe to change, hold to pause */}
+          <div
+            className="h-[30rem] touch-pan-y overflow-hidden px-3 pt-3 pb-2"
+            onTouchStart={onStart}
+            onTouchEnd={onEnd}
+            onTouchCancel={() => st.setPaused(false)}
+          >
+            <div key={`${round}-${active}-${lang}`} className="h-full">
+              <SceneView active={active} lang={lang} onPick={st.setPick} />
+            </div>
+          </div>
+
+          {/* controls */}
+          <div className="flex items-center justify-between gap-2 border-t border-white/10 px-3 py-2">
+            <button
+              type="button"
+              onClick={st.prev}
+              aria-label="Previous chapter"
+              className="grid size-11 place-items-center rounded-full bg-white/8 text-white active:bg-white/15"
+            >
+              <ChevronLeft className="size-5" aria-hidden />
+            </button>
+            <p className="text-[12px] font-medium text-white/60">Swipe, or hold to pause</p>
+            <button
+              type="button"
+              onClick={st.next}
+              aria-label="Next chapter"
+              className="grid size-11 place-items-center rounded-full bg-sun-400 text-night-950 active:bg-sun-300"
+            >
+              <ChevronRight className="size-5" aria-hidden />
+            </button>
           </div>
         </div>
       </div>
