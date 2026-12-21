@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
+import { LazyDemo } from "@/components/lazy-demo";
 import { JsonLd } from "@/components/json-ld";
 import { IndustryFlow } from "@/components/industry/industry-flow";
 import { CtaBand } from "@/components/sections/blocks";
@@ -111,8 +112,28 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
             </ButtonLink>
           </div>
 
-          <div className="mt-12 rounded-[1.75rem] border border-white/10 bg-white/4 p-5 shadow-[0_50px_120px_-50px_rgb(0_0_0/0.8)] backdrop-blur-sm sm:p-8 md:mt-10">
-            <IndustryFlow steps={ind.flow} industry={ind.name} />
+          {/* The hero film: how work moves in this industry, a silent looping animation (IndustryFilm) */}
+          <div className="relative mx-auto mt-12 md:mt-14">
+            <div
+              aria-hidden
+              className="absolute -inset-x-8 -inset-y-6 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.36),transparent)] blur-2xl"
+            />
+            <div className="relative rounded-[1.7rem] bg-linear-to-b from-white/30 via-white/10 to-white/0 p-px shadow-[0_70px_140px_-50px_rgb(0_0_0/0.85)]">
+              <LazyDemo
+                name="industryFilm"
+                props={{ slug: ind.slug }}
+                placeholder="aspect-video rounded-[1.6rem] bg-night-950"
+              />
+            </div>
+          </div>
+
+          {/* Phones: the film is small, so the steps are listed in words underneath, opened on a tap */}
+          <div className="mt-6 md:hidden">
+            <ExpandOnPhones label="See the steps" night>
+              <div className="rounded-[1.5rem] border border-white/10 bg-white/4 p-5">
+                <IndustryFlow steps={ind.flow} industry={ind.name} />
+              </div>
+            </ExpandOnPhones>
           </div>
         </Container>
       </section>
