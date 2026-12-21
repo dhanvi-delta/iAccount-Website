@@ -1,4 +1,4 @@
-import { ArrowRight, Check, PlayCircle } from "lucide-react";
+import { ArrowRight, Check, Languages, PlayCircle, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { Island } from "@/components/island";
 import { LazyDemo } from "@/components/lazy-demo";
@@ -7,6 +7,7 @@ import { AiEquation } from "@/components/sections/ai-blocks";
 import { ClientMarquee } from "@/components/sections/client-marquee";
 import { GstSection } from "@/components/sections/gst-section";
 import { HeroAsk } from "@/components/sections/hero-ask";
+import { HeroSpotlight } from "@/components/sections/hero-spotlight";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
@@ -15,6 +16,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ExpandOnPhones } from "@/components/ui/expand-on-phones";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { homeFaqGroups } from "@/content/faqs";
+import { industries } from "@/content/industries";
 
 export default function Home() {
   return (
@@ -29,10 +31,11 @@ export default function Home() {
           <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
         </div>
 
-        <Container className="relative pt-14 pb-12 md:pt-20 md:pb-16">
+        <HeroSpotlight />
+        <Container className="relative pt-10 pb-12 md:pt-14 md:pb-16">
           <div className="mx-auto max-w-4xl text-center">
-            <Eyebrow night>GST-ready accounting + AI</Eyebrow>
-            <h1 className="mt-7 text-[2.9rem] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[4.4rem] lg:text-[5.4rem]">
+            <Eyebrow night>GST accounting software + AI</Eyebrow>
+            <h1 className="mt-6 text-[2.9rem] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[4.2rem] lg:text-[4.7rem]">
               <span className="assistant-wrap block">Accounting that</span>
               <span className="relative inline-block whitespace-nowrap">
                 <span className="text-gradient-night">answers back.</span>
@@ -57,17 +60,19 @@ export default function Home() {
                 </svg>
               </span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed md:mt-8 md:text-lg text-pretty text-brand-100/80 sm:text-xl">
-              <strong className="font-semibold text-white">GroNiq</strong> runs your billing, GST and ledgers for Indian
-              businesses. Then ask your books anything in plain words, in English, Hindi or Gujarati, and get the
-              figure, a chart and the report behind it: calculated from your books, never guessed.
+            {/* In plain words: what this is, and who it is for. */}
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-pretty text-brand-100/85 md:mt-7 md:text-lg sm:text-xl">
+              <strong className="font-semibold text-white">
+                GroNiq is GST-ready accounting software for Indian businesses.
+              </strong>{" "}
+              Ask your books anything, in English, Hindi or Gujarati, and get the answer with the report behind it.
             </p>
-            <div className="mt-9">
+            <div className="mt-6">
               <Island>
                 <HeroAsk align="center" />
               </Island>
             </div>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <ButtonLink href="/demo" size="lg">
                 Book a live demo <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -81,35 +86,63 @@ export default function Home() {
                 <PlayCircle className="size-5" aria-hidden /> Watch the product film
               </Link>
             </div>
-            <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-brand-100/75">
-              {[
-                "GST, e-way bill & TDS ready",
-                "ClearTax filing partner",
-                "Built & supported in Ahmedabad since 2010",
-              ].map((t, i) => (
-                <li key={t} className={`items-center gap-2 ${i === 0 ? "flex" : "hidden sm:flex"}`}>
-                  <Check className="size-4 text-sun-400" aria-hidden /> {t}
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* The brand film: a silent loop, from the ledger to AI */}
-          <div className="relative mx-auto mt-10 max-w-6xl md:mt-16">
-            <div
-              aria-hidden
-              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.38),transparent)] blur-2xl"
-            />
-            <div className="relative rounded-[1.7rem] bg-linear-to-b from-white/30 via-white/10 to-white/0 p-px shadow-[0_70px_140px_-50px_rgb(0_0_0/0.85)]">
-              <LazyDemo
-                name="brandFilm"
-                props={{ bare: true }}
-                placeholder="aspect-video rounded-[1.6rem] bg-night-950"
-              />
+            {/* Who it is for: every industry, one tap away */}
+            <div className="mt-6">
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-brand-100/55 uppercase">Built for</p>
+              <ul className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 lg:-mx-40">
+                {industries.map((i) => (
+                  <li key={i.slug} className="shrink-0">
+                    <Link
+                      href={`/industries/${i.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/6 px-3.5 py-1.5 text-sm font-medium text-white/90 transition hover:border-sun-400/60 hover:bg-sun-400/10 hover:text-white"
+                    >
+                      {i.short} <ArrowRight className="size-3.5 text-sun-400" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div className="mt-14 hidden border-t border-white/10 pt-10 md:block">
+          {/* The brand film in a frame with a slowly travelling light, and three proof pills on its edges */}
+          <div className="relative mx-auto mt-10 max-w-6xl md:mt-14">
+            <div
+              aria-hidden
+              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.4),transparent)] blur-2xl"
+            />
+            <div className="relative overflow-hidden rounded-[1.8rem] p-0.5 shadow-[0_70px_140px_-50px_rgb(0_0_0/0.85)]">
+              <div
+                aria-hidden
+                className="absolute -inset-[70%] animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_0deg,rgb(255_255_255/0.12)_0_55%,#18a8a8_72%,#f8b030_88%,rgb(255_255_255/0.12)_100%)]"
+              />
+              <div className="relative overflow-hidden rounded-[1.7rem] bg-night-950">
+                <LazyDemo
+                  name="brandFilm"
+                  props={{ bare: true }}
+                  placeholder="aspect-video rounded-[1.6rem] bg-night-950"
+                />
+              </div>
+            </div>
+            {[
+              { icon: Check, text: "GST, e-way bill & TDS ready", pos: "-top-4 left-6" },
+              { icon: Languages, text: "English · हिंदी · ગુજરાતી", pos: "-top-4 right-8" },
+              { icon: Smartphone, text: "App + WhatsApp bot", pos: "-bottom-4 left-10" },
+            ].map(({ icon: Icon, text, pos }, i) => (
+              <div
+                key={text}
+                className={`absolute z-10 hidden animate-float items-center gap-2 rounded-full border border-white/20 bg-night-900/85 py-2 pr-4 pl-2.5 text-sm font-semibold text-white shadow-[0_16px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur md:flex ${pos}`}
+                style={{ animationDelay: `${i * 1.3}s` }}
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-sun-400 text-night-950">
+                  <Icon className="size-3.5" aria-hidden strokeWidth={2.6} />
+                </span>
+                {text}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 hidden border-t border-white/10 pt-10 md:block">
             <Island>
               <StatsBand night />
             </Island>
