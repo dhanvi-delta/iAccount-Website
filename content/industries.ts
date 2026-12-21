@@ -8,6 +8,12 @@ export type Industry = {
   intro: string;
   pains: string[];
   solves: { title: string; text: string }[];
+  /**
+   * How work moves in this industry, first step to the books. Drives the animated flow in the
+   * industry page hero. Drafted from the pains and solves above: the owner should confirm the steps
+   * (docs/TODO-owner.md item 34).
+   */
+  flow: { label: string; title: string; text: string }[];
   /** id of a GroNiq AI sample conversation */
   ask: string;
 };
@@ -37,6 +43,38 @@ export const industries: Industry[] = [
       },
       { title: "Fixed assets", text: "Plant and machinery from capital WIP to the asset register." },
     ],
+    flow: [
+      {
+        label: "Gate entry",
+        title: "Gate entry first",
+        text: "No goods receipt without a gate entry, so nothing reaches the store unrecorded.",
+      },
+      {
+        label: "GRN",
+        title: "Goods receipt note",
+        text: "The store records what actually arrived, against the gate entry.",
+      },
+      {
+        label: "Purchase bill",
+        title: "Purchase bill from the GRN",
+        text: "GRNs flow into purchase entries, so the bill agrees with what the store received.",
+      },
+      {
+        label: "Ledger",
+        title: "Straight to the ledger",
+        text: "Items, parties and ledgers are shared with Inventory and PPC, so nothing is typed twice.",
+      },
+      {
+        label: "Approval",
+        title: "Four levels of approval",
+        text: "Payment requisitions pass four levels of approval before money leaves.",
+      },
+      {
+        label: "Payment",
+        title: "Payment, then books closed",
+        text: "Approved payments are posted to the same ledgers, ready for month-end.",
+      },
+    ],
     ask: "vendors",
   },
   {
@@ -59,6 +97,34 @@ export const industries: Industry[] = [
       },
       { title: "GSTR-2B match", text: "Upload the portal file and let GroNiq match it to your purchase bills." },
       { title: "MSME payments", text: "Track what is due to MSME suppliers before it is late." },
+    ],
+    flow: [
+      {
+        label: "Vendor signs up",
+        title: "Vendor Portal",
+        text: "Suppliers register themselves and are scored at every approval level.",
+      },
+      {
+        label: "Purchase bill",
+        title: "Purchase bill",
+        text: "Vendor bills are booked in GroNiq, against what was received.",
+      },
+      {
+        label: "GSTR-2B match",
+        title: "GSTR-2B match",
+        text: "Upload the portal file and let GroNiq match it to your purchase bills.",
+      },
+      { label: "MSME due", title: "MSME payments", text: "Track what is due to MSME suppliers before it is late." },
+      {
+        label: "Branch sales",
+        title: "Sales by branch",
+        text: "Sales are booked branch by branch, in the same books as purchases.",
+      },
+      {
+        label: "Dealer ageing",
+        title: "Branch-wise ageing",
+        text: "See overdue receivables by branch and by customer, net of advances.",
+      },
     ],
     ask: "branches",
   },
@@ -83,6 +149,38 @@ export const industries: Industry[] = [
       },
       { title: "Cost centres", text: "Split statements by cost centre to see each site or project on its own." },
     ],
+    flow: [
+      {
+        label: "Site expense",
+        title: "Site expenses",
+        text: "Split statements by cost centre to see each site or project on its own.",
+      },
+      {
+        label: "Client invoice",
+        title: "Client invoice",
+        text: "Bill the client, with deductions and retention handled in the same place.",
+      },
+      {
+        label: "Deduction",
+        title: "Deductions against invoices",
+        text: "Record what the client deducted and keep the invoice balance true.",
+      },
+      {
+        label: "Retention",
+        title: "Retention held",
+        text: "Retained amounts are tracked as first-class items, not spreadsheet notes.",
+      },
+      {
+        label: "Deposit",
+        title: "Security deposits",
+        text: "Customer security deposits are recorded and reported on their own.",
+      },
+      {
+        label: "Retention ageing",
+        title: "Retention Ageing MIS",
+        text: "Every retained amount, by client and by age, so someone can follow it up.",
+      },
+    ],
     ask: "owed",
   },
   {
@@ -101,6 +199,29 @@ export const industries: Industry[] = [
       { title: "E-way status", text: "See which invoices over the limit still need e-way details." },
       { title: "Unapplied receipts", text: "The dashboard calls out money received but not set against bills." },
       { title: "Ask GroNiq AI", text: "Ask ‘what is current outstanding?’ and get the list in seconds." },
+    ],
+    flow: [
+      {
+        label: "Bill",
+        title: "Keyboard-first billing",
+        text: "F-keys and two-letter codes for every screen, so billing stays fast.",
+      },
+      { label: "E-way", title: "E-way status", text: "See which invoices over the limit still need e-way details." },
+      {
+        label: "Receipt",
+        title: "Receipts",
+        text: "Receipts are entered against the customer, ready to apply to bills.",
+      },
+      {
+        label: "Apply",
+        title: "Unapplied receipts",
+        text: "The dashboard calls out money received but not set against bills.",
+      },
+      {
+        label: "Outstanding",
+        title: "Ask: what is outstanding?",
+        text: "Ask GroNiq AI ‘what is current outstanding?’ and get the list in seconds.",
+      },
     ],
     ask: "owed",
   },
@@ -122,6 +243,29 @@ export const industries: Industry[] = [
       { title: "Profit Bridge", text: "See how sales become profit, head by head, any day of the year." },
       { title: "Cash Flow", text: "Cash Flow and Payment Cycle reports, live." },
     ],
+    flow: [
+      {
+        label: "Capital WIP",
+        title: "Capital WIP",
+        text: "Capital work in progress is where an asset starts, on its way to the register.",
+      },
+      {
+        label: "Asset register",
+        title: "Fixed asset register",
+        text: "From capital WIP to the register, tied to your ledgers.",
+      },
+      {
+        label: "Deposits",
+        title: "Deposits kept apart",
+        text: "Customer security deposits are reported on their own, not mixed with receivables.",
+      },
+      {
+        label: "Profit",
+        title: "Profit Bridge",
+        text: "See how sales become profit, head by head, any day of the year.",
+      },
+      { label: "Cash flow", title: "Cash Flow", text: "Cash Flow and Payment Cycle reports, live." },
+    ],
     ask: "profit",
   },
   {
@@ -141,6 +285,20 @@ export const industries: Industry[] = [
       { title: "Bank reconciliation", text: "Match your bank statement to your books in one report." },
       { title: "MyTime payroll", text: "Delta MyTime handles attendance to payroll, alongside GroNiq." },
       { title: "Audit-ready", text: "Day book, registers and an audit log for every change." },
+    ],
+    flow: [
+      { label: "Receipts", title: "Fast receipts", text: "Cash and bank receipts on F1 and F3." },
+      {
+        label: "Bank reconciliation",
+        title: "Bank reconciliation",
+        text: "Match your bank statement to your books in one report.",
+      },
+      {
+        label: "Payroll",
+        title: "MyTime payroll",
+        text: "Delta MyTime handles attendance to payroll, alongside GroNiq.",
+      },
+      { label: "Audit trail", title: "Audit-ready", text: "Day book, registers and an audit log for every change." },
     ],
     ask: "bank",
   },

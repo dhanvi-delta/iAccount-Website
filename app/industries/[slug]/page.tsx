@@ -5,9 +5,11 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
-import { MotionBackground } from "@/components/sections/motion-background";
+import { IndustryFlow } from "@/components/industry/industry-flow";
 import { CtaBand } from "@/components/sections/blocks";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
+import { ButtonLink } from "@/components/ui/button";
+import { ExpandOnPhones } from "@/components/ui/expand-on-phones";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { conversations } from "@/content/deltaiq";
 import { industries, industryBySlug } from "@/content/industries";
@@ -46,15 +48,14 @@ export default function IndustryPage({ params }: PageProps<"/industries/[slug]">
 
 function IndustrySkeleton() {
   return (
-    <section className="relative overflow-hidden" aria-busy="true">
-      <MotionBackground />
-      <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-24">
+    <section className="relative overflow-hidden bg-night-950" aria-busy="true">
+      <Container className="relative py-14 md:py-20">
         <div className="space-y-5">
-          <div className="h-4 w-32 rounded bg-line" />
-          <div className="h-14 w-4/5 rounded-xl bg-line" />
-          <div className="h-24 w-full rounded-xl bg-line/70" />
+          <div className="h-4 w-32 rounded bg-white/10" />
+          <div className="h-14 w-3/5 rounded-xl bg-white/10" />
+          <div className="h-20 w-2/5 rounded-xl bg-white/6" />
         </div>
-        <div className="h-[34rem] rounded-3xl bg-line/60" />
+        <div className="mt-12 h-56 rounded-3xl bg-white/6" />
       </Container>
     </section>
   );
@@ -70,28 +71,49 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <MotionBackground />
-        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-24">
-          <div>
-            <Link href="/industries" className="text-sm font-medium text-brand-700 hover:underline">
-              ← All industries
-            </Link>
-            <div className="mt-6 flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
-                <Icon className="size-6" aria-hidden />
-              </span>
-              <Eyebrow icon={icons[ind.icon]}>{ind.name}</Eyebrow>
-            </div>
-            <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
-              GroNiq for <span className="text-gradient">{ind.name}</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-ink-600">{ind.intro}</p>
-            <p className="mt-4 max-w-xl font-semibold text-ink-900">{ind.line}</p>
+      {/* Hero: the headline, then how work moves in this industry as an animated flow (IndustryFlow) */}
+      <section className="relative overflow-hidden bg-night-950 text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-48 left-1/3 size-[46rem] -translate-x-1/2 animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.3),transparent)]" />
+          <div className="absolute top-32 -right-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(36_156_192/0.2),transparent)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
+          {/* The industry's own icon, huge and faint, inside a slowly turning ring */}
+          <div className="absolute top-16 right-[6%] hidden size-72 place-items-center lg:grid">
+            <div className="absolute inset-0 animate-orbit rounded-full border border-dashed border-white/12" />
+            <div className="absolute inset-9 rounded-full border border-white/8" />
+            <Icon className="size-28 text-brand-300/25" strokeWidth={1.1} />
           </div>
-          <Island>
-            <DeltaIQChat variant="page" initialId={ask.id} />
-          </Island>
+        </div>
+
+        <Container className="relative pt-10 pb-14 md:pt-10 md:pb-16">
+          <Link href="/industries" className="text-sm font-medium text-sun-300 hover:text-sun-400">
+            ← All industries
+          </Link>
+          <div className="mt-6 flex items-center gap-3">
+            <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
+              <Icon className="size-6" aria-hidden />
+            </span>
+            <Eyebrow night icon={icons[ind.icon]}>
+              {ind.name}
+            </Eyebrow>
+          </div>
+          <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl">
+            GroNiq for <span className="text-gradient-night">{ind.name}</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-brand-100/80">{ind.intro}</p>
+          <p className="mt-4 max-w-2xl font-semibold text-white">{ind.line}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href="/demo" size="lg">
+              Book a live demo <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+            <ButtonLink href="/sample-demo" size="lg" variant="nightGhost" className="max-sm:hidden">
+              Try sample demo
+            </ButtonLink>
+          </div>
+
+          <div className="mt-12 rounded-[1.75rem] border border-white/10 bg-white/4 p-5 shadow-[0_50px_120px_-50px_rgb(0_0_0/0.8)] backdrop-blur-sm sm:p-8 md:mt-10">
+            <IndustryFlow steps={ind.flow} industry={ind.name} />
+          </div>
         </Container>
       </section>
 
@@ -119,6 +141,32 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
               ))}
             </ul>
           </div>
+        </Container>
+      </section>
+
+      {/* The GroNiq AI chat: moved down from the hero. On phones it opens on a tap, to keep the page short. */}
+      <section className="py-12 md:py-20">
+        <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="Ask your books"
+              title={
+                <>
+                  Then just <span className="text-gradient">ask.</span>
+                </>
+              }
+              lead={`Type a question in English, Hindi or Gujarati and GroNiq AI answers from the books, with the report behind it. This one is a sample, showing the kind of question a ${ind.name} team asks.`}
+            />
+            <p className="mt-4 text-sm text-ink-500">
+              Sample books of an invented company. Reads only, within your rights.
+            </p>
+          </div>
+          <ExpandOnPhones label="Try asking GroNiq AI">
+            <Island>
+              <DeltaIQChat variant="page" initialId={ask.id} />
+            </Island>
+          </ExpandOnPhones>
         </Container>
       </section>
 
