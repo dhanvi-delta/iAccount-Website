@@ -17,12 +17,9 @@ export function ExpandOnPhones({
   label,
   openOnHash,
   className,
-  night,
   children,
 }: {
   label: string;
-  /** For dark sections: a glass button instead of a white one. */
-  night?: boolean;
   openOnHash?: string;
   className?: string;
   children: React.ReactNode;
@@ -50,10 +47,7 @@ export function ExpandOnPhones({
             type="button"
             onClick={() => setOpen(true)}
             aria-expanded={false}
-            className={cn(
-              "flex h-13 w-full items-center justify-center gap-2 rounded-full border px-6 text-base font-semibold shadow-sm active:scale-[0.98]",
-              night ? "border-white/20 bg-white/8 text-white" : "border-brand-200 bg-white text-brand-700",
-            )}
+            className="flex h-13 w-full items-center justify-center gap-2 rounded-full border border-brand-200 bg-white px-6 text-base font-semibold text-brand-700 shadow-sm active:scale-[0.98]"
           >
             {label}
             <ChevronDown className="size-5" aria-hidden />

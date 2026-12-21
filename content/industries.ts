@@ -9,11 +9,12 @@ export type Industry = {
   pains: string[];
   solves: { title: string; text: string }[];
   /**
-   * How work moves in this industry, first step to the books. Drives the animated flow in the
-   * industry page hero. Drafted from the pains and solves above: the owner should confirm the steps
+   * Three small "live" cards floating around the illustration in the industry page hero. Each says
+   * one thing GroNiq does for this industry, in the words of the solves below. No figures.
+   * `wait` shows an amber "in progress" dot instead of a tick. Drafted: owner to confirm
    * (docs/TODO-owner.md item 34).
    */
-  flow: { icon: IconName; label: string; title: string; text: string }[];
+  heroCards: { icon: IconName; title: string; text: string; wait?: boolean }[];
   /** id of a GroNiq AI sample conversation */
   ask: string;
 };
@@ -43,43 +44,10 @@ export const industries: Industry[] = [
       },
       { title: "Fixed assets", text: "Plant and machinery from capital WIP to the asset register." },
     ],
-    flow: [
-      {
-        icon: "DoorOpen",
-        label: "Gate entry",
-        title: "Gate entry first",
-        text: "No goods receipt without a gate entry, so nothing reaches the store unrecorded.",
-      },
-      {
-        icon: "Boxes",
-        label: "GRN",
-        title: "Goods receipt note",
-        text: "The store records what actually arrived, against the gate entry.",
-      },
-      {
-        icon: "ReceiptText",
-        label: "Purchase bill",
-        title: "Purchase bill from the GRN",
-        text: "GRNs flow into purchase entries, so the bill agrees with what the store received.",
-      },
-      {
-        icon: "BookOpen",
-        label: "Ledger",
-        title: "Straight to the ledger",
-        text: "Items, parties and ledgers are shared with Inventory and PPC, so nothing is typed twice.",
-      },
-      {
-        icon: "ClipboardCheck",
-        label: "Approval",
-        title: "Four levels of approval",
-        text: "Payment requisitions pass four levels of approval before money leaves.",
-      },
-      {
-        icon: "Banknote",
-        label: "Payment",
-        title: "Payment, then books closed",
-        text: "Approved payments are posted to the same ledgers, ready for month-end.",
-      },
+    heroCards: [
+      { icon: "DoorOpen", title: "GRN matched", text: "to the purchase bill" },
+      { icon: "ClipboardCheck", title: "Approval", text: "level 3 of 4, before payment", wait: true },
+      { icon: "BookOpen", title: "Posted", text: "to the ledger, nothing typed twice" },
     ],
     ask: "vendors",
   },
@@ -104,43 +72,10 @@ export const industries: Industry[] = [
       { title: "GSTR-2B match", text: "Upload the portal file and let GroNiq match it to your purchase bills." },
       { title: "MSME payments", text: "Track what is due to MSME suppliers before it is late." },
     ],
-    flow: [
-      {
-        icon: "Users",
-        label: "Vendor signs up",
-        title: "Vendor Portal",
-        text: "Suppliers register themselves and are scored at every approval level.",
-      },
-      {
-        icon: "ReceiptText",
-        label: "Purchase bill",
-        title: "Purchase bill",
-        text: "Vendor bills are booked in GroNiq, against what was received.",
-      },
-      {
-        icon: "ScanLine",
-        label: "GSTR-2B match",
-        title: "GSTR-2B match",
-        text: "Upload the portal file and let GroNiq match it to your purchase bills.",
-      },
-      {
-        icon: "Scale",
-        label: "MSME due",
-        title: "MSME payments",
-        text: "Track what is due to MSME suppliers before it is late.",
-      },
-      {
-        icon: "Building2",
-        label: "Branch sales",
-        title: "Sales by branch",
-        text: "Sales are booked branch by branch, in the same books as purchases.",
-      },
-      {
-        icon: "ChartColumn",
-        label: "Dealer ageing",
-        title: "Branch-wise ageing",
-        text: "See overdue receivables by branch and by customer, net of advances.",
-      },
+    heroCards: [
+      { icon: "ChartColumn", title: "Dealer ageing", text: "by branch, net of advances" },
+      { icon: "ScanLine", title: "GSTR-2B matched", text: "to your purchase bills" },
+      { icon: "Scale", title: "MSME due", text: "flagged before it is late", wait: true },
     ],
     ask: "branches",
   },
@@ -165,43 +100,10 @@ export const industries: Industry[] = [
       },
       { title: "Cost centres", text: "Split statements by cost centre to see each site or project on its own." },
     ],
-    flow: [
-      {
-        icon: "HardHat",
-        label: "Site expense",
-        title: "Site expenses",
-        text: "Split statements by cost centre to see each site or project on its own.",
-      },
-      {
-        icon: "FileSpreadsheet",
-        label: "Client invoice",
-        title: "Client invoice",
-        text: "Bill the client, with deductions and retention handled in the same place.",
-      },
-      {
-        icon: "Scale",
-        label: "Deduction",
-        title: "Deductions against invoices",
-        text: "Record what the client deducted and keep the invoice balance true.",
-      },
-      {
-        icon: "Lock",
-        label: "Retention",
-        title: "Retention held",
-        text: "Retained amounts are tracked as first-class items, not spreadsheet notes.",
-      },
-      {
-        icon: "ShieldCheck",
-        label: "Deposit",
-        title: "Security deposits",
-        text: "Customer security deposits are recorded and reported on their own.",
-      },
-      {
-        icon: "History",
-        label: "Retention ageing",
-        title: "Retention Ageing MIS",
-        text: "Every retained amount, by client and by age, so someone can follow it up.",
-      },
+    heroCards: [
+      { icon: "Lock", title: "Retention held", text: "aged by client" },
+      { icon: "Scale", title: "Deduction recorded", text: "invoice balance stays true" },
+      { icon: "HardHat", title: "Site costs", text: "split by cost centre" },
     ],
     ask: "owed",
   },
@@ -222,37 +124,10 @@ export const industries: Industry[] = [
       { title: "Unapplied receipts", text: "The dashboard calls out money received but not set against bills." },
       { title: "Ask GroNiq AI", text: "Ask ‘what is current outstanding?’ and get the list in seconds." },
     ],
-    flow: [
-      {
-        icon: "Keyboard",
-        label: "Bill",
-        title: "Keyboard-first billing",
-        text: "F-keys and two-letter codes for every screen, so billing stays fast.",
-      },
-      {
-        icon: "Truck",
-        label: "E-way",
-        title: "E-way status",
-        text: "See which invoices over the limit still need e-way details.",
-      },
-      {
-        icon: "Banknote",
-        label: "Receipt",
-        title: "Receipts",
-        text: "Receipts are entered against the customer, ready to apply to bills.",
-      },
-      {
-        icon: "Link2",
-        label: "Apply",
-        title: "Unapplied receipts",
-        text: "The dashboard calls out money received but not set against bills.",
-      },
-      {
-        icon: "Sparkles",
-        label: "Outstanding",
-        title: "Ask: what is outstanding?",
-        text: "Ask GroNiq AI ‘what is current outstanding?’ and get the list in seconds.",
-      },
+    heroCards: [
+      { icon: "Truck", title: "E-way status", text: "invoices needing details are flagged", wait: true },
+      { icon: "Link2", title: "Receipt applied", text: "to the right bills" },
+      { icon: "Sparkles", title: "Outstanding?", text: "ask, and see the list in seconds" },
     ],
     ask: "owed",
   },
@@ -274,32 +149,10 @@ export const industries: Industry[] = [
       { title: "Profit Bridge", text: "See how sales become profit, head by head, any day of the year." },
       { title: "Cash Flow", text: "Cash Flow and Payment Cycle reports, live." },
     ],
-    flow: [
-      {
-        icon: "Building2",
-        label: "Capital WIP",
-        title: "Capital WIP",
-        text: "Capital work in progress is where an asset starts, on its way to the register.",
-      },
-      {
-        icon: "BookOpen",
-        label: "Asset register",
-        title: "Fixed asset register",
-        text: "From capital WIP to the register, tied to your ledgers.",
-      },
-      {
-        icon: "Lock",
-        label: "Deposits",
-        title: "Deposits kept apart",
-        text: "Customer security deposits are reported on their own, not mixed with receivables.",
-      },
-      {
-        icon: "ChartColumn",
-        label: "Profit",
-        title: "Profit Bridge",
-        text: "See how sales become profit, head by head, any day of the year.",
-      },
-      { icon: "Waves", label: "Cash flow", title: "Cash Flow", text: "Cash Flow and Payment Cycle reports, live." },
+    heroCards: [
+      { icon: "Building2", title: "Asset register", text: "from capital WIP, tied to ledgers" },
+      { icon: "Lock", title: "Deposits kept apart", text: "from receivables" },
+      { icon: "ChartColumn", title: "Profit Bridge", text: "sales to profit, head by head" },
     ],
     ask: "profit",
   },
@@ -321,26 +174,10 @@ export const industries: Industry[] = [
       { title: "MyTime payroll", text: "Delta MyTime handles attendance to payroll, alongside GroNiq." },
       { title: "Audit-ready", text: "Day book, registers and an audit log for every change." },
     ],
-    flow: [
-      { icon: "ReceiptText", label: "Receipts", title: "Fast receipts", text: "Cash and bank receipts on F1 and F3." },
-      {
-        icon: "Landmark",
-        label: "Bank reconciliation",
-        title: "Bank reconciliation",
-        text: "Match your bank statement to your books in one report.",
-      },
-      {
-        icon: "Users",
-        label: "Payroll",
-        title: "MyTime payroll",
-        text: "Delta MyTime handles attendance to payroll, alongside GroNiq.",
-      },
-      {
-        icon: "History",
-        label: "Audit trail",
-        title: "Audit-ready",
-        text: "Day book, registers and an audit log for every change.",
-      },
+    heroCards: [
+      { icon: "ReceiptText", title: "Receipt", text: "cash on F1, bank on F3" },
+      { icon: "Landmark", title: "Bank reconciled", text: "statement matched to books" },
+      { icon: "Users", title: "Payroll", text: "attendance to payroll with MyTime", wait: true },
     ],
     ask: "bank",
   },

@@ -25,7 +25,6 @@ const demos = {
   tourFilm: dynamic(() => import("@/components/film/tour-film").then((m) => m.TourFilm)),
   productFilm: dynamic(() => import("@/components/film/product-film").then((m) => m.ProductFilm)),
   brandFilm: dynamic(() => import("@/components/film/brand-film").then((m) => m.BrandFilm)),
-  industryFilm: dynamic(() => import("@/components/film/industry-film").then((m) => m.IndustryFilm)),
 };
 
 export type DemoName = keyof typeof demos;

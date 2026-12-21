@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
-import { LazyDemo } from "@/components/lazy-demo";
 import { JsonLd } from "@/components/json-ld";
-import { IndustryFlow } from "@/components/industry/industry-flow";
+import { IndustryHeroArt } from "@/components/industry/industry-scene";
+import { MotionBackground } from "@/components/sections/motion-background";
 import { CtaBand } from "@/components/sections/blocks";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
 import { ButtonLink } from "@/components/ui/button";
@@ -49,14 +49,15 @@ export default function IndustryPage({ params }: PageProps<"/industries/[slug]">
 
 function IndustrySkeleton() {
   return (
-    <section className="relative overflow-hidden bg-night-950" aria-busy="true">
-      <Container className="relative py-14 md:py-20">
+    <section className="relative overflow-hidden" aria-busy="true">
+      <MotionBackground />
+      <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-20">
         <div className="space-y-5">
-          <div className="h-4 w-32 rounded bg-white/10" />
-          <div className="h-14 w-3/5 rounded-xl bg-white/10" />
-          <div className="h-20 w-2/5 rounded-xl bg-white/6" />
+          <div className="h-4 w-32 rounded bg-line" />
+          <div className="h-14 w-4/5 rounded-xl bg-line" />
+          <div className="h-24 w-full rounded-xl bg-line/70" />
         </div>
-        <div className="mt-12 h-56 rounded-3xl bg-white/6" />
+        <div className="aspect-[520/440] rounded-3xl bg-line/60" />
       </Container>
     </section>
   );
@@ -72,69 +73,35 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
 
   return (
     <>
-      {/* Hero: the headline, then how work moves in this industry as an animated flow (IndustryFlow) */}
-      <section className="relative overflow-hidden bg-night-950 text-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-48 left-1/3 size-[46rem] -translate-x-1/2 animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(24_168_168/0.3),transparent)]" />
-          <div className="absolute top-32 -right-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(36_156_192/0.2),transparent)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-          {/* The industry's own icon, huge and faint, inside a slowly turning ring */}
-          <div className="absolute top-16 right-[6%] hidden size-72 place-items-center lg:grid">
-            <div className="absolute inset-0 animate-orbit rounded-full border border-dashed border-white/12" />
-            <div className="absolute inset-9 rounded-full border border-white/8" />
-            <Icon className="size-28 text-brand-300/25" strokeWidth={1.1} />
-          </div>
-        </div>
-
-        <Container className="relative pt-10 pb-14 md:pt-10 md:pb-16">
-          <Link href="/industries" className="text-sm font-medium text-sun-300 hover:text-sun-400">
-            ← All industries
-          </Link>
-          <div className="mt-6 flex items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
-              <Icon className="size-6" aria-hidden />
-            </span>
-            <Eyebrow night icon={icons[ind.icon]}>
-              {ind.name}
-            </Eyebrow>
-          </div>
-          <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl">
-            GroNiq for <span className="text-gradient-night">{ind.name}</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-brand-100/80">{ind.intro}</p>
-          <p className="mt-4 max-w-2xl font-semibold text-white">{ind.line}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="/demo" size="lg">
-              Book a live demo <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="/sample-demo" size="lg" variant="nightGhost" className="max-sm:hidden">
-              Try sample demo
-            </ButtonLink>
-          </div>
-
-          {/* The hero film: how work moves in this industry, a silent looping animation (IndustryFilm) */}
-          <div className="relative mx-auto mt-12 md:mt-14">
-            <div
-              aria-hidden
-              className="absolute -inset-x-8 -inset-y-6 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.36),transparent)] blur-2xl"
-            />
-            <div className="relative rounded-[1.7rem] bg-linear-to-b from-white/30 via-white/10 to-white/0 p-px shadow-[0_70px_140px_-50px_rgb(0_0_0/0.85)]">
-              <LazyDemo
-                name="industryFilm"
-                props={{ slug: ind.slug }}
-                placeholder="aspect-video rounded-[1.6rem] bg-night-950"
-              />
+      {/* Hero: the headline on the left, an illustrated scene of the industry with floating cards on the right */}
+      <section className="relative overflow-hidden">
+        <MotionBackground />
+        <Container className="relative grid grid-cols-1 items-center gap-10 py-10 md:py-14 lg:grid-cols-[1fr_0.95fr] lg:gap-8 lg:py-20">
+          <div>
+            <Link href="/industries" className="text-sm font-medium text-brand-700 hover:underline">
+              ← All industries
+            </Link>
+            <div className="mt-6 flex items-center gap-3">
+              <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
+                <Icon className="size-6" aria-hidden />
+              </span>
+              <Eyebrow icon={icons[ind.icon]}>{ind.name}</Eyebrow>
+            </div>
+            <h1 className="mt-6 text-4xl leading-[1.06] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
+              GroNiq for <span className="text-gradient">{ind.name}</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-ink-600">{ind.intro}</p>
+            <p className="mt-4 max-w-xl font-semibold text-ink-900">{ind.line}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ButtonLink href="/demo" size="lg">
+                Book a live demo <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="/sample-demo" size="lg" variant="secondary" className="max-sm:hidden">
+                Try sample demo
+              </ButtonLink>
             </div>
           </div>
-
-          {/* Phones: the film is small, so the steps are listed in words underneath, opened on a tap */}
-          <div className="mt-6 md:hidden">
-            <ExpandOnPhones label="See the steps" night>
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/4 p-5">
-                <IndustryFlow steps={ind.flow} industry={ind.name} />
-              </div>
-            </ExpandOnPhones>
-          </div>
+          <IndustryHeroArt slug={ind.slug} className="max-w-[28rem] lg:max-w-[34rem]" />
         </Container>
       </section>
 
