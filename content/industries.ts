@@ -3,6 +3,8 @@ import type { IconName } from "@/lib/icons";
 export type Industry = {
   slug: string;
   name: string;
+  /** A short label for chips, e.g. on the home hero. */
+  short: string;
   icon: IconName;
   line: string;
   intro: string;
@@ -23,6 +25,7 @@ export const industries: Industry[] = [
   {
     slug: "manufacturing-engineering",
     name: "Manufacturing & Engineering",
+    short: "Manufacturing",
     icon: "Factory",
     line: "GRN to purchase bill to ledger, with stock and production on the same items.",
     intro:
@@ -54,6 +57,7 @@ export const industries: Industry[] = [
   {
     slug: "pump-industry",
     name: "Pump Manufacturing",
+    short: "Pump makers",
     icon: "Waves",
     line: "Dealer receivables, branches and vendors under control.",
     intro:
@@ -82,6 +86,7 @@ export const industries: Industry[] = [
   {
     slug: "construction-epc",
     name: "Construction & EPC",
+    short: "Construction",
     icon: "HardHat",
     line: "Retention ageing, security deposits and deductions against invoices, built in.",
     intro:
@@ -110,6 +115,7 @@ export const industries: Industry[] = [
   {
     slug: "trading-distribution",
     name: "Trading & Distribution",
+    short: "Trading",
     icon: "Truck",
     line: "Fast GST billing with e-way details, and receivables that don't slip.",
     intro: "For traders and distributors who bill all day and need to know who has paid by evening.",
@@ -134,6 +140,7 @@ export const industries: Industry[] = [
   {
     slug: "cold-storage-solar",
     name: "Cold Storage & Solar",
+    short: "Cold storage & solar",
     icon: "Snowflake",
     line: "Asset-heavy businesses with clean books and clear receivables.",
     intro:
@@ -159,6 +166,7 @@ export const industries: Industry[] = [
   {
     slug: "education",
     name: "Education Campuses",
+    short: "Schools & colleges",
     icon: "GraduationCap",
     line: "Receipts, bank reconciliation and payroll for campuses.",
     intro:
