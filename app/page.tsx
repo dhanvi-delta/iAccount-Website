@@ -8,6 +8,7 @@ import { ClientMarquee } from "@/components/sections/client-marquee";
 import { GstSection } from "@/components/sections/gst-section";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { HeroSpotlight } from "@/components/sections/hero-spotlight";
+import { HeroStage } from "@/components/sections/hero-stage";
 import { IntelligencePanel } from "@/components/sections/intelligence";
 import { MobileExperience } from "@/components/sections/mobile-experience";
 import { StatsBand } from "@/components/sections/stats-band";
@@ -33,113 +34,100 @@ export default function Home() {
 
         <HeroSpotlight />
         <Container className="relative pt-10 pb-12 md:pt-14 md:pb-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <Eyebrow night>GST accounting software + AI</Eyebrow>
-            <h1 className="mt-6 text-[2.9rem] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[4.2rem] lg:text-[4.7rem]">
-              <span className="assistant-wrap block">Accounting that</span>
-              <span className="relative inline-block whitespace-nowrap">
-                <span className="text-gradient-night">answers back.</span>
-                {/* A hand-drawn underline that draws itself, in the check's amber */}
-                <svg
-                  aria-hidden
-                  viewBox="0 0 300 18"
-                  className="absolute inset-x-0 -bottom-2 h-auto w-full sm:-bottom-3"
-                >
-                  <path
-                    d="M4 12 C 70 3, 160 2, 296 8"
-                    fill="none"
-                    stroke="#f8b030"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                    pathLength={1}
-                    strokeDasharray="1"
-                    strokeDashoffset="1"
-                    className="animate-draw"
-                    style={{ animationDelay: "0.7s", animationDuration: "0.9s" }}
-                  />
-                </svg>
-              </span>
-            </h1>
-            {/* In plain words: what this is, and who it is for. */}
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-pretty text-brand-100/85 md:mt-7 md:text-lg sm:text-xl">
-              <strong className="font-semibold text-white">
-                GroNiq is GST-ready accounting software for Indian businesses.
-              </strong>{" "}
-              Ask your books anything, in English, Hindi or Gujarati, and get the answer with the report behind it.
-            </p>
-            <div className="mt-6">
-              <Island>
-                <HeroAsk align="center" />
-              </Island>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/demo" size="lg">
-                Book a live demo <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/sample-demo" size="lg" variant="nightGhost" className="max-sm:hidden">
-                Try sample demo
-              </ButtonLink>
-              <Link
-                href="/watch"
-                className="inline-flex h-12 items-center gap-2 px-2 font-semibold text-sun-300 hover:text-sun-400 max-sm:hidden"
-              >
-                <PlayCircle className="size-5" aria-hidden /> Watch the product film
-              </Link>
-            </div>
-
-            {/* Who it is for: every industry, one tap away */}
-            <div className="mt-6">
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-brand-100/55 uppercase">Built for</p>
-              <ul className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 lg:-mx-40">
-                {industries.map((i) => (
-                  <li key={i.slug} className="shrink-0">
-                    <Link
-                      href={`/industries/${i.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/6 px-3.5 py-1.5 text-sm font-medium text-white/90 transition hover:border-sun-400/60 hover:bg-sun-400/10 hover:text-white"
-                    >
-                      {i.short} <ArrowRight className="size-3.5 text-sun-400" aria-hidden />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* The brand film in a frame with a slowly travelling light, and three proof pills on its edges */}
-          <div className="relative mx-auto mt-10 max-w-6xl md:mt-14">
-            <div
-              aria-hidden
-              className="absolute -inset-x-10 -inset-y-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(24_168_168/0.4),transparent)] blur-2xl"
-            />
-            <div className="relative overflow-hidden rounded-[1.8rem] p-0.5 shadow-[0_70px_140px_-50px_rgb(0_0_0/0.85)]">
-              <div
-                aria-hidden
-                className="absolute -inset-[70%] animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_0deg,rgb(255_255_255/0.12)_0_55%,#18a8a8_72%,#f8b030_88%,rgb(255_255_255/0.12)_100%)]"
-              />
-              <div className="relative overflow-hidden rounded-[1.7rem] bg-night-950">
-                <LazyDemo
-                  name="brandFilm"
-                  props={{ bare: true }}
-                  placeholder="aspect-video rounded-[1.6rem] bg-night-950"
-                />
-              </div>
-            </div>
-            {[
-              { icon: Check, text: "GST, e-way bill & TDS ready", pos: "-top-4 left-6" },
-              { icon: Languages, text: "English · हिंदी · ગુજરાતી", pos: "-top-4 right-8" },
-              { icon: Smartphone, text: "App + WhatsApp bot", pos: "-bottom-4 left-10" },
-            ].map(({ icon: Icon, text, pos }, i) => (
-              <div
-                key={text}
-                className={`absolute z-10 hidden animate-float items-center gap-2 rounded-full border border-white/20 bg-night-900/85 py-2 pr-4 pl-2.5 text-sm font-semibold text-white shadow-[0_16px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur md:flex ${pos}`}
-                style={{ animationDelay: `${i * 1.3}s` }}
-              >
-                <span className="grid size-6 place-items-center rounded-full bg-sun-400 text-night-950">
-                  <Icon className="size-3.5" aria-hidden strokeWidth={2.6} />
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-10 xl:gap-16">
+            {/* Left: what this is, who it is for, and a way in */}
+            <div className="text-center lg:text-left">
+              <Eyebrow night>GST accounting software + AI</Eyebrow>
+              <h1 className="mt-6 text-[2.9rem] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[4.2rem] lg:text-[4.2rem] xl:text-[4.7rem]">
+                <span className="assistant-wrap block">Accounting that</span>
+                <span className="relative inline-block whitespace-nowrap">
+                  <span className="text-gradient-night">answers back.</span>
+                  {/* A hand-drawn underline that draws itself, in the check's amber */}
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 300 18"
+                    className="absolute inset-x-0 -bottom-2 h-auto w-full sm:-bottom-3"
+                  >
+                    <path
+                      d="M4 12 C 70 3, 160 2, 296 8"
+                      fill="none"
+                      stroke="#f8b030"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      pathLength={1}
+                      strokeDasharray="1"
+                      strokeDashoffset="1"
+                      className="animate-draw"
+                      style={{ animationDelay: "0.7s", animationDuration: "0.9s" }}
+                    />
+                  </svg>
                 </span>
-                {text}
+              </h1>
+              {/* In plain words: what this is, and who it is for. */}
+              <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-pretty text-brand-100/85 sm:text-lg md:mt-7 lg:mx-0">
+                <strong className="font-semibold text-white">
+                  GroNiq is GST-ready accounting software for Indian businesses.
+                </strong>{" "}
+                Ask your books anything, in English, Hindi or Gujarati, and get the answer with the report behind it.
+              </p>
+              <div className="mt-6">
+                <Island>
+                  <HeroAsk align="left" />
+                </Island>
               </div>
-            ))}
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <ButtonLink href="/demo" size="lg">
+                  Book a live demo <ArrowRight className="size-4" aria-hidden />
+                </ButtonLink>
+                <ButtonLink href="/sample-demo" size="lg" variant="nightGhost" className="max-sm:hidden">
+                  Try sample demo
+                </ButtonLink>
+                <Link
+                  href="/watch"
+                  className="inline-flex h-12 items-center gap-2 px-2 font-semibold text-sun-300 hover:text-sun-400 max-sm:hidden"
+                >
+                  <PlayCircle className="size-5" aria-hidden /> Watch the product film
+                </Link>
+              </div>
+
+              {/* Who it is for: every industry, one tap away */}
+              <div className="mt-6">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-brand-100/55 uppercase">Built for</p>
+                <ul className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 lg:justify-start">
+                  {industries.map((i) => (
+                    <li key={i.slug} className="shrink-0">
+                      <Link
+                        href={`/industries/${i.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/6 px-3.5 py-1.5 text-sm font-medium text-white/90 transition hover:border-sun-400/60 hover:bg-sun-400/10 hover:text-white"
+                      >
+                        {i.short} <ArrowRight className="size-3.5 text-sun-400" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Right: the product at work, four scenes on a loop, with proof pills on its edges */}
+            <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+              <HeroStage />
+              {[
+                { icon: Check, text: "GST, e-way bill & TDS ready", pos: "-top-8 -left-4 xl:-left-8" },
+                { icon: Languages, text: "English · हिंदी · ગુજરાતી", pos: "-right-3 -bottom-6 xl:-right-6" },
+                { icon: Smartphone, text: "App + WhatsApp bot", pos: "-bottom-6 left-6" },
+              ].map(({ icon: Icon, text, pos }, i) => (
+                <div
+                  key={text}
+                  className={`absolute z-10 hidden animate-float items-center gap-2 rounded-full border border-white/20 bg-night-900/90 py-2 pr-4 pl-2.5 text-sm font-semibold text-white shadow-[0_16px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur md:flex ${pos}`}
+                  style={{ animationDelay: `${i * 1.3}s` }}
+                >
+                  <span className="grid size-6 place-items-center rounded-full bg-sun-400 text-night-950">
+                    <Icon className="size-3.5" aria-hidden strokeWidth={2.6} />
+                  </span>
+                  {text}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="mt-16 hidden border-t border-white/10 pt-10 md:block">
