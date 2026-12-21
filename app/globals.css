@@ -700,3 +700,28 @@
     transform: rotate(-10deg) scale(1);
   }
 }
+
+.hs-strike {
+  position: relative;
+  display: inline-block;
+}
+.hs-strike::after {
+  content: "";
+  position: absolute;
+  top: 52%;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: #fb7185;
+  transform-origin: left;
+  animation: hs-strike 0.5s ease-out 0.7s both;
+  animation-delay: inherit;
+}
+@keyframes hs-strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

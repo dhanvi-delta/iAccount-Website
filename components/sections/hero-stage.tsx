@@ -1,6 +1,21 @@
 "use client";
 
-import { Check, FileCheck2, MessageCircle, ReceiptText, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarClock,
+  Check,
+  FileCheck2,
+  Files,
+  Hourglass,
+  MessageCircle,
+  PartyPopper,
+  ReceiptText,
+  Sparkles,
+  TriangleAlert,
+  UserX,
+  X,
+} from "lucide-react";
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { inr, inrShort } from "@/lib/format";
@@ -15,11 +30,24 @@ import { bankAccounts, demoCompany, gstNov, recentInvoices, topCustomers, totals
  * a tab jumps to that scene. Reduced motion: no autoplay, the first scene is shown finished.
  */
 
+/**
+ * The story, end to end: the owner's problem, then four things GroNiq fixes (each with its own
+ * problem and fix line), then the result. `ms` is how long each chapter stays on screen.
+ */
+const PAIRS = [
+  { pain: "Bills typed again and again", fix: "Post once. Books, GST and ledgers update." },
+  { pain: "GST deadline panic every month", fix: "Returns ready from your books. 2B matched." },
+  { pain: "Nobody is sure who owes us", fix: "Ask in your language. Get the list." },
+  { pain: "Answers wait for the accountant", fix: "Ask on the app or WhatsApp, any time." },
+] as const;
+
 const SCENES = [
-  { id: "ask", label: "Ask", icon: Sparkles },
-  { id: "bill", label: "Bill", icon: ReceiptText },
-  { id: "gst", label: "GST", icon: FileCheck2 },
-  { id: "wa", label: "WhatsApp", icon: MessageCircle },
+  { id: "problem", label: "Problem", icon: TriangleAlert, ms: 6500 },
+  { id: "bill", label: "Record", icon: ReceiptText, ms: 7000, pair: 0 },
+  { id: "gst", label: "Comply", icon: FileCheck2, ms: 7000, pair: 1 },
+  { id: "ask", label: "Ask", icon: Sparkles, ms: 7500, pair: 2 },
+  { id: "wa", label: "Phone", icon: MessageCircle, ms: 6500, pair: 3 },
+  { id: "result", label: "Result", icon: PartyPopper, ms: 7500 },
 ] as const;
 
 const LANGS = [
@@ -303,6 +331,134 @@ function WhatsApp() {
   );
 }
 
+function Problem() {
+  const pains = [
+    { icon: Files, t: "Bills in files, Excel and WhatsApp" },
+    { icon: CalendarClock, t: "A GST due date every month" },
+    { icon: UserX, t: "Who owes us? Nobody is sure" },
+    { icon: Hourglass, t: "Answers wait for the accountant" },
+  ];
+  return (
+    <div className="flex h-full flex-col gap-3">
+      {/* a messy desk */}
+      <div className="relative h-28 shrink-0 sm:h-40" aria-hidden>
+        {[
+          { l: "4%", r: -8, d: 0 },
+          { l: "20%", r: 5, d: 0.8 },
+          { l: "36%", r: -3, d: 1.6 },
+        ].map((p, i) => (
+          <div
+            key={i}
+            className="absolute top-2 h-24 w-[7.5rem] animate-float rounded-lg bg-[#fff6d8] p-2 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.7)] sm:h-32 sm:w-36 sm:p-3"
+            style={{ left: p.l, rotate: `${p.r}deg`, animationDelay: `${p.d}s` }}
+          >
+            <span className="block h-1.5 w-[70%] rounded-full bg-ink-400/35" />
+            <span className="mt-2 block h-1.5 w-[50%] rounded-full bg-ink-400/35" />
+            <span className="mt-2 block h-1.5 w-[62%] rounded-full bg-ink-400/35" />
+            {i === 1 && (
+              <span className="absolute -right-2 -bottom-2 rounded bg-rose-500 px-1.5 py-0.5 text-[12px] font-bold text-white">
+                #REF!
+              </span>
+            )}
+          </div>
+        ))}
+        <p
+          className="absolute top-4 right-[4%] max-w-[9.5rem] sm:top-6 animate-rise-in rotate-3 rounded-xl rounded-bl-sm bg-white px-2.5 py-1.5 text-[13px] font-medium text-ink-900 shadow-lg"
+          style={at(1.4)}
+        >
+          Payment kab aayega?
+        </p>
+        <span className="absolute right-[6%] bottom-0 inline-flex animate-pulse items-center gap-1.5 rounded-full bg-rose-500/90 px-2.5 py-1 text-xs font-bold text-white">
+          <CalendarClock className="size-3.5" aria-hidden /> GST due soon
+        </span>
+      </div>
+
+      <ul className="grid grid-cols-1 content-start gap-2 sm:grid-cols-2">
+        {pains.map((p, i) => (
+          <li
+            key={p.t}
+            className="flex animate-pop-in items-center gap-3 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2.5 text-[13px] sm:py-3.5 sm:text-sm font-medium text-white"
+            style={at(0.5 + i * 0.5)}
+          >
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-rose-500/20 text-rose-300">
+              <p.icon className="size-4" aria-hidden />
+            </span>
+            {p.t}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-auto animate-rise-in pb-4 text-center text-sm font-semibold text-sun-300" style={at(3)}>
+        Sound familiar? Here is how it gets fixed.
+      </p>
+    </div>
+  );
+}
+
+function Result() {
+  return (
+    <div className="flex h-full flex-col gap-2.5">
+      <ul className="space-y-2">
+        {PAIRS.map((p, i) => (
+          <li
+            key={p.pain}
+            className="animate-rise-in rounded-xl border border-white/12 bg-white/6 px-3 py-2"
+            style={at(0.2 + i * 0.55)}
+          >
+            <p className="flex items-center gap-2 text-[13px] text-white/55">
+              <X className="size-3.5 shrink-0 text-rose-400" aria-hidden />
+              <span className="hs-strike" style={at(0.7 + i * 0.55)}>
+                {p.pain}
+              </span>
+            </p>
+            <p className="mt-1 flex items-center gap-2 text-[13px] font-semibold text-white sm:text-sm">
+              <span className="grid size-4 shrink-0 place-items-center rounded-full bg-accent-600">
+                <Check className="size-2.5" strokeWidth={3.4} aria-hidden />
+              </span>
+              {p.fix}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto animate-rise-in pb-4 text-center" style={at(2.9)}>
+        <p className="text-sm font-semibold text-white">One system. One set of books. Every answer.</p>
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2.5">
+          <Link
+            href="/demo"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-sun-400 px-5 text-sm font-semibold text-night-950 shadow-[0_0_32px_-8px_rgb(251_193_77/0.7)] transition hover:bg-sun-300"
+          >
+            Book a live demo <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <Link
+            href="/sample-demo"
+            className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10 max-sm:hidden"
+          >
+            Try sample demo
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The problem on one line, struck through, and the fix beside it: shown above each fixing chapter. */
+function Caption({ pair }: { pair: number }) {
+  const p = PAIRS[pair];
+  return (
+    <div className="mb-3 rounded-xl border border-white/10 bg-night-950/50 px-3 py-2">
+      <p className="flex items-center gap-2 text-xs text-white/60">
+        <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[12px] font-bold text-rose-300">Problem</span>
+        <span className="hs-strike" style={at(0.6)}>
+          {p.pain}
+        </span>
+      </p>
+      <p className="mt-1 flex items-center gap-2 text-[13px] font-semibold text-white animate-rise-in" style={at(1.2)}>
+        <span className="rounded bg-accent-600/90 px-1.5 py-0.5 text-[12px] font-bold text-white">GroNiq</span>
+        {p.fix}
+      </p>
+    </div>
+  );
+}
+
 export function HeroStage({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -351,7 +507,11 @@ export function HeroStage({ className }: { className?: string }) {
           </div>
 
           {/* tabs, each with its own progress bar */}
-          <div role="tablist" aria-label="What GroNiq does" className="grid grid-cols-4 gap-1.5 px-3 pt-3">
+          <div
+            role="tablist"
+            aria-label="What GroNiq does"
+            className="grid grid-cols-6 gap-1 px-2.5 pt-3 sm:gap-1.5 sm:px-3"
+          >
             {SCENES.map((s, i) => {
               const on = i === active;
               return (
@@ -366,17 +526,19 @@ export function HeroStage({ className }: { className?: string }) {
                     on ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/6 hover:text-white",
                   )}
                 >
-                  <span className="flex items-center justify-center gap-1.5 text-[13px] font-semibold">
-                    <s.icon className={cn("size-4", on && "text-sun-400")} aria-hidden />
-                    <span className="max-[400px]:hidden">{s.label}</span>
-                    <span className="min-[401px]:hidden">{on ? s.label : ""}</span>
+                  <span className="flex items-center justify-center gap-1 text-[12px] font-semibold sm:text-[13px]">
+                    <s.icon className={cn("size-4 shrink-0", on && "text-sun-400")} aria-hidden />
+                    <span className="max-sm:hidden">{s.label}</span>
                   </span>
                   <span className="mt-2 block h-0.5 overflow-hidden rounded-full bg-white/12">
                     {on && !reduce ? (
                       <span
                         key={`${round}-${active}`}
                         className="hs-progress block h-full origin-left rounded-full bg-sun-400"
-                        style={{ animationPlayState: paused ? "paused" : "running" }}
+                        style={{
+                          animationDuration: `${SCENES[active].ms}ms`,
+                          animationPlayState: paused ? "paused" : "running",
+                        }}
                         onAnimationEnd={next}
                       />
                     ) : (
@@ -394,12 +556,21 @@ export function HeroStage({ className }: { className?: string }) {
           </div>
 
           {/* the scene */}
-          <div role="tabpanel" className="h-[25rem] overflow-hidden p-3.5 sm:p-4 lg:h-[28.5rem]">
-            <div key={`${round}-${active}-${lang}`} className="h-full">
-              {active === 0 && <Ask lang={lang} onPick={setPick} />}
-              {active === 1 && <Bill />}
-              {active === 2 && <Gst />}
-              {active === 3 && <WhatsApp />}
+          {/* on phones the tabs show icons only, so the chapter's name sits here */}
+          <p className="px-4 pt-2 text-center text-[12px] font-semibold tracking-wider text-sun-300 uppercase sm:hidden">
+            {active + 1} of {SCENES.length} · {SCENES[active].label}
+          </p>
+          <div role="tabpanel" className="h-[29rem] overflow-hidden p-3.5 sm:p-4 sm:pb-6 lg:h-[32rem]">
+            <div key={`${round}-${active}-${lang}`} className="flex h-full flex-col">
+              {"pair" in SCENES[active] && <Caption pair={SCENES[active].pair} />}
+              <div className="min-h-0 flex-1">
+                {active === 0 && <Problem />}
+                {active === 1 && <Bill />}
+                {active === 2 && <Gst />}
+                {active === 3 && <Ask lang={lang} onPick={setPick} />}
+                {active === 4 && <WhatsApp />}
+                {active === 5 && <Result />}
+              </div>
             </div>
           </div>
         </div>
