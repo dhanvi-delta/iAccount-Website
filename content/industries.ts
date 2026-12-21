@@ -8,6 +8,13 @@ export type Industry = {
   intro: string;
   pains: string[];
   solves: { title: string; text: string }[];
+  /**
+   * Three small "live" cards floating around the illustration in the industry page hero. Each says
+   * one thing GroNiq does for this industry, in the words of the solves below. No figures.
+   * `wait` shows an amber "in progress" dot instead of a tick. Drafted: owner to confirm
+   * (docs/TODO-owner.md item 34).
+   */
+  heroCards: { icon: IconName; title: string; text: string; wait?: boolean }[];
   /** id of a GroNiq AI sample conversation */
   ask: string;
 };
@@ -37,6 +44,11 @@ export const industries: Industry[] = [
       },
       { title: "Fixed assets", text: "Plant and machinery from capital WIP to the asset register." },
     ],
+    heroCards: [
+      { icon: "DoorOpen", title: "GRN matched", text: "to the purchase bill" },
+      { icon: "ClipboardCheck", title: "Approval", text: "level 3 of 4, before payment", wait: true },
+      { icon: "BookOpen", title: "Posted", text: "to the ledger, nothing typed twice" },
+    ],
     ask: "vendors",
   },
   {
@@ -59,6 +71,11 @@ export const industries: Industry[] = [
       },
       { title: "GSTR-2B match", text: "Upload the portal file and let GroNiq match it to your purchase bills." },
       { title: "MSME payments", text: "Track what is due to MSME suppliers before it is late." },
+    ],
+    heroCards: [
+      { icon: "ChartColumn", title: "Dealer ageing", text: "by branch, net of advances" },
+      { icon: "ScanLine", title: "GSTR-2B matched", text: "to your purchase bills" },
+      { icon: "Scale", title: "MSME due", text: "flagged before it is late", wait: true },
     ],
     ask: "branches",
   },
@@ -83,6 +100,11 @@ export const industries: Industry[] = [
       },
       { title: "Cost centres", text: "Split statements by cost centre to see each site or project on its own." },
     ],
+    heroCards: [
+      { icon: "Lock", title: "Retention held", text: "aged by client" },
+      { icon: "Scale", title: "Deduction recorded", text: "invoice balance stays true" },
+      { icon: "HardHat", title: "Site costs", text: "split by cost centre" },
+    ],
     ask: "owed",
   },
   {
@@ -101,6 +123,11 @@ export const industries: Industry[] = [
       { title: "E-way status", text: "See which invoices over the limit still need e-way details." },
       { title: "Unapplied receipts", text: "The dashboard calls out money received but not set against bills." },
       { title: "Ask GroNiq AI", text: "Ask ‘what is current outstanding?’ and get the list in seconds." },
+    ],
+    heroCards: [
+      { icon: "Truck", title: "E-way status", text: "invoices needing details are flagged", wait: true },
+      { icon: "Link2", title: "Receipt applied", text: "to the right bills" },
+      { icon: "Sparkles", title: "Outstanding?", text: "ask, and see the list in seconds" },
     ],
     ask: "owed",
   },
@@ -122,6 +149,11 @@ export const industries: Industry[] = [
       { title: "Profit Bridge", text: "See how sales become profit, head by head, any day of the year." },
       { title: "Cash Flow", text: "Cash Flow and Payment Cycle reports, live." },
     ],
+    heroCards: [
+      { icon: "Building2", title: "Asset register", text: "from capital WIP, tied to ledgers" },
+      { icon: "Lock", title: "Deposits kept apart", text: "from receivables" },
+      { icon: "ChartColumn", title: "Profit Bridge", text: "sales to profit, head by head" },
+    ],
     ask: "profit",
   },
   {
@@ -141,6 +173,11 @@ export const industries: Industry[] = [
       { title: "Bank reconciliation", text: "Match your bank statement to your books in one report." },
       { title: "MyTime payroll", text: "Delta MyTime handles attendance to payroll, alongside GroNiq." },
       { title: "Audit-ready", text: "Day book, registers and an audit log for every change." },
+    ],
+    heroCards: [
+      { icon: "ReceiptText", title: "Receipt", text: "cash on F1, bank on F3" },
+      { icon: "Landmark", title: "Bank reconciled", text: "statement matched to books" },
+      { icon: "Users", title: "Payroll", text: "attendance to payroll with MyTime", wait: true },
     ],
     ask: "bank",
   },

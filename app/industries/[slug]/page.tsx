@@ -5,9 +5,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Island } from "@/components/island";
 import { JsonLd } from "@/components/json-ld";
+import { IndustryHeroArt } from "@/components/industry/industry-scene";
 import { MotionBackground } from "@/components/sections/motion-background";
 import { CtaBand } from "@/components/sections/blocks";
 import { DeltaIQChat } from "@/components/signature/deltaiq-chat";
+import { ButtonLink } from "@/components/ui/button";
+import { ExpandOnPhones } from "@/components/ui/expand-on-phones";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { conversations } from "@/content/deltaiq";
 import { industries, industryBySlug } from "@/content/industries";
@@ -48,13 +51,13 @@ function IndustrySkeleton() {
   return (
     <section className="relative overflow-hidden" aria-busy="true">
       <MotionBackground />
-      <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-24">
+      <Container className="relative grid grid-cols-1 gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-20">
         <div className="space-y-5">
           <div className="h-4 w-32 rounded bg-line" />
           <div className="h-14 w-4/5 rounded-xl bg-line" />
           <div className="h-24 w-full rounded-xl bg-line/70" />
         </div>
-        <div className="h-[34rem] rounded-3xl bg-line/60" />
+        <div className="aspect-[520/440] rounded-3xl bg-line/60" />
       </Container>
     </section>
   );
@@ -70,9 +73,10 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
 
   return (
     <>
+      {/* Hero: the headline on the left, an illustrated scene of the industry with floating cards on the right */}
       <section className="relative overflow-hidden">
         <MotionBackground />
-        <Container className="relative grid grid-cols-1 items-center gap-12 py-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:py-24">
+        <Container className="relative grid grid-cols-1 items-center gap-10 py-10 md:py-14 lg:grid-cols-[1fr_0.95fr] lg:gap-8 lg:py-20">
           <div>
             <Link href="/industries" className="text-sm font-medium text-brand-700 hover:underline">
               ← All industries
@@ -83,15 +87,21 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
               </span>
               <Eyebrow icon={icons[ind.icon]}>{ind.name}</Eyebrow>
             </div>
-            <h1 className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl leading-[1.06] font-bold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-6xl">
               GroNiq for <span className="text-gradient">{ind.name}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-600">{ind.intro}</p>
             <p className="mt-4 max-w-xl font-semibold text-ink-900">{ind.line}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ButtonLink href="/demo" size="lg">
+                Book a live demo <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="/sample-demo" size="lg" variant="secondary" className="max-sm:hidden">
+                Try sample demo
+              </ButtonLink>
+            </div>
           </div>
-          <Island>
-            <DeltaIQChat variant="page" initialId={ask.id} />
-          </Island>
+          <IndustryHeroArt slug={ind.slug} className="max-w-[28rem] lg:max-w-[34rem]" />
         </Container>
       </section>
 
@@ -119,6 +129,32 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
               ))}
             </ul>
           </div>
+        </Container>
+      </section>
+
+      {/* The GroNiq AI chat: moved down from the hero. On phones it opens on a tap, to keep the page short. */}
+      <section className="py-12 md:py-20">
+        <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="Ask your books"
+              title={
+                <>
+                  Then just <span className="text-gradient">ask.</span>
+                </>
+              }
+              lead={`Type a question in English, Hindi or Gujarati and GroNiq AI answers from the books, with the report behind it. This one is a sample, showing the kind of question a ${ind.name} team asks.`}
+            />
+            <p className="mt-4 text-sm text-ink-500">
+              Sample books of an invented company. Reads only, within your rights.
+            </p>
+          </div>
+          <ExpandOnPhones label="Try asking GroNiq AI">
+            <Island>
+              <DeltaIQChat variant="page" initialId={ask.id} />
+            </Island>
+          </ExpandOnPhones>
         </Container>
       </section>
 
